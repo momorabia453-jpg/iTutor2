@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap');
+
+body {
+  font-family: 'Heebo', sans-serif !important;
+}
+
+
+body {
+  margin: 0;
+  background: radial-gradient(circle, #e0f2fe, #bae6fd, #7dd3fc);
+  direction: rtl;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 5px 10px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 500px; /* تم تصغير العرض */
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 15px;
+  height: 100px;
+}
+
+h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #1d3b6e;
+}
+
+.input-group {
+  text-align: right;
+  margin-bottom: 12px;
+}
+
+.input-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.input-group input:focus {
+  border-color: #2d8cf0;
+  box-shadow: 0 0 6px rgba(45, 140, 240, 0.3);
+}
+
+.name-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.checkbox-group {
+  text-align: right;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.checkbox-group a {
+  color: #2d8cf0;
+  text-decoration: none;
+}
+
+.checkbox-group a:hover {
+  text-decoration: underline;
+}
+
+.register-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(45deg, #2d8cf0, #30cfcf);
+  border: none;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.register-btn:hover {
+  opacity: 0.9;
+}
+
+.login-link {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.login-link a {
+  color: #FFA500;
+  text-decoration: none;
+  font-weight: bold;
+}

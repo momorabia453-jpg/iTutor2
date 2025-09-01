@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> תלמיד</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- FullCalendar CSS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="student.css" />
+</head>
+<body class="student-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="logo" />
+    <span class="site-name">iTutor</span>
+  </div>
+
+    </div>
+    <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+       <a href="#" onclick="openModal(); return false;">שליחת הודעה</a>
+
+          <a href="#">מעקב אחרי הודעות</a>
+          <a href="messages3.html">כל ההודעות</a>
+        </div>
+      </div>
+
+    <a href="#" class="simple-link">הזמנת שיעור</a>
+    <a href="#" class="simple-link">יומן אישי</a>
+    <a href="#" class="simple-link">לרכישת קורס</a>
+    
+    <a href="#calendar" class="simple-link">מועדי בגרות</a>
+    <a href="student_feedback.html" class="simple-link">  משוב מורים </a>
+   
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+
+  
+</header>
+
+
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header1">
+  <img src="images/logo.png" class="modal-logo" alt="Logo">
+  <h2>הגדרות</h2>
+</div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body1">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<section class="welcome-section">
+  <div class="welcome-content">
+     <img id="profile-pic" src="images/default-profile.jpg" alt="תמונת פרופיל" class="profile-image">
+    <div class="welcome-text">
+      <h2>ברוך הבא, <span id="username"></span> </h2>
+      <p>שמח לראות אותך שוב!</p>
+    </div>
+   
+  </div>
+</section>
+
+
+
+<div class="quote-of-the-day">
+  <blockquote>
+    "חינוך איננו למלא דלי – אלא להצית אש."
+
+    <span>— נילס בוהר </span>
+  </blockquote>
+</div>
+
+<section class="icons-section">
+  <div class="icons-container">
+    <div class="icon-box">
+      <img src="images/s6.png" alt="send" />
+      <p>שליחת הודעה</p>
+    </div> 
+      <div class="icon-box">
+      <img src="images/s7.png" alt="track" />
+      <p>מעקב אחרי הודעות</p>
+    </div>
+    
+    <div class="icon-box">
+      <img src="images/s4.png" alt="all" />
+      <p>כל ההודעות</p>
+    </div>
+   
+    
+
+    <div class="icon-box">
+    <img src="images/s2.png" alt="all" />
+      <p>יומן אישי </p>
+    </div>
+
+    <div class="icon-box">
+    <img src="images/s3.png" alt="all" />
+      <p>לרכישת קורס </p>
+    </div>
+
+   
+   
+   
+    
+
+
+  </div>
+</section>
+ 
+
+
+
+
+
+
+<div class="dashboard-grid">
+
+  <!-- יומן אישי תלמיד -->
+  <div class="dashboard-box">
+    <h3>🗓 יומן אישי</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>יום ותאריך</th>
+          <th>שעה</th>
+          <th>נושא</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ראשון – 11/08/2025</td>
+          <td>10:00</td>
+          <td>מתמטיקה עם רמי</td>
+        </tr>
+        <tr>
+          <td>רביעי – 14/08/2025</td>
+          <td>14:30</td>
+          <td>אנגלית עם דנה</td>
+        </tr>
+        <tr>
+          <td>ראשון – 18/08/2025</td>
+          <td>09:00</td>
+          <td>היסטוריה עם סימה</td>
+        </tr>
+        <tr>
+          <td>שישי – 23/08/2025</td>
+          <td>11:45</td>
+          <td>כימיה עם עלי</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="button-wrapper">
+      <a href="student-schedule.html" class="btn-link">למעבר ללוח האישי</a>
+    </div>
+  </div>
+
+  <!-- הודעות לתלמיד -->
+  <div class="dashboard-box">
+    <h3> הודעות לתלמיד</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>תאריך</th>
+          <th>הודעה</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>11/08/2025</td>
+          <td>ההרשמה לקורס ערבית נפתחה.</td>
+        </tr>
+        <tr>
+          <td>12/08/2025</td>
+          <td>השיעור עם דנה בוטל.</td>
+        </tr>
+        <tr>
+          <td>13/08/2025</td>
+          <td>ההרשמה לקורס כימיה נפתחה.</td>
+        </tr>
+        <tr>
+          <td>14/08/2025</td>
+          <td>המפגש הקבוצתי ביום שישי בוטל.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="button-wrapper">
+      <a href="student-messages.html" class="btn-link">לצפייה בכל ההודעות</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="exam-calendar">
+    <h2 style="color: #fcd34d; text-align:center;">מועדי הבגרויות</h2>
+    <div id="calendar" style="background:#fff; padding:10px; border-radius:16px; box-shadow:0 4px 15px rgba(0,0,0,0.1); margin: 25px auto; max-width: 70%;"></div>
+  </div>
+
+
+</section>
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about3.html">אודות</a></li>
+      <li><a href="contact3.html">צור קשר</a></li>
+      <li><a href="q3.html">שאלות נפוצות</a></li>
+      <li><a href="terms3.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer> 
+
+
+
+
+
+
+<!-- ===== نافذة إرسال رسالة ===== -->
+<div id="messageModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="modal-body">
+      <!-- اختيار الشخص المستقبل -->
+      <div class="form-group full-width-select">
+        <label for="receiver">בחירת הנמען:</label>
+        <select id="receiver">
+          <option value="">-- נא לבחור --</option>
+          <option value="manager">המנהלת הראשית</option>
+          <option value="office">מזכירות ראשית</option>
+          <option value="david">דוד לוי – מורה לפיזיקה</option>
+          <option value="sara">שרה כהן – מורה למתמטיקה</option>
+          <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+          <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+          <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+          <option value="leah">לאה כץ – מורה לביולוגיה</option>
+          <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+          <option value="rachel">רחל שפירא – מורה לעברית</option>
+          <option value="amir">אמיר הלוי – מורה לערבית</option>
+          <option value="tamar">תמר ברק – מורה לספרות</option>
+        </select>
+      </div>
+
+      
+<h3 class="section-title">פרטי השולח</h3>
+<div class="sender-boxes">
+  <div class="info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+  <div class="info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+  <div class="info-box full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+</div>
+
+
+
+
+      <!-- نص الرسالة -->
+      <div class="form-group full-row">
+  <label for="message">תיאור *</label>
+  <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+</div>
+
+
+    </div>
+    
+      <!-- زر إرسال -->
+      <div class="submit-btn-container">
+  <button class="submit-btn">ביצוע</button>
+</div>
+  </div>
+  
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+ function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("messageModal").style.display = "none";
+}
+
+function submitMessage() {
+  const receiver = document.getElementById("receiver").value;
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (!receiver) {
+    errorMsg.style.display = "block";
+  } else {
+    errorMsg.style.display = "none";
+    alert("ההודעה נשלחה בהצלחה ✅");
+    closeModal();
+  }
+}
+
+
+
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      // הצגת תמונת פרופיל ושם
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      // אם אין משתמש מחובר, מחזירים לדף הכניסה
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      // שמירת נתוני המשתמש החדשים
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ");
+
+      // עדכון השם בכותרת הדשבורד מיידית
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+ 
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+
+
+
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js"></script>
+  <script>
+    
+    
+
+      // יצירת היומן
+      var calendarEl = document.getElementById('calendar');
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'he',
+        direction: 'rtl',
+      events: [
+        { title: 'אנגלית – שאלון א׳', start: '2025-07-10T10:00:00', color: '#007bff' },
+        { title: 'אנגלית – שאלון ב׳', start: '2025-07-10T12:30:00', color: '#007bff' },
+        { title: 'אנגלית – שאלון ג׳', start: '2025-07-10T15:00:00', color: '#007bff' },
+        { title: 'מתמטיקה – שאלון 581', start: '2025-07-14T09:00:00', color: '#28a745' },
+        { title: 'מתמטיקה – שאלון 582', start: '2025-07-14T12:30:00', color: '#28a745' },
+        { title: 'מתמטיקה – שאלון 583', start: '2025-07-14T15:00:00', color: '#28a745' },
+        { title: 'מתמטיקה – שאלון 481', start: '2025-07-15T09:00:00', color: '#28a745' },
+        { title: 'מתמטיקה – שאלון 482', start: '2025-07-15T12:30:00', color: '#28a745' },
+        { title: 'מתמטיקה – שאלון 483', start: '2025-07-15T15:00:00', color: '#28a745' },
+        { title: 'עברית – לשון', start: '2025-07-16T10:00:00', color: '#ffc107' },
+        { title: 'עברית – ספרות', start: '2025-07-16T13:00:00', color: '#ffc107' },
+        { title: 'ערבית – שאלון א׳', start: '2025-07-17T10:00:00', color: '#dc3545' },
+        { title: 'ערבית – שאלון ב׳', start: '2025-07-17T12:30:00', color: '#dc3545' },
+        { title: 'ערבית – ספרות', start: '2025-07-17T15:00:00', color: '#dc3545' },
+        { title: 'פיזיקה – שאלון 351', start: '2025-07-18T09:00:00', color: '#17a2b8' },
+        { title: 'פיזיקה – שאלון 352', start: '2025-07-18T12:30:00', color: '#17a2b8' },
+        { title: 'פיזיקה – שאלון 353', start: '2025-07-18T15:00:00', color: '#17a2b8' },
+        { title: 'כימיה – שאלון 471', start: '2025-07-19T09:00:00', color: '#20c997' },
+        { title: 'כימיה – שאלון 472', start: '2025-07-19T12:30:00', color: '#20c997' },
+        { title: 'כימיה – שאלון 473', start: '2025-07-19T15:00:00', color: '#20c997' },
+        { title: 'ביולוגיה – שאלון 671', start: '2025-07-20T09:00:00', color: '#6f42c1' },
+        { title: 'ביולוגיה – שאלון 672', start: '2025-07-20T12:30:00', color: '#6f42c1' },
+        { title: 'ביולוגיה – שאלון 673', start: '2025-07-20T15:00:00', color: '#6f42c1' },
+        { title: 'היסטוריה – שאלון א׳', start: '2025-07-21T10:00:00', color: '#fd7e14' },
+        { title: 'היסטוריה – שאלון ב׳', start: '2025-07-21T13:00:00', color: '#fd7e14' },
+        { title: 'תנ"ך – שאלון א׳', start: '2025-07-22T09:00:00', color: '#e83e8c' },
+        { title: 'תנ"ך – שאלון ב׳', start: '2025-07-22T12:30:00', color: '#e83e8c' },
+        { title: 'תנ"ך – שאלון ג׳', start: '2025-07-22T15:00:00', color: '#e83e8c' },
+        { title: 'ספרות – שאלון א׳', start: '2025-07-23T09:00:00', color: '#6610f2' },
+        { title: 'ספרות – שאלון ב׳', start: '2025-07-23T12:30:00', color: '#6610f2' },
+        { title: 'ספרות – שאלון ג׳', start: '2025-07-23T15:00:00', color: '#6610f2' },
+        { title: 'גיאוגרפיה – שאלון א׳', start: '2025-07-24T09:00:00', color: '#198754' },
+        { title: 'גיאוגרפיה – שאלון ב׳', start: '2025-07-24T12:30:00', color: '#198754' },
+        { title: 'גיאוגרפיה – שאלון ג׳', start: '2025-07-24T15:00:00', color: '#198754' },
+        { title: 'מדעי המחשב – שאלון 1', start: '2025-07-25T09:00:00', color: '#0d6efd' },
+        { title: 'מדעי המחשב – שאלון 2', start: '2025-07-25T12:30:00', color: '#0d6efd' },
+        { title: 'מדעי המחשב – שאלון 3', start: '2025-07-25T15:00:00', color: '#0d6efd' },
+        { title: 'מדעי החברה – שאלון א׳', start: '2025-07-26T09:00:00', color: '#6c757d' },
+        { title: 'מדעי החברה – שאלון ב׳', start: '2025-07-26T12:30:00', color: '#6c757d' },
+        { title: 'מדעי החברה – שאלון ג׳', start: '2025-07-26T15:00:00', color: '#6c757d' },
+        { title: 'מדעי המדינה – שאלון יחיד', start: '2025-07-27T10:00:00', color: '#343a40' },
+        { title: 'כלכלה – שאלון יחיד', start: '2025-07-27T13:00:00', color: '#198754' },
+        { title: 'סטטיסטיקה – שאלון יחיד', start: '2025-07-27T15:00:00', color: '#ffc107' }
+      ]
+    });
+      calendar.render();
+    
+
+function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+
+  // تعبئة تفاصيل المستخدم تلقائيًا داخل نافذة ההודעה
+ const user = JSON.parse(localStorage.getItem("loggedInUser"));
+if (user) {
+  document.getElementById("sender-name").textContent = user.fullName || "---";
+  document.getElementById("sender-phone").textContent = user.phone || "---";
+  document.getElementById("sender-email").textContent = user.email || "---";
+}
+
+}
+
+    
+  </script>
+
+
+</body>
+</html>

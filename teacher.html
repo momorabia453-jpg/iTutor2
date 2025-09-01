@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>מורה</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="teacher.css" />
+</head>
+<body class="teacher-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+    <a href="teacher.html">  <img src="images/logo.png" alt="logo" /> </a>
+    <span class="site-name">iTutor</span>
+  </div>
+
+   <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+          <a href="#" onclick="openModal('messageModal')">שליחת הודעה</a>
+
+          <a href="track2.html">מעקב אחרי הודעות</a>
+          <a href="messages2.html">כל ההודעות</a>
+        </div>
+      </div>
+
+       <a href="tcalender.html" class="simple-link">יומן אישי</a>
+       <a href="teacher_lessons.html" class="simple-link">  ניהול שיעורים </a>
+    <a href="teacher_feedback.html" class="simple-link">  מתן משוב </a>
+
+      
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header">
+      <img src="images/logo.png" alt="Logo" class="modal-logo" />
+      <h2>הגדרות</h2>
+    </div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="welcome-section">
+  <div class="welcome-content">
+     <img id="profile-pic" src="images/default-profile.jpg" alt="תמונת פרופיל" class="profile-image">
+    <div class="welcome-text">
+      <h2>ברוך הבא, <span id="username"></span> </h2>
+      <p>שמח לראות אותך שוב!</p>
+    </div>
+   
+  </div>
+</section>
+
+<div class="quote-of-the-day">
+  <blockquote>
+    "המורה הטוב ביותר הוא זה שהופך את עצמו למיותר."
+    <span>— אלברט איינשטיין</span>
+  </blockquote>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== תוכן הדשבורד ===== -->
+<section class="icons-section">
+  <div class="icons-container">
+    <div class="icon-box">
+       <a href="#" onclick="openModal('messageModal')">  <img src="images/s6.png" alt="send" /> </a>
+      <p>שליחת הודעה</p>
+    </div>
+    <div class="icon-box">
+       <a href="track2.html">  <img src="images/s7.png" alt="track" /> </a>
+      <p>מעקב אחרי הודעות</p>
+    </div>
+    <div class="icon-box">
+      <a href="messages2.html">  <img src="images/s4.png" alt="all" /> </a>
+      <p>כל ההודעות</p>
+    </div> 
+  </div>
+
+</section>
+
+
+ 
+
+         
+         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="dashboard-grid">
+
+  <!-- יומן אישי מורה -->
+  <div class="dashboard-box">
+    <h3>  🗓 יומן אישי</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>יום ותאריך</th>
+          <th>שעה</th>
+          <th>תלמיד</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>שני – 12/08/2025</td>
+          <td>11:00</td>
+          <td>לאה שרון</td>
+        </tr>
+        <tr>
+          <td>שני – 12/08/2025</td>
+          <td>13:30</td>
+          <td>אדם סלע</td>
+        </tr>
+        <tr>
+          <td>שךישי – 13/08/2025</td>
+          <td>10:15</td>
+          <td>יואב בן דוד</td>
+        </tr>
+        <tr>
+          <td>שלישי – 13/08/2025</td>
+          <td>13:00</td>
+          <td>נועה קציר</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="button-wrapper">
+      <a href="teacher-schedule.html" class="btn-link">למעבר ליומן האישי</a>
+    </div>
+  </div>
+
+  <!-- הודעות למורה -->
+  <div class="dashboard-box">
+    <h3> הודעות למורה</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>תאריך</th>
+          <th>הודעה</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>11/08/2025</td>
+          <td>ישיבת צוות ביום חמישי ב־9:00 בבוקר.</td>
+        </tr>
+        <tr>
+          <td>12/08/2025</td>
+          <td>מליאת משובים נדרשת עד סוף השבוע.</td>
+        </tr>
+        <tr>
+          <td>13/08/2025</td>
+          <td>מערכת השיבוצים עודכנה מחדש – נא לבדוק.</td>
+        </tr>
+        <tr>
+          <td>14/08/2025</td>
+          <td>תלמיד חדש נוסף – בדוק את השיבוץ ביומן שלך.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="button-wrapper">
+      <a href="teacher-messages.html" class="btn-link">לצפייה בכל ההודעות</a>
+    </div>
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about2.html">אודות</a></li>
+      <li><a href="contact2.html">צור קשר</a></li>
+      <li><a href="q2.html">שאלות נפוצות</a></li>
+      <li><a href="terms2.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== نافذة إرسال رسالة ===== -->
+<div id="messageModal" class="message-modal-overlay">
+  <div class="message-modal-box">
+    
+    <div class="message-modal-header">
+      <button class="message-close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="message-modal-body">
+
+     
+      <div class="message-form-group message-full-width-select">
+        <label for="receiver">בחירת הנמען:</label>
+        <select id="receiver">
+          <option value="">-- נא לבחור --</option>
+          <option value="manager">המנהלת הראשית</option>
+          <option value="office">מזכירות ראשית</option>
+          <option value="david">דוד לוי – מורה לפיזיקה</option>
+          <option value="sara">שרה כהן – מורה למתמטיקה</option>
+          <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+          <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+          <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+          <option value="leah">לאה כץ – מורה לביולוגיה</option>
+          <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+          <option value="rachel">רחל שפירא – מורה לעברית</option>
+          <option value="amir">אמיר הלוי – מורה לערבית</option>
+          <option value="tamar">תמר ברק – מורה לספרות</option>
+        </select>
+      </div>
+
+     
+      <h3 class="message-section-title">פרטי השולח</h3>
+      <div class="message-sender-boxes">
+        <div class="message-info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+        <div class="message-info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+        <div class="message-info-box message-full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+      </div>
+
+      
+      <div class="message-form-group message-full-row">
+        <label for="message">תיאור *</label>
+        <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+      </div>
+
+    </div>
+
+    
+    <div class="message-submit-btn-container">
+      <button class="message-submit-btn">ביצוע</button>
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+
+
+
+<script>
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ✅");
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+    
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+
+  
+ const user = JSON.parse(localStorage.getItem("loggedInUser"));
+if (user) {
+  document.getElementById("sender-name").textContent = user.fullName || "---";
+  document.getElementById("sender-phone").textContent = user.phone || "---";
+  document.getElementById("sender-email").textContent = user.email || "---";
+}
+
+}
+
+
+
+
+</script>
+<script>
+
+ 
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (loggedInUser) {
+    document.getElementById("sender-name").textContent = loggedInUser.fullName;
+    document.getElementById("sender-phone").textContent = loggedInUser.phone;
+    document.getElementById("sender-email").textContent = loggedInUser.email;
+  } else {
+    // إذا ما في مستخدم مسجل دخول
+    document.getElementById("sender-name").textContent = "---";
+    document.getElementById("sender-phone").textContent = "---";
+    document.getElementById("sender-email").textContent = "---";
+  }
+</script>
+
+<script>
+  function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('messageModal').style.display = 'none';
+  }
+</script>
+
+
+
+
+</body>
+</html>

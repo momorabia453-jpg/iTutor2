@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iTutor - כניסה</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="close-btn" onclick="goHome()">✖</div>
+  
+  <div class="login-container">
+    <div class="form-box">
+      <img src="images/logo.png" alt="Logo" class="logo">
+      <h2>כניסה למערכת</h2>
+
+      <!-- בחירת סוג משתמש -->
+      <div class="user-type-container">
+        <button type="button" id="student-btn" class="user-type-btn" onclick="selectUserType('student', this)">תלמיד</button>
+        <button type="button" id="teacher-btn" class="user-type-btn" onclick="selectUserType('teacher', this)">מורה</button>
+        <button type="button" id="admin-btn" class="user-type-btn" onclick="selectUserType('admin', this)">מנהל</button>
+      </div>
+
+      <input type="hidden" id="user_type" name="user_type">
+
+      <!-- שדה אימייל -->
+      <div class="input-group">
+        <label for="email">אימייל</label>
+        <input type="email" id="email" placeholder="name@mail.com">
+      </div>
+
+      <!-- שדה סיסמה -->
+      <div class="input-group">
+        <label for="password">סיסמה</label>
+        <input type="password" id="password" placeholder="•••••••">
+      </div>
+
+      <!-- קישור לאיפוס סיסמה -->
+      <a href="#" onclick="openModal()">שכחת את הסיסמה?</a>
+
+      <!-- חלון קופץ לאיפוס סיסמה -->
+      <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+          <button class="close-btn" onclick="closeModal()">✖</button>
+          <div class="logo-top">
+            <img src="images/logo.png" alt="iTutor Logo">
+          </div>
+          <h2>שכחת סיסמה?</h2>
+          <p>הכנס את האימייל שלך ונשלח לך קישור לאיפוס הסיסמה.</p>
+          <input type="email" placeholder="name@mail.com" class="modal-input">
+          <button class="modal-btn">שלח</button>
+        </div>
+      </div>
+
+      <!-- כפתור כניסה -->
+      <button type="button" class="login-btn" onclick="login()">כניסה</button>
+
+      <div class="register-link">
+        עדיין לא רשומים? <a href="register.html">לחצו כאן</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // פונקציה לחזרה לדף הבית
+    function goHome() {
+      window.location.href = "HomePage.html"; 
+    }
+
+    // פתיחת חלון שכחת סיסמה
+    function openModal() {
+      document.getElementById("forgotPasswordModal").style.display = "flex";
+    }
+
+    // סגירת חלון שכחת סיסמה
+    function closeModal() {
+      document.getElementById("forgotPasswordModal").style.display = "none";
+    }
+
+    // סגירת חלון בלחיצה מחוץ
+    window.onclick = function(event) {
+      const modal = document.getElementById("forgotPasswordModal");
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+
+    // בחירת סוג המשתמש
+    function selectUserType(type, element) {
+      document.getElementById("user_type").value = type;
+      document.querySelectorAll(".user-type-btn").forEach(btn => btn.classList.remove("active"));
+      element.classList.add("active");
+    }
+
+    // מערך משתמשים עם טלפונים
+    const users = [
+      { 
+        email: "daniel.cohen@gmail.com", 
+        password: "12345daniel", 
+        userType: "student",
+        fullName: "דניאל כהן",
+        userTypeHeb: "סטודנט",
+        profileImg: "images/yosi.jpg",
+        phone: "050-1234567"
+      },
+      {
+        email: "lea.sharon@gmail.com",
+        password: "12345lea",
+        userType: "student",
+        fullName: "לאה שרון",
+        userTypeHeb: "סטודנט",
+        profileImg: "images/leah.jpg",
+        phone: "050-9876543"
+      },
+      { 
+        email: "noa.levi@gmail.com", 
+        password: "12345noa", 
+        userType: "teacher",
+        fullName: "נועה לוי",
+        userTypeHeb: "מורה",
+        profileImg: "images/noa.jpg",
+        phone: "050-2223334"
+      },
+      { 
+        email: "ayshymasry@gmail.com", 
+        password: "12345ayshy", 
+        userType: "admin",
+        fullName: "עאישה מסרי",
+        userTypeHeb: "מנהל",
+        profileImg: "images/image.png",
+        phone: "050-5556667"
+      }
+    ];
+
+    // פונקציית כניסה ושמירת נתוני המשתמש ב-Local Storage
+    function login() {
+      const emailInput = document.getElementById("email").value;
+      const passwordInput = document.getElementById("password").value;
+      const selectedType = document.getElementById("user_type").value;
+
+      // חיפוש משתמש תואם
+      const user = users.find(u => u.email === emailInput && u.password === passwordInput);
+
+      if (user) {
+        // בדיקה אם סוג המשתמש תואם למה שנבחר
+        if (user.userType !== selectedType) {
+          alert("סוג המשתמש לא תואם");
+          return;
+        }
+
+        // שמירת פרטי המשתמש המחובר
+        localStorage.setItem("loggedInUser", JSON.stringify({
+          email: user.email,
+          fullName: user.fullName,
+          userTypeHeb: user.userTypeHeb,
+          profileImg: user.profileImg,
+          phone: user.phone
+        }));
+
+        // מעבר לדשבורד מתאים
+        if (user.userType === "student") {
+          window.location.href = "student.html";
+        } else if (user.userType === "teacher") {
+          window.location.href = "teacher.html";
+        } else if (user.userType === "admin") {
+          window.location.href = "admin.html";
+        }
+      } else {
+        alert("אימייל או סיסמה לא נכונים");
+      }
+    }
+  </script>
+
+  
+</body>
+</html>

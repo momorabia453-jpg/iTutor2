@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>  כל ההודעות תלמיד</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- FullCalendar CSS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="m3.css" />
+</head>
+<body class="student-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+  
+  <a href="student.html"> <img src="images/logo.png" alt="logo" />  </a>
+    <span class="site-name">iTutor</span>
+  </div>
+
+    </div>
+    <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+       <a href="#" onclick="openModal(); return false;">שליחת הודעה</a>
+
+          <a href="track3.html">מעקב אחרי הודעות</a>
+          <a href="messages3.html">כל ההודעות</a>
+        </div>
+      </div>
+
+    <a href="newlesson.html" class="simple-link">הזמנת שיעור</a>
+    <a href="scalender.html" class="simple-link">יומן אישי</a>
+    <a href="newcource.html" class="simple-link">לרכישת קורס</a>
+    <a href="student_feedback.html" class="simple-link">  משוב מורים </a>
+   
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+
+  
+</header>
+
+
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header1">
+  <img src="images/logo.png" class="modal-logo" alt="Logo">
+  <h2>הגדרות</h2>
+</div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body1">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+  <!-- ===== סרגל סינון וחיפוש ===== -->
+  <section class="filters-bar">
+    <!-- קטגוריות ככפתורי פילטר -->
+    <div class="categories-chips" id="categoryChips">
+      <!-- נבנה דינמי מג'אווהסקריפט -->
+    </div>
+
+    <!-- חיפוש טקסט חופשי -->
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="חיפוש בהודעות..." />
+    </div>
+  </section>
+
+  <!-- ===== מונה וסטטוס ===== -->
+  <section class="status-strip">
+    <div class="status-item">
+      <span id="totalCount">0</span>
+      <small>סה״כ הודעות</small>
+    </div>
+    <div class="status-item">
+      <span id="visibleCount">0</span>
+      <small>מתאימות לסינון</small>
+    </div>
+  </section>
+
+  <!-- ===== תוכן ההודעות לפי קטגוריות ===== -->
+  <main id="messagesContainer" class="messages-container">
+    <!-- נבנה דינמי: לכל קטגוריה כותרת + גריד כרטיסים -->
+  </main>
+
+  <!-- ===== תבנית כרטיס (Template) - לא מוצג, משמש לשכפול ===== -->
+  <template id="messageCardTpl">
+    <article class="message-card">
+      <div class="message-head">
+        <span class="pill"></span>
+        <span class="audience-badge"></span>
+      </div>
+      <h3 class="message-title"></h3>
+      <p class="message-body"></p>
+      <div class="message-meta">
+        <time class="message-date"></time>
+        <span class="message-priority"></span>
+      </div>
+      <div class="message-actions">
+        <button class="btn-link">פירוט</button>
+        <button class="btn-secondary">סמן כנקרא</button>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    // =========================
+    // === נתונים (מדגמיים) ===
+    // =========================
+    // הערה: "audience" יכול להיות "all" (כל התלמידים) או "you" (אישי)
+    // "priority": info | warn | urgent
+
+    const CATEGORIES = [
+      { key: 'general',   label: 'הודעות כלליות',   color: 'cat-general'   },
+      { key: 'reminders', label: 'תזכורות שיעור',   color: 'cat-reminders' },
+      { key: 'billing',   label: 'תשלומים וחיובים', color: 'cat-billing'   },
+      { key: 'feedback',  label: 'משובים והערכות',  color: 'cat-feedback'  },
+      { key: 'homework',  label: 'משימות וש״ב',     color: 'cat-homework'  },
+      { key: 'system',    label: 'מערכת ותמיכה',    color: 'cat-system'    },
+    ];
+
+    // שלוש הודעות לכל קטגוריה – כמו שהתבקשה
+    const MESSAGES = [
+      // ===== הודעות כלליות =====
+      {
+        id: 'g1', category: 'general', audience: 'all', priority: 'info',
+        title: 'יום פתוח להכוונה אקדמית',
+        body: 'ביום שלישי הקרוב יתקיים יום פתוח בזום על בחירת מגמות ותנאי קבלה לאקדמיה.',
+        date: '2025-08-12'
+      },
+      {
+        id: 'g2', category: 'general', audience: 'all', priority: 'warn',
+        title: 'שינוי מערכת לשבוע הבא',
+        body: 'עודכנה מערכת השעות לשבוע הבא. מומלץ לבדוק את לוח השיעורים האישי.',
+        date: '2025-08-13'
+      },
+      {
+        id: 'g3', category: 'general', audience: 'all', priority: 'info',
+        title: 'סדנת למידה יעילה',
+        body: 'נפתחת סדנה קצרה לניהול זמן וטכניקות למידה לפני מועדי בגרות.',
+        date: '2025-08-15'
+      },
+
+      // ===== תזכורות שיעור =====
+      {
+        id: 'r1', category: 'reminders', audience: 'you', priority: 'info',
+        title: 'תזכורת – שיעור מתמטיקה מחר',
+        body: 'מחר (10:00) שיעור מתמטיקה עם המורה שרה. כדאי להכין דפי נוסחאות.',
+        date: '2025-08-12'
+      },
+      {
+        id: 'r2', category: 'reminders', audience: 'you', priority: 'warn',
+        title: 'זום – אנגלית היום ב־18:00',
+        body: 'הקפד להתחבר 5 דק׳ לפני. הלינק באזור השיעורים ביומן האישי.',
+        date: '2025-08-11'
+      },
+      {
+        id: 'r3', category: 'reminders', audience: 'you', priority: 'info',
+        title: 'מפגש חזרה לבגרות – ביולוגיה',
+        body: 'שישי ב־12:00 – חזרה ממוקדת על גנטיקה. מספר מקומות מוגבל.',
+        date: '2025-08-15'
+      },
+
+      // ===== תשלומים וחיובים =====
+      {
+        id: 'b1', category: 'billing', audience: 'you', priority: 'warn',
+        title: 'תשלום ממתין – חודש אוגוסט',
+        body: 'החשבונית זמינה באזור האישי. נא להשלים תשלום עד 14/08.',
+        date: '2025-08-11'
+      },
+      {
+        id: 'b2', category: 'billing', audience: 'you', priority: 'info',
+        title: 'אישור תשלום התקבל',
+        body: 'התשלום עבור שיעור פיזיקה (09/08) נקלט בהצלחה. קבלה נשלחה למייל.',
+        date: '2025-08-10'
+      },
+      {
+        id: 'b3', category: 'billing', audience: 'you', priority: 'urgent',
+        title: 'תזכורת אחרונה לפני השהיה',
+        body: 'לא נרשם תשלום עבור חבילת אוגוסט. פנה לתמיכה למניעת השהיית החשבון.',
+        date: '2025-08-16'
+      },
+
+      // ===== משובים והערכות =====
+      {
+        id: 'f1', category: 'feedback', audience: 'you', priority: 'info',
+        title: 'משוב חדש מהמורה למתמטיקה',
+        body: 'קיבלת משוב על השתתפותך בשיעור האחרון. מומלץ לעיין ולשפר נקודות מפתח.',
+        date: '2025-08-11'
+      },
+      {
+        id: 'f2', category: 'feedback', audience: 'you', priority: 'info',
+        title: 'ציון ביניים – אנגלית',
+        body: 'הועלה ציון ביניים על מטלת כתיבה. ניתן להגיש תיקון עד 14/08.',
+        date: '2025-08-10'
+      },
+      {
+        id: 'f3', category: 'feedback', audience: 'you', priority: 'warn',
+        title: 'נדרשת שיחה קצרה עם המורה',
+        body: 'המורה ביקשה תיאום שיחה על התקדמותך. בחר משבצת פנויה ביומן.',
+        date: '2025-08-12'
+      },
+
+      // ===== מערכת ותמיכה =====
+      {
+        id: 's1', category: 'system', audience: 'all', priority: 'info',
+        title: 'עדכון מערכת – שיפורי ביצועים',
+        body: 'בוצעו שדרוגים במערכת ההתחברות והיומן האישי.',
+        date: '2025-08-09'
+      },
+      {
+        id: 's2', category: 'system', audience: 'all', priority: 'warn',
+        title: 'תחזוקה מתוכננת',
+        body: 'ביום שבת 22:00–23:30 יתכנו ניתוקים קצרים. תודה על הסבלנות.',
+        date: '2025-08-16'
+      },
+      {
+        id: 's3', category: 'system', audience: 'you', priority: 'info',
+        title: 'איפוס סיסמה זמין',
+        body: 'תוכל לאפס סיסמה מהפרופיל. מומלץ לבחור סיסמה חזקה.',
+        date: '2025-08-08'
+      },
+    ];
+
+    // =========================
+    // === בנייה דינמית UI ===
+    // =========================
+
+    const messagesContainer = document.getElementById('messagesContainer');
+    const categoryChips = document.getElementById('categoryChips');
+    const searchInput = document.getElementById('searchInput');
+    const totalCountEl = document.getElementById('totalCount');
+    const visibleCountEl = document.getElementById('visibleCount');
+
+    // --- יצירת צ׳יפים לקטגוריות ---
+    function buildCategoryChips() {
+      // כפתור "הכל"
+      const allBtn = document.createElement('button');
+      allBtn.className = 'chip active';
+      allBtn.dataset.cat = 'all';
+      allBtn.textContent = 'הכל';
+      categoryChips.appendChild(allBtn);
+
+      // שאר הקטגוריות
+      CATEGORIES.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = `chip ${c.color}`;
+        btn.dataset.cat = c.key;
+        btn.textContent = c.label;
+        categoryChips.appendChild(btn);
+      });
+
+      // אירועי לחיצה
+      categoryChips.addEventListener('click', (e) => {
+        if (e.target.classList.contains('chip')) {
+          document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+          e.target.classList.add('active');
+          renderAll();
+        }
+      });
+    }
+
+    // --- החזרת רשימת קטגוריות מסודרת להצגה ---
+    function groupByCategory(data) {
+      const map = new Map();
+      CATEGORIES.forEach(c => map.set(c.key, { meta: c, items: [] }));
+      data.forEach(msg => {
+        if (map.has(msg.category)) map.get(msg.category).items.push(msg);
+      });
+      return Array.from(map.values());
+    }
+
+    // --- יצירת מקטע קטגוריה ---
+    function renderCategorySection(meta, items) {
+      // דילוג אם אין פריטים מובנים
+      if (!items || !items.length) return null;
+
+      const section = document.createElement('section');
+      section.className = 'category-section';
+
+      const h2 = document.createElement('h2');
+      h2.className = `category-title ${meta.color}`;
+      h2.textContent = meta.label + ` • ${items.length}`;
+      section.appendChild(h2);
+
+      const grid = document.createElement('div');
+      grid.className = 'cards-grid';
+
+      items
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .forEach(item => {
+          grid.appendChild(createCard(item, meta));
+        });
+
+      section.appendChild(grid);
+      return section;
+    }
+
+    // --- בניית כרטיס הודעה ---
+    function createCard(item, meta) {
+      const tpl = document.getElementById('messageCardTpl');
+      const node = tpl.content.firstElementChild.cloneNode(true);
+
+      // תגית קטגוריה
+      const pill = node.querySelector('.pill');
+      pill.textContent = meta.label;
+      pill.classList.add(meta.color);
+
+      // קהל יעד
+      const audience = node.querySelector('.audience-badge');
+      audience.textContent = item.audience === 'all' ? 'לכל התלמידים' : 'אישי';
+      audience.classList.add(item.audience === 'all' ? 'aud-all' : 'aud-you');
+
+      // כותרת ותוכן
+      node.querySelector('.message-title').textContent = item.title;
+      node.querySelector('.message-body').textContent = item.body;
+
+      // תאריך ועדיפות
+      node.querySelector('.message-date').textContent = new Date(item.date).toLocaleDateString('he-IL');
+      const pr = node.querySelector('.message-priority');
+      pr.textContent = priorityLabel(item.priority);
+      pr.classList.add(`prio-${item.priority}`);
+
+      // פעולות (דמו)
+      node.querySelector('.btn-link').addEventListener('click', () => {
+        alert('פרטים נוספים:\n\n' + item.title + '\n' + item.body);
+      });
+      node.querySelector('.btn-secondary').addEventListener('click', (e) => {
+        e.currentTarget.textContent = 'נקרא ✓';
+        e.currentTarget.disabled = true;
+        node.classList.add('is-read');
+      });
+
+      return node;
+    }
+
+    // --- תווית עדיפות ידידותית ---
+    function priorityLabel(p) {
+      if (p === 'urgent') return 'דחוף';
+      if (p === 'warn')   return 'חשוב';
+      return 'מידע';
+    }
+
+    // --- סינון לפי קטגוריה וחיפוש ---
+    function getActiveCategoryKey() {
+      const active = document.querySelector('.chip.active');
+      return active ? active.dataset.cat : 'all';
+    }
+
+    function applyFilters(data) {
+      const cat = getActiveCategoryKey();
+      const q = (searchInput.value || '').trim().toLowerCase();
+
+      return data.filter(m => {
+        const byCat = (cat === 'all') || (m.category === cat);
+        const inText = !q || (m.title + ' ' + m.body).toLowerCase().includes(q);
+        return byCat && inText;
+      });
+    }
+
+    // --- רענון רינדור מלא ---
+    function renderAll() {
+      const filtered = applyFilters(MESSAGES);
+
+      // מונה
+      totalCountEl.textContent = MESSAGES.length.toString();
+      visibleCountEl.textContent = filtered.length.toString();
+
+      // ניקוי מכולה
+      messagesContainer.innerHTML = '';
+
+      // קיבוץ לפי קטגוריות מהרשימה המסוננת
+      const groups = groupByCategory(filtered);
+
+      // יצירת מקטע לכל קטגוריה שיש לה פריטים אחרי הסינון
+      groups.forEach(group => {
+        const section = renderCategorySection(group.meta, group.items);
+        if (section) messagesContainer.appendChild(section);
+      });
+
+      // אם אין תוצאות
+      if (!messagesContainer.children.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'לא נמצאו הודעות מתאימות למסנן הנוכחי.';
+        messagesContainer.appendChild(empty);
+      }
+    }
+
+    // --- אירועי חיפוש ---
+    searchInput.addEventListener('input', () => renderAll());
+
+    // --- אתחול ---
+    buildCategoryChips();
+    renderAll();
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about3.html">אודות</a></li>
+      <li><a href="contact3.html">צור קשר</a></li>
+      <li><a href="q3.html">שאלות נפוצות</a></li>
+      <li><a href="terms3.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer> 
+
+
+
+
+
+
+<!-- ===== نافذة إرسال رسالة ===== -->
+<div id="messageModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="modal-body">
+      <!-- اختيار الشخص المستقبل -->
+      <div class="form-group full-width-select">
+        <label for="receiver">בחירת הנמען:</label>
+        <select id="receiver">
+          <option value="">-- נא לבחור --</option>
+          <option value="manager">המנהלת הראשית</option>
+          <option value="office">מזכירות ראשית</option>
+          <option value="david">דוד לוי – מורה לפיזיקה</option>
+          <option value="sara">שרה כהן – מורה למתמטיקה</option>
+          <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+          <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+          <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+          <option value="leah">לאה כץ – מורה לביולוגיה</option>
+          <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+          <option value="rachel">רחל שפירא – מורה לעברית</option>
+          <option value="amir">אמיר הלוי – מורה לערבית</option>
+          <option value="tamar">תמר ברק – מורה לספרות</option>
+        </select>
+      </div>
+
+      
+<h3 class="section-title">פרטי השולח</h3>
+<div class="sender-boxes">
+  <div class="info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+  <div class="info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+  <div class="info-box full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+</div>
+
+
+
+
+      <!-- نص الرسالة -->
+      <div class="form-group full-row">
+  <label for="message">תיאור *</label>
+  <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+</div>
+
+
+    </div>
+    
+      <!-- زر إرسال -->
+      <div class="submit-btn-container">
+  <button class="submit-btn">ביצוע</button>
+</div>
+  </div>
+  
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+ function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("messageModal").style.display = "none";
+}
+
+function submitMessage() {
+  const receiver = document.getElementById("receiver").value;
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (!receiver) {
+    errorMsg.style.display = "block";
+  } else {
+    errorMsg.style.display = "none";
+    alert("ההודעה נשלחה בהצלחה ✅");
+    closeModal();
+  }
+}
+
+
+
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      // הצגת תמונת פרופיל ושם
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      // אם אין משתמש מחובר, מחזירים לדף הכניסה
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      // שמירת נתוני המשתמש החדשים
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ");
+
+      // עדכון השם בכותרת הדשבורד מיידית
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+ 
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+
+
+
+
+
+
+function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+
+  // تعبئة تفاصيل المستخدم تلقائيًا داخل نافذة ההודעה
+ const user = JSON.parse(localStorage.getItem("loggedInUser"));
+if (user) {
+  document.getElementById("sender-name").textContent = user.fullName || "---";
+  document.getElementById("sender-phone").textContent = user.phone || "---";
+  document.getElementById("sender-email").textContent = user.email || "---";
+}
+
+}
+
+    
+  </script>
+
+
+</body>
+</html>

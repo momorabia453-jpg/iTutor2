@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שאלות נפוצות - iTutor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="faq.css">
+</head>
+<body>
+   <button class="close-btn" onclick="window.location.href='admin.html'">✖</button>
+
+ <main class="faq-container">
+  <div class="logo-top">
+    <img src="images/logo.png" alt="iTutor Logo">
+  </div>
+  <h1>שאלות נפוצות</h1>
+  <p class="intro">בחרנו עבורכם את השאלות שנשאלות הכי הרבה כדי להקל עליכם למצוא תשובות מהירות.</p>
+
+    <!-- قسم שיעורים -->
+    <section class="faq-section">
+      <h2>שיעורים</h2>
+      <div class="faq-item"><button class="faq-question">איך ניתן להזמין שיעור? <span class="icon">+</span></button><div class="faq-answer">ניתן להזמין שיעור דרך העמוד הראשי בלחיצה על "הזמן שיעור חדש".</div></div>
+      <div class="faq-item"><button class="faq-question">מה משך השיעור? <span class="icon">+</span></button><div class="faq-answer"> משך כל שיעור הוא 60 דקות וניתו להאריך.</div></div>
+      <div class="faq-item"><button class="faq-question">האם אפשר לבחור מורה מסוים? <span class="icon">+</span></button><div class="faq-answer">כן, ניתן לבחור מורה מתוך רשימת המורים הזמינים.</div></div>
+      <div class="faq-item"><button class="faq-question">כמה זמן מראש צריך להזמין? <span class="icon">+</span></button><div class="faq-answer">מומלץ להזמין לפחות יומיים מראש.</div></div>
+      <div class="faq-item"><button class="faq-question">האם יש שיעורים קבוצתיים? <span class="icon">+</span></button><div class="faq-answer">כן, אנו מציעים שיעורים קבוצתיים במחירים מיוחדים.</div></div>
+    </section>
+
+    <!-- قسم תשלומים -->
+    <section class="faq-section">
+      <h2>תשלומים</h2>
+      <div class="faq-item"><button class="faq-question">איך ניתן לשלם עבור שיעור? <span class="icon">+</span></button><div class="faq-answer">ניתן לשלם אונליין באמצעות כרטיס אשראי או פייפאל.</div></div>
+      <div class="faq-item"><button class="faq-question">האם אפשר לשלם במזומן? <span class="icon">+</span></button><div class="faq-answer">לא, אנו מקבלים תשלומים דיגיטליים בלבד.</div></div>
+      <div class="faq-item"><button class="faq-question">מה קורה אם אני מבטל שיעור? <span class="icon">+</span></button><div class="faq-answer">ביטול עד 24 שעות לפני השיעור מזכה בהחזר מלא.</div></div>
+      <div class="faq-item"><button class="faq-question">האם יש הנחות לקבוצות? <span class="icon">+</span></button><div class="faq-answer">כן, קיימות הנחות מיוחדות לקבוצות תלמידים.</div></div>
+    </section>
+
+    <!-- قسم מערכת האתר -->
+    <section class="faq-section">
+      <h2>מערכת האתר</h2>
+      <div class="faq-item"><button class="faq-question">איך נרשמים לאתר? <span class="icon">+</span></button><div class="faq-answer">לחצו על כפתור "הרשמה" ומלאו את הפרטים הנדרשים.</div></div>
+      <div class="faq-item"><button class="faq-question">שכחתי סיסמה, מה עושים? <span class="icon">+</span></button><div class="faq-answer">ניתן לאפס סיסמה דרך הקישור "שכחת סיסמה?".</div></div>
+      <div class="faq-item"><button class="faq-question">איך מעדכנים פרטים אישיים? <span class="icon">+</span></button><div class="faq-answer">בתפריט האישי ניתן לשנות פרטים אישיים בכל עת.</div></div>
+      <div class="faq-item"><button class="faq-question">האם אפשר לצפות בשיעורים מוקלטים? <span class="icon">+</span></button><div class="faq-answer">כן, שיעורים מוקלטים זמינים באזור האישי לאחר סיום השיעור.</div></div>
+    </section>
+
+    <!-- قسم טכני -->
+    <section class="faq-section">
+      <h2>טכני</h2>
+      <div class="faq-item"><button class="faq-question">מה דרישות המערכת? <span class="icon">+</span></button><div class="faq-answer">דרוש מחשב או טאבלט עם חיבור אינטרנט ומצלמה.</div></div>
+      <div class="faq-item"><button class="faq-question">האם ניתן להשתמש בנייד? <span class="icon">+</span></button><div class="faq-answer">כן, האתר מותאם לשימוש בסמארטפונים.</div></div>
+      <div class="faq-item"><button class="faq-question">נתקלתי בתקלה, למי פונים? <span class="icon">+</span></button><div class="faq-answer">אפשר לפנות לתמיכה דרך עמוד "צור קשר".</div></div>
+
+    </section>
+
+  </main>
+
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const answer = button.nextElementSibling;
+        const icon = button.querySelector('.icon');
+        
+        document.querySelectorAll('.faq-answer').forEach(ans => {
+          if (ans !== answer) ans.classList.remove('show');
+        });
+        document.querySelectorAll('.faq-question').forEach(btn => {
+          if (btn !== button) {
+            btn.classList.remove('active');
+            btn.querySelector('.icon').textContent = '+';
+          }
+        });
+
+        answer.classList.toggle('show');
+        button.classList.toggle('active');
+        icon.textContent = answer.classList.contains('show') ? '-' : '+';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>  לרכישת קורס תלמיד</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- FullCalendar CSS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="nc.css" />
+</head>
+<body class="student-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+  
+  <a href="student.html"> <img src="images/logo.png" alt="logo" />  </a>
+    <span class="site-name">iTutor</span>
+  </div>
+
+    </div>
+    <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+       <a href="#" onclick="openModal(); return false;">שליחת הודעה</a>
+
+          <a href="track3.html">מעקב אחרי הודעות</a>
+          <a href="messages3.html">כל ההודעות</a>
+        </div>
+      </div>
+
+    <a href="newlesson.html" class="simple-link">הזמנת שיעור</a>
+    <a href="scalender.html" class="simple-link">יומן אישי</a>
+    <a href="newcource.html" class="simple-link">לרכישת קורס</a>
+    <a href="student_feedback.html" class="simple-link">  משוב מורים </a>
+   
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+
+  
+</header>
+
+
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header1">
+  <img src="images/logo.png" class="modal-logo" alt="Logo">
+  <h2>הגדרות</h2>
+</div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body1">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<section class="page-head">
+  <h1>לרכישת קורס</h1>
+  <p class="sub">בחרי קורס והוסיפי לעגלה. <span id="resultCount">0</span> קורסים נמצאו.</p>
+</section>
+
+<nav id="subjectChips" class="subject-chips"><!-- ימולא דינמית --></nav>
+
+
+<main class="courses-container">
+  <div id="coursesGrid" class="courses-grid"></div>
+</main>
+
+<script>
+  // ====================== נתוני קורסים (3 לכל תחום) ======================
+  const COURSES = [
+    {id:1,  subject:'math', units:3, lessons:16, label:'מתמטיקה – אלגברה יסודות (3 יח״ל)', teacher:'שרה כהן', start:'2025-09-02', end:'2025-11-30', price:850,  rating:4.6, img:'images/math.png', seats:28, desc:'אלגברה בסיסית, משוואות, אי-שוויונות ופתרון בעיות.'},
+    {id:2,  subject:'math', units:4, lessons:18, label:'מתמטיקה – טריגונומטריה ומתקדמים (4 יח״ל)', teacher:'רון שמואלי', start:'2025-09-15', end:'2025-12-10', price:1050, rating:4.7, img:'images/math.png', seats:22, desc:'טריגונומטריה, סדרות, פונקציות והכנה לשאלונים.'},
+    {id:3,  subject:'math', units:5, lessons:24, label:'מתמטיקה – בגרות 5 יח״ל מקיף', teacher:'עמית הדר', start:'2025-09-05', end:'2025-12-20', price:1250, rating:4.9, img:'images/math.png', seats:20, desc:'מסלול מלא ל-5 יח״ל כולל תרגול שאלות ברמת בגרות.'},
+
+    {id:4,  subject:'english', units:null, lessons:14, label:'אנגלית – דיבור למתחילים', teacher:'נטע מזרחי', start:'2025-09-08', end:'2025-11-25', price:650, rating:4.2, img:'images/english.png', seats:26, desc:'בסיסי דיבור, אוצר מילים יומיומי והגייה.'},
+    {id:5,  subject:'english', units:null, lessons:16, label:'אנגלית – דקדוק וכתיבה', teacher:'מיכל אברמוב', start:'2025-09-18', end:'2025-12-05', price:820, rating:4.4, img:'images/english.png', seats:24, desc:'מבני משפט, זמנים וכתיבת חיבורים.'},
+    {id:6,  subject:'english', units:null, lessons:20, label:'אנגלית – שיחה מתקדמת', teacher:'יוסי בן דוד', start:'2025-09-10', end:'2025-12-10', price:980, rating:4.6, img:'images/english.png', seats:18, desc:'תרגול שוטף, דיונים וסימולציות ראיונות.'},
+
+    {id:7,  subject:'hebrew', units:null, lessons:12, label:'עברית – יסודות התחביר', teacher:'גל פרידמן', start:'2025-09-12', end:'2025-11-20', price:600, rating:4.1, img:'images/hebrew.png', seats:30, desc:'תחביר בסיסי וכללי לשון שימושיים.'},
+    {id:8,  subject:'hebrew', units:null, lessons:14, label:'עברית – הבנת הנקרא', teacher:'הילה אוחיון', start:'2025-09-20', end:'2025-12-01', price:720, rating:4.3, img:'images/hebrew.png', seats:28, desc:'אסטרטגיות לקריאה יעילה והרחבת אוצר מילים.'},
+    {id:9,  subject:'hebrew', units:null, lessons:16, label:'עברית – לשון בגרות', teacher:'דניאל רוזן', start:'2025-10-01', end:'2025-12-20', price:820, rating:4.4, img:'images/hebrew.png', seats:24, desc:'הכנה לבחינות לשון ברמה תיכונית.'},
+
+    {id:10, subject:'arabic', units:null, lessons:12, label:'ערבית – אותיות וקריאה', teacher:'עמל חלאילה', start:'2025-09-05', end:'2025-11-15', price:700, rating:4.5, img:'images/arabic.png', seats:24, desc:'אלפבית, קריאה בסיסית והגייה נכונה.'},
+    {id:11, subject:'arabic', units:null, lessons:16, label:'ערבית – מדוברת בסיסית', teacher:'סים עוואד', start:'2025-09-22', end:'2025-12-10', price:780, rating:4.4, img:'images/arabic.png', seats:22, desc:'ביטויים יומיומיים ושיחות קצרות.'},
+    {id:12, subject:'arabic', units:null, lessons:18, label:'ערבית – מדוברת מתקדמת', teacher:'ראמי ח׳ורי', start:'2025-10-05', end:'2025-12-28', price:950, rating:4.6, img:'images/arabic.png', seats:18, desc:'שיחות עומק ודיוק בדקדוק מדוברת.'},
+
+    {id:13, subject:'biology', units:5, lessons:18, label:'ביולוגיה – תאי ומולקולרית (5 יח״ל)', teacher:'דנה פרידמן', start:'2025-09-10', end:'2025-12-22', price:1100, rating:4.7, img:'images/biology.png', seats:20, desc:'מבנה התא, DNA וחלבונים.'},
+    {id:14, subject:'biology', units:5, lessons:20, label:'ביולוגיה – גנטיקה (5 יח״ל)', teacher:'ניצן הדר', start:'2025-09-25', end:'2025-12-30', price:1150, rating:4.8, img:'images/biology.png', seats:18, desc:'תורשה מנדלית, חישובים וסכמות.'},
+    {id:15, subject:'biology', units:5, lessons:16, label:'ביולוגיה – אקולוגיה ומערכות', teacher:'איתן לוי', start:'2025-09-18', end:'2025-12-15', price:980, rating:4.5, img:'images/biology.png', seats:22, desc:'יחסי גומלין וסביבות חיים.'},
+
+    {id:16, subject:'chemistry', units:5, lessons:18, label:'כימיה – אורגנית (5 יח״ל)', teacher:'מרים גולדשטיין', start:'2025-09-18', end:'2025-12-28', price:1250, rating:4.5, img:'images/chemistry.png', seats:22, desc:'מנגנונים, איזומריה וספקטרוסקופיה.'},
+    {id:17, subject:'chemistry', units:5, lessons:20, label:'כימיה – פיזיקלית (5 יח״ל)', teacher:'ערן צור', start:'2025-09-28', end:'2025-12-30', price:1280, rating:4.6, img:'images/chemistry.png', seats:20, desc:'תרמודינמיקה, קינטיקה ושיווי משקל.'},
+    {id:18, subject:'chemistry', units:5, lessons:16, label:'כימיה – אנליטית ומעבדה', teacher:'אלה פרל', start:'2025-10-05', end:'2025-12-25', price:1150, rating:4.4, img:'images/chemistry.png', seats:24, desc:'טיטרציות, כרומטוגרפיה ושיטות ניתוח.'},
+
+    {id:19, subject:'physics', units:5, lessons:20, label:'פיזיקה – מכניקה (5 יח״ל)', teacher:'דוד לוי', start:'2025-09-15', end:'2025-12-25', price:1300, rating:4.9, img:'images/physics.png', seats:15, desc:'קינמטיקה, דינמיקה ושימור תנע.'},
+    {id:20, subject:'physics', units:5, lessons:18, label:'פיזיקה – חשמל ומגנטיות (5 יח״ל)', teacher:'שחר גבע', start:'2025-09-27', end:'2025-12-27', price:1270, rating:4.7, img:'images/physics.png', seats:17, desc:'שדות חשמליים, מעגלים ואינדוקציה.'},
+    {id:21, subject:'physics', units:5, lessons:16, label:'פיזיקה – גלים ואופטיקה (5 יח״ל)', teacher:'מאיה קפלן', start:'2025-10-08', end:'2025-12-29', price:1190, rating:4.6, img:'images/physics.png', seats:19, desc:'תכונות גל, התאבכות ועדשות.'},
+
+    {id:22, subject:'history', units:null, lessons:12, label:'היסטוריה – מלחמות העולם', teacher:'טל ברק', start:'2025-09-20', end:'2025-12-30', price:750, rating:4.3, img:'images/history.png', seats:30, desc:'סקירת WWI ו-WWII ומקורות.'},
+    {id:23, subject:'history', units:null, lessons:14, label:'היסטוריה – המזרח התיכון המודרני', teacher:'אלאד שטרן', start:'2025-10-02', end:'2025-12-22', price:780, rating:4.2, img:'images/history.png', seats:26, desc:'מאורעות עכשוויים ורקע היסטורי.'},
+    {id:24, subject:'history', units:null, lessons:12, label:'היסטוריה – יוון ורומא העתיקה', teacher:'אביגיל כהן', start:'2025-09-25', end:'2025-12-12', price:720, rating:4.1, img:'images/history.png', seats:28, desc:'מקורות קלאסיים וניתוח תרבותי.'},
+
+    {id:25, subject:'literature', units:null, lessons:12, label:'ספרות – שירה קלאסית', teacher:'עדן לוי', start:'2025-09-12', end:'2025-12-10', price:680, rating:4.1, img:'images/literature.png', seats:26, desc:'ניתוח משקלים, חריזה וסמלים.'},
+    {id:26, subject:'literature', units:null, lessons:14, label:'ספרות – פרוזה מודרנית', teacher:'רוני בר', start:'2025-09-30', end:'2025-12-20', price:740, rating:4.2, img:'images/literature.png', seats:24, desc:'קריאה מונחית של יצירות מודרניות.'},
+    {id:27, subject:'literature', units:null, lessons:16, label:'ספרות – הכנה לבגרות', teacher:'יעל דביר', start:'2025-10-06', end:'2025-12-28', price:820, rating:4.3, img:'images/literature.png', seats:22, desc:'חזרות, ניתוח דמויות ומוטיבים.'},
+
+    {id:28, subject:'cs', units:null, lessons:20, label:'מדעי המחשב – יסודות תכנות', teacher:'ערן כספי', start:'2025-09-08', end:'2025-12-18', price:1400, rating:4.9, img:'images/programming.png', seats:16, desc:'חשיבה תכנותית ומבנים בסיסיים.'},
+    {id:29, subject:'cs', units:null, lessons:22, label:'מדעי המחשב – אלגוריתמים ומבני נתונים', teacher:'נועה שמואל', start:'2025-09-22', end:'2025-12-29', price:1450, rating:4.8, img:'images/programming.png', seats:14, desc:'יעילות, חיפוש, מיון ומבנים קלאסיים.'},
+    {id:30, subject:'cs', units:null, lessons:18, label:'מדעי המחשב – פייתון מעשי', teacher:'גיל יעקב', start:'2025-10-10', end:'2025-12-30', price:1200, rating:4.7, img:'images/programming.png', seats:18, desc:'יישומים מעשיים, ספריות וניהול פרויקטים.'}
+  ];
+
+  // ====================== עזרים וסטייט ======================
+  const $ = (s)=>document.querySelector(s);
+  const grid = $('#coursesGrid');
+
+  const filters = {
+    q:'', subject:'all',
+    startFrom:'', startTo:'',
+    minPrice:null, maxPrice:null,
+    sortBy:'reco'
+  };
+
+  const cart = new Map();
+  let coupon = null;
+
+  // ====================== רינדור שטוח (דוגרי) ======================
+  function renderCourses(list){
+    const html = list.map(c=>{
+      const seatClass = c.seats<=5 ? 'seats-badge--low' : (c.seats<=10 ? 'seats-badge--mid' : 'seats-badge--ok');
+      return `
+        <article class="course-card">
+          <div class="thumb">
+            <img src="${c.img}" alt="${c.label}" onerror="this.src='images/subjects/placeholder.jpg'">
+            <div class="seats-badge ${seatClass}">נשארו ${c.seats}</div>
+          </div>
+          <div class="content">
+            <h3 class="title" title="${c.label}">${c.label}</h3>
+            <div class="meta">
+              <span class="chip subj ${c.subject}">${labelSubject(c.subject)}</span>
+              ${c.units ? `<span class="chip units">יח״ל ${c.units}</span>` : ``}
+              <span class="chip teacher">מורה: ${c.teacher}</span>
+              <span class="chip rating" aria-label="דירוג">${stars(c.rating)} ${c.rating.toFixed(1)}</span>
+            </div>
+            <div class="details">
+              <strong>מס׳ שיעורים:</strong> ${c.lessons} •
+              <strong>תאריכים:</strong> ${c.start} — ${c.end} •
+              <strong>פנוי:</strong> ${c.seats}
+            </div>
+            <div class="actions-row">
+              <div class="price">₪${c.price.toLocaleString('he-IL')}</div>
+              <div class="btns">
+                <button class="ghost" data-id="${c.id}" data-action="details">פרטים</button>
+                <button class="primary" data-id="${c.id}" data-action="add" ${c.seats===0?'disabled':''}>${c.seats===0?'מלא':'הוסף לעגלה'}</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+    grid.innerHTML = html || `<div class="empty">לא נמצאו קורסים תואמים</div>`;
+    grid.querySelectorAll('button[data-action="add"]').forEach(b=> b.addEventListener('click', ()=> addToCart(Number(b.dataset.id))));
+    grid.querySelectorAll('button[data-action="details"]').forEach(b=> b.addEventListener('click', ()=> openCourseModal(Number(b.dataset.id))));
+  }
+
+  // ====================== עזרי UI ======================
+  function stars(r){ const f=Math.floor(r), h=(r-f)>=0.5?1:0; return '★'.repeat(f)+(h?'½':'')+'☆'.repeat(5-f-h); }
+  function labelSubject(s){
+    return {math:'מתמטיקה',english:'אנגלית',hebrew:'עברית',arabic:'ערבית',biology:'ביולוגיה',chemistry:'כימיה',physics:'פיזיקה',history:'היסטוריה',literature:'ספרות',cs:'מדעי המחשב'}[s]||s;
+  }
+
+  // ====================== סינון ומיון (רצים אוטומטית) ======================
+  function applyFilters(){
+    const q = filters.q.trim().toLowerCase();
+    const from = filters.startFrom || '1900-01-01';
+    const to   = filters.startTo   || '2999-12-31';
+    const minP = filters.minPrice ?? 0;
+    const maxP = filters.maxPrice ?? 1e9;
+
+    let list = COURSES.filter(c =>
+      (filters.subject==='all' || c.subject===filters.subject) &&
+      (c.start >= from && c.start <= to) &&
+      (c.price >= minP && c.price <= maxP) &&
+      (!q ||
+        c.label.toLowerCase().includes(q) ||
+        c.teacher.toLowerCase().includes(q) ||
+        labelSubject(c.subject).includes(filters.q))
+    );
+
+    switch(filters.sortBy){
+      case 'priceAsc':  list.sort((a,b)=>a.price-b.price); break;
+      case 'priceDesc': list.sort((a,b)=>b.price-a.price); break;
+      case 'date':      list.sort((a,b)=>a.start.localeCompare(b.start)); break;
+      case 'rating':    list.sort((a,b)=>b.rating-a.rating); break;
+      default:          list.sort(defaultSort);
+    }
+    renderCourses(list);
+  }
+
+  // שינויי המסננים מפעילים רינדור מידי
+  ['#q','#subject','#startFrom','#startTo','#minPrice','#maxPrice','#sortBy'].forEach(sel=>{
+    const el = document.querySelector(sel);
+    if (!el) return;
+    const evt = el.tagName === 'INPUT' ? 'input' : 'change';
+    el.addEventListener(evt, ()=>{
+      filters.q = $('#q').value;
+      filters.subject = $('#subject').value;
+      filters.startFrom = $('#startFrom').value;
+      filters.startTo = $('#startTo').value;
+      filters.minPrice = $('#minPrice').value ? Number($('#minPrice').value) : null;
+      filters.maxPrice = $('#maxPrice').value ? Number($('#maxPrice').value) : null;
+      filters.sortBy = $('#sortBy').value;
+      applyFilters();
+    });
+  });
+
+  // כפתורי "סנן/איפוס" (אופציונליים)
+  $('#applyFilters')?.addEventListener('click', applyFilters);
+  $('#resetFilters')?.addEventListener('click', ()=>{
+    $('#q').value=''; $('#subject').value='all'; $('#startFrom').value=''; $('#startTo').value='';
+    $('#minPrice').value=''; $('#maxPrice').value=''; $('#sortBy').value='reco';
+    filters.q=''; filters.subject='all'; filters.startFrom=''; filters.startTo='';
+    filters.minPrice=null; filters.maxPrice=null; filters.sortBy='reco';
+    applyFilters();
+  });
+
+  // ====================== עגלה ======================
+  function addToCart(id){
+    const course = COURSES.find(x=>x.id===id);
+    if (!course) return;
+    if (!cart.has(id)) cart.set(id, {course, qty:1});
+    renderCart(); openCart();
+  }
+  function removeFromCart(id){ cart.delete(id); renderCart(); }
+  function changeQty(id, d){ const it=cart.get(id); if(!it) return; it.qty=Math.max(1, it.qty+d); renderCart(); }
+  function cartTotals(){
+    let sub=0; cart.forEach(({course, qty})=> sub += course.price*qty);
+    let disc = (coupon==='ITUTOR10') ? Math.round(sub*0.10) : 0;
+    return {sub, disc, grand:Math.max(0, sub-disc)};
+  }
+  function renderCart(){
+    const wrap = $('#cartItems');
+    if (cart.size===0) wrap.innerHTML = `<div class="empty">העגלה ריקה</div>`;
+    else wrap.innerHTML = [...cart.values()].map(({course, qty})=>`
+      <div class="cart-item">
+        <div class="ci-thumb"><img src="${course.img}" alt=""></div>
+        <div class="ci-info">
+          <div class="ci-title">${course.label}</div>
+          <div class="ci-meta">מורה: ${course.teacher} • התחלה: ${course.start}</div>
+          <div class="ci-price">₪${course.price.toLocaleString('he-IL')}</div>
+        </div>
+        <div class="ci-qty">
+          <button class="qty" data-id="${course.id}" data-d="-1">−</button>
+          <span>${qty}</span>
+          <button class="qty" data-id="${course.id}" data-d="1">+</button>
+        </div>
+        <button class="remove" data-id="${course.id}" aria-label="הסר">🗑️</button>
+      </div>`).join('');
+    const {sub,disc,grand}=cartTotals();
+    $('#subTotal').textContent = '₪'+sub.toLocaleString('he-IL');
+    $('#discount').textContent = '₪'+disc.toLocaleString('he-IL');
+    $('#grandTotal').textContent = '₪'+grand.toLocaleString('he-IL');
+    let count=0; cart.forEach(v=> count+=v.qty); $('#cartCount').textContent = count;
+    document.querySelectorAll('.remove').forEach(b=> b.addEventListener('click', ()=> removeFromCart(Number(b.dataset.id))));
+    document.querySelectorAll('.qty').forEach(b=> b.addEventListener('click', ()=> changeQty(Number(b.dataset.id), Number(b.dataset.d))));
+  }
+
+  // קופון/תשלום (דמה)
+  $('#applyCoupon').addEventListener('click', ()=>{
+    const code = $('#couponInput').value.trim().toUpperCase();
+    coupon = (code==='ITUTOR10') ? 'ITUTOR10' : null;
+    renderCart(); alert(coupon ? 'קופון הוחל: 10% הנחה' : 'קופון לא תקף');
+  });
+  $('#checkoutBtn').addEventListener('click', ()=>{
+    if (cart.size===0){ alert('העגלה ריקה'); return; }
+    const orderId = 'ORD-' + Math.random().toString(36).slice(2,8).toUpperCase();
+    $('#successText').textContent = `מספר הזמנה: ${orderId}. פרטי הקורסים יישלחו בהודעות.`;
+    closeCart(); openSuccess(); cart.clear(); coupon=null; renderCart();
+  });
+
+  // ====================== מודלים ======================
+  function openCourseModal(id){
+    const c = COURSES.find(x=>x.id===id); if(!c) return;
+    $('#mImg').src = c.img;
+    $('#mTitle').textContent = c.label;
+    let meta = `מורה: ${c.teacher} • תחום: ${labelSubject(c.subject)}`;
+    if (c.units) meta += ` • יח״ל ${c.units}`;
+    meta += ` • דירוג: ${c.rating.toFixed(1)} (${stars(c.rating)})`;
+    $('#mMeta').textContent = meta;
+    $('#mDesc').textContent = c.desc || '';
+    $('#mDates').textContent = `מס׳ שיעורים: ${c.lessons} • תאריכים: ${c.start} — ${c.end} • מקומות פנויים: ${c.seats}`;
+    $('#mPrice').textContent = '₪'+c.price.toLocaleString('he-IL');
+    $('#mAdd').onclick = ()=>{ addToCart(c.id); closeCourseModal(); };
+    openCourseModalEl();
+  }
+  const courseModal = $('#courseModal');
+  function openCourseModalEl(){ courseModal.style.display='flex'; courseModal.setAttribute('aria-hidden','false'); }
+  function closeCourseModal(){ courseModal.style.display='none';  courseModal.setAttribute('aria-hidden','true'); }
+  $('#closeCourseModal').addEventListener('click', closeCourseModal);
+  courseModal.addEventListener('click', e=>{ if(e.target===courseModal) closeCourseModal(); });
+
+  // Drawer עגלה
+  const drawer = $('#cartDrawer');
+  function openCart(){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); }
+  function closeCart(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); }
+  $('#openCart').addEventListener('click', openCart);
+  $('#closeCart').addEventListener('click', closeCart);
+  drawer.addEventListener('click', e=>{ if(e.target===drawer) closeCart(); });
+
+  // מודל הצלחה
+  const successModal = $('#successModal');
+  function openSuccess(){ successModal.style.display='flex'; successModal.setAttribute('aria-hidden','false'); }
+  function closeSuccess(){ successModal.style.display='none'; successModal.setAttribute('aria-hidden','true'); }
+  $('#closeSuccess').addEventListener('click', closeSuccess);
+  $('#newShop').addEventListener('click', closeSuccess);
+
+  // ====================== אתחול: מציג הכול דוגרי ======================
+  renderCourses(COURSES);   // מיד מוצג
+  renderCart();             // עגלה ריקה
+  // ואם המשתמש שינה מסנן – נרנדר מחדש:
+  applyFilters();
+
+  function renderCourses(list){
+  const html = list.map(c => {
+    const seatClass = c.seats<=5 ? 'seats-badge--low' : (c.seats<=10 ? 'seats-badge--mid' : 'seats-badge--ok');
+    return `
+      <article class="course-card">
+        <div class="thumb">
+          <img src="${c.img}" alt="${c.label}" onerror="this.src='images/subjects/placeholder.jpg'">
+          <div class="seats-badge ${seatClass}">נשארו ${c.seats}</div>
+        </div>
+        <div class="content">
+          <h3 class="title" title="${c.label}">${c.label}</h3>
+          <div class="meta">
+            <span class="chip subj ${c.subject}">${labelSubject(c.subject)}</span>
+            ${c.units ? `<span class="chip units">יח״ל ${c.units}</span>` : ``}
+            <span class="chip teacher">מורה: ${c.teacher}</span>
+            <span class="chip rating" aria-label="דירוג">${stars(c.rating)} ${c.rating.toFixed(1)}</span>
+          </div>
+          <div class="details">
+            <strong>מס׳ שיעורים:</strong> ${c.lessons} •
+            <strong>תאריכים:</strong> ${c.start} — ${c.end} •
+            <strong>פנוי:</strong> ${c.seats}
+          </div>
+          <div class="actions-row">
+            <div class="price">₪${c.price.toLocaleString('he-IL')}</div>
+            <div class="btns">
+              <button class="ghost" data-id="${c.id}" data-action="details">פרטים</button>
+              <button class="primary" data-id="${c.id}" data-action="add" ${c.seats===0?'disabled':''}>${c.seats===0?'מלא':'הוסף לעגלה'}</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  grid.innerHTML = html || `<div class="empty">לא נמצאו קורסים תואמים</div>`;
+
+  // עדכון מונה תוצאות
+  const rc = document.getElementById('resultCount');
+  if (rc) rc.textContent = list.length;
+
+  grid.querySelectorAll('button[data-action="add"]').forEach(b=> b.addEventListener('click', ()=> addToCart(Number(b.dataset.id))));
+  grid.querySelectorAll('button[data-action="details"]').forEach(b=> b.addEventListener('click', ()=> openCourseModal(Number(b.dataset.id))));
+}
+const SUBJECT_ORDER = ['math','english','hebrew','arabic','biology','chemistry','physics','history','literature','cs'];
+
+function defaultSort(a,b){
+
+  const ai = SUBJECT_ORDER.indexOf(a.subject), bi = SUBJECT_ORDER.indexOf(b.subject);
+  if (ai !== bi) return ai - bi;
+ 
+  const ua = a.units || 0, ub = b.units || 0;
+  if (ua !== ub) return ub - ua;
+ 
+  return a.start.localeCompare(b.start);
+}
+
+function renderSubjectChips(){
+  const wrap = document.getElementById('subjectChips');
+  if (!wrap) return;
+  const items = ['all', ...SUBJECT_ORDER];
+  wrap.innerHTML = items.map(s =>
+    `<button class="chip-btn" data-s="${s}">${s==='all'?'הכול':labelSubject(s)}</button>`
+  ).join('');
+  const syncActive = ()=>[...wrap.children].forEach(b=> b.classList.toggle('active', b.dataset.s===filters.subject));
+  wrap.addEventListener('click', e=>{
+    const btn = e.target.closest('.chip-btn'); if (!btn) return;
+    filters.subject = btn.dataset.s;
+    const sel = document.getElementById('subject'); if (sel) sel.value = filters.subject;
+    applyFilters(); syncActive();
+  });
+  syncActive();
+}
+
+renderSubjectChips();
+
+
+</script>
+
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderCourses(COURSES); 
+  renderCart(); 
+  applyFilters();
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about3.html">אודות</a></li>
+      <li><a href="contact3.html">צור קשר</a></li>
+      <li><a href="q3.html">שאלות נפוצות</a></li>
+      <li><a href="terms3.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer> 
+
+
+
+
+
+
+<!-- ===== نافذة إرسال رسالة ===== -->
+<div id="messageModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="modal-body">
+      <!-- اختيار الشخص المستقبل -->
+      <div class="form-group full-width-select">
+        <label for="receiver">בחירת הנמען:</label>
+        <select id="receiver">
+          <option value="">-- נא לבחור --</option>
+          <option value="manager">המנהלת הראשית</option>
+          <option value="office">מזכירות ראשית</option>
+          <option value="david">דוד לוי – מורה לפיזיקה</option>
+          <option value="sara">שרה כהן – מורה למתמטיקה</option>
+          <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+          <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+          <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+          <option value="leah">לאה כץ – מורה לביולוגיה</option>
+          <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+          <option value="rachel">רחל שפירא – מורה לעברית</option>
+          <option value="amir">אמיר הלוי – מורה לערבית</option>
+          <option value="tamar">תמר ברק – מורה לספרות</option>
+        </select>
+      </div>
+
+      
+<h3 class="section-title">פרטי השולח</h3>
+<div class="sender-boxes">
+  <div class="info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+  <div class="info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+  <div class="info-box full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+</div>
+
+
+
+
+      <!-- نص الرسالة -->
+      <div class="form-group full-row">
+  <label for="message">תיאור *</label>
+  <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+</div>
+
+
+    </div>
+    
+      <!-- زر إرسال -->
+      <div class="submit-btn-container">
+  <button class="submit-btn">ביצוע</button>
+</div>
+  </div>
+  
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+ function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("messageModal").style.display = "none";
+}
+
+function submitMessage() {
+  const receiver = document.getElementById("receiver").value;
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (!receiver) {
+    errorMsg.style.display = "block";
+  } else {
+    errorMsg.style.display = "none";
+    alert("ההודעה נשלחה בהצלחה ✅");
+    closeModal();
+  }
+}
+
+
+
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      // הצגת תמונת פרופיל ושם
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      // אם אין משתמש מחובר, מחזירים לדף הכניסה
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      // שמירת נתוני המשתמש החדשים
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ");
+
+      // עדכון השם בכותרת הדשבורד מיידית
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+ 
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+
+
+
+
+
+
+function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+
+ const user = JSON.parse(localStorage.getItem("loggedInUser"));
+if (user) {
+  document.getElementById("sender-name").textContent = user.fullName || "---";
+  document.getElementById("sender-phone").textContent = user.phone || "---";
+  document.getElementById("sender-email").textContent = user.email || "---";
+}
+
+}
+
+    
+  </script>
+
+
+</body>
+</html>

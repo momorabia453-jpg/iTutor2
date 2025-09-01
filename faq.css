@@ -1,0 +1,151 @@
+* {
+  font-family: 'Assistant', sans-serif !important;
+}
+
+body {
+  margin: 0;
+  font-family: 'Assistant', sans-serif;
+  background: radial-gradient(circle, #e0f2fe, #bae6fd, #7dd3fc);
+  direction: rtl;
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+/* زر الإغلاق */
+.close-btn {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  background: white;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #3A8DDE;
+  z-index: 1000;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  transition: background 0.3s;
+}
+.close-btn:hover {
+  background: #FFE985;
+}
+
+
+.logo-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.logo-top img {
+  width: 90px;
+  height: auto;
+}
+
+/* صندوق المحتوى */
+.faq-container {
+  background: white;
+  width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* العنوان */
+.faq-container h1 {
+  text-align: center;
+  color: #3A8DDE;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.intro {
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+/* الأقسام */
+.faq-section {
+  margin-bottom: 25px;
+}
+
+.faq-section h2 {
+  font-size: 22px;
+  color: #3A8DDE;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #FFE985;
+}
+
+/* الأسئلة */
+.faq-item {
+  margin-bottom: 10px;
+}
+
+.faq-question {
+  width: 100%;
+  background: #f0f8ff;
+  border: none;
+  padding: 12px;
+  font-size: 16px;
+  text-align: right;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s;
+}
+
+.faq-question:hover {
+  background: #d8ecff;
+}
+
+.icon {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.faq-answer {
+  display: none;
+  background: #f9f9f9;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.faq-answer.show {
+  display: block;
+  animation: slideDown 0.3s ease-in-out;
+}
+
+/* زر العودة */
+.back-btn {
+  display: block;
+  margin: 20px auto 0;
+  background: #3A8DDE;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.back-btn:hover {
+  background: #2a74c7;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

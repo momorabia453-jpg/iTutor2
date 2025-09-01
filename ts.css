@@ -1,0 +1,823 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body {
+  margin: 0;
+  font-family: 'Assistant', sans-serif;
+  direction: rtl;
+  color: #333;
+  font-family: 'Heebo', sans-serif;
+}
+
+* {
+  font-family: 'Assistant', sans-serif !important;
+}
+
+/* ===== الهيدر ===== */
+.dashboard-header {
+  background-color: #c7f0d8; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  position: relative;
+  z-index: 100;
+}
+
+/* ===== اللوغو ===== */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-container img {
+  height: 60px;
+  width: 60px;
+  border-radius: 50%; 
+  object-fit: cover; 
+  border: 2px solid #fff; 
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
+}
+
+.site-name {
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* ===== بطاقة المعلم ===== */
+.profile-wrapper {
+  position: relative;
+  display: inline-block;
+  z-index: 1000;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  padding: 10px 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  gap: 12px;
+  cursor: pointer;
+  width: 200px;
+  position: relative;
+  z-index: 1000;
+  transition: transform 0.2s;
+}
+
+.profile-card:hover {
+  transform: translateY(-2px);
+}
+
+.profile-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ccc;
+}
+
+.profile-info h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.profile-info span {
+  font-size: 13px;
+  color: #3A8DDE;
+}
+
+/* ===== القائمة المنسدلة ===== */
+.profile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 10px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  width: 220px;
+  display: none;
+  z-index: 9999;
+}
+
+.profile-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-menu li {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s;
+}
+
+.profile-menu li:last-child {
+  border-bottom: none;
+  color: crimson;
+  font-weight: bold;
+}
+
+.profile-menu li:hover {
+  background-color: #f5f5f5;
+}
+
+.profile-menu li button {
+  width: auto;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.profile-menu li button:hover {
+  transform: scale(1.05);
+}
+
+.profile-menu.open {
+  display: block;
+}
+
+/* ===== المودال (الإعدادات) ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #e9fff1; /* أخضر فاتح */
+  width: 80%;
+  max-width: 900px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  padding: 20px 30px;
+  position: relative;
+  direction: rtl;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  cursor: pointer;
+  font-size: 28px;
+  font-weight: bold;
+  color: #555;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.modal-logo {
+  width: 60px;
+  height: 60px;
+  display: block;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #333;
+}
+
+.modal-body {
+  display: flex;
+  justify-content: center;  
+  align-items: flex-start;
+  gap: 40px;              
+  width: 100%;
+}
+
+.security-settings,
+.personal-settings {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 40%;               
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.security-settings h3,
+.personal-settings h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.title-line {
+  height: 3px;
+  background-color: #4caf50; 
+  width: 100%;
+  margin: 5px 0 15px 0;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.checkbox {
+  margin-top: 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.save-btn {
+  display: block;
+  margin: 15px auto 0 auto;
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 40%;
+  text-align: center;
+}
+
+.save-btn:hover {
+  background: #3e9142;
+}
+
+
+.dashboard-content h1 {
+  text-align: center;
+  color: #2f7042;
+  margin-top: 20px;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  background-color: #f0fff4;
+}
+
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: black;
+  padding: 10px;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  border-radius: 6px;
+  z-index: 1000;
+  right: 0;
+  text-align: right;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+
+
+.dropbtn {
+  font-size: 20px;  
+
+}
+
+
+.simple-link {
+  font-size: 20px;
+  color: black;
+  text-decoration: none; 
+  padding: 10px;
+ 
+}
+
+.simple-link:hover {
+  color: #3A8DDE; 
+}
+
+
+.welcome-section {
+  color: rgb(4, 0, 0);
+  padding: 30px 50px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+
+.main-footer {
+  background-color: #c7f0d8; 
+  color: #333;
+ padding: 10px 0 15px 0;
+  text-align: center;
+  margin-top: 60px;
+  font-size: 14px;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  color: #333;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.footer-logo img {
+  height: 45px;
+  width: 45px;
+  border-radius: 50%; 
+  object-fit: cover; 
+  border: 2px solid #fff; 
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.footer-links li a {
+ color: #333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-links li a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #333;
+}
+
+
+
+
+
+
+/* ======= Modal - למנהל ולמורה ======= */
+.message-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.message-modal-box {
+  background: white;
+  border-radius: 12px;
+  width: 95%;
+  max-width: 750px;
+  padding: 20px 30px;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.message-modal-header {
+  background-color:  #c7f0d8;
+  padding: 15px 20px;
+  border-radius: 10px;
+  text-align: center;
+  position: relative;
+}
+
+.message-modal-header h2 {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.message-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: white;
+  color: #333;
+  border: none;
+  font-size: 18px;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.message-close-btn:hover {
+  background: #f2f2f2;
+}
+
+.message-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* ===== الاستقبال ===== */
+.message-full-width-select {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.message-full-width-select label {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.message-full-width-select select {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ===== بيانات المستخدم ===== */
+.message-section-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+  text-align: right;
+}
+
+.message-sender-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.message-info-box {
+  background-color: #f3f6f9;
+  padding: 12px 18px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 200px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.message-full-width {
+  flex-basis: 100%;
+}
+
+/* ===== الرسالة ===== */
+.message-form-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.message-form-group label {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.message-full-row {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.message-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  font-size: 16px;
+  font-family: 'Assistant', sans-serif;
+  box-sizing: border-box;
+}
+
+
+.message-submit-btn-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.message-submit-btn {
+  background-color:  #c7f0d8;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.message-submit-btn:hover {
+  background-color:  #c7f0d8;
+}
+
+
+:root{
+  /* تميمة المعلّمة */
+  --teacher-main:#c7f0d8;   /* اللون اللي طلبتيه */
+  --teacher-main-ink:#3a5f4b; /* نص غامق مناسب */
+  --teacher-bg:#f3fff8;     /* خلفية فاتحة مشتقة من اللون */
+
+  --text:#333;
+
+  /* ألوان المواد (للأحداث داخل التقويم فقط) */
+  --c-math:#6c5ce7;
+  --c-english:#2d98da;
+  --c-hebrew:#20bf6b;
+  --c-physics:#e17055;
+  --c-chemistry:#00b894;
+  --c-biology:#10ac84;
+  --c-history:#fd9644;
+  --c-cs:#0984e3;
+  --c-arabic:#e84393;
+  --c-literature:#b388ff;
+
+  /* ألوان الحالة */
+  --st-pending:#f1c40f;
+  --st-approved:#2ecc71;
+  --st-canceled:#e57373;
+}
+
+/* أساس الصفحة المخصوصة */
+#tc-root *{ box-sizing:border-box; }
+#tc-root{
+  direction:rtl;
+  font-family:'Assistant','Heebo',sans-serif;
+  color:var(--text);
+  background:var(--teacher-bg);
+}
+
+/* شريط التحكم */
+#tc-root .tc-controls{
+  max-width:1100px;
+  margin:18px auto 8px;
+  padding:10px 14px;
+  background:#fff;
+  border:2px solid var(--teacher-main);
+  border-radius:12px;
+  display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+  box-shadow:0 4px 12px rgba(0,0,0,.06);
+}
+#tc-root .tc-status-filter{ display:flex; gap:8px; align-items:center; }
+#tc-root .tc-status-filter span{ font-weight:700; color:var(--teacher-main-ink); margin-inline-end:6px; }
+#tc-root .tc-status-filter label{
+  display:inline-flex; gap:6px; align-items:center; padding:4px 8px;
+  border:1px solid rgba(58,95,75,.15); border-radius:8px; background:#ffffff;
+  font-size:14px;
+}
+#tc-root .tc-status-filter input[type="checkbox"]{ accent-color:var(--teacher-main); }
+
+#tc-root .tc-subject-filter label{ display:flex; gap:8px; align-items:center; color:var(--teacher-main-ink); }
+#tc-root .tc-subject-filter select{
+  padding:8px 10px; border:1px solid rgba(58,95,75,.2); border-radius:8px; background:#fff;
+}
+
+#tc-root .tc-search input{
+  padding:8px 10px; border:1px solid rgba(58,95,75,.2); border-radius:8px; min-width:220px; background:#fff;
+}
+
+#tc-root .tc-view-switch{ margin-inline-start:auto; display:flex; gap:6px; }
+#tc-root .tc-view-btn{
+  padding:8px 12px; border:1px solid rgba(58,95,75,.25); border-radius:10px; background:#fff; cursor:pointer; font-weight:700; color:var(--teacher-main-ink);
+}
+#tc-root .tc-view-btn.tc-active{
+  background:var(--teacher-main);
+  border-color:var(--teacher-main);
+  color:#103c28;
+}
+
+/* غلاف التقويم */
+#tc-root .tc-calendar-wrap{
+  max-width:1100px;
+  margin:8px auto 24px;
+  padding:16px;
+  background:#fff;
+  border:2px solid var(--teacher-main);
+  border-radius:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+#tc-root #tc-calendar{ min-height:640px; }
+
+/* FullCalendar */
+#tc-root .fc{ direction:rtl; }
+#tc-root .fc .fc-view-harness, #tc-root .fc .fc-scrollgrid{
+  border-radius:12px; overflow:hidden;
+}
+#tc-root .fc .fc-toolbar-title{ font-weight:800; color:var(--teacher-main-ink); }
+#tc-root .fc .fc-button{
+  border-radius:10px; border:1px solid rgba(58,95,75,.25); background:#fff; color:var(--teacher-main-ink);
+}
+#tc-root .fc .fc-button:hover{ background:#f7fff9; }
+#tc-root .fc .fc-button-primary:not(:disabled).fc-button-active,
+#tc-root .fc .fc-button-primary:not(:disabled):active{
+  background:var(--teacher-main); color:#103c28; border-color:var(--teacher-main);
+}
+
+/* أحداث التقويم: لون حسب المادة */
+#tc-root .fc-event{ color:#000 !important; font-weight:600; border-width:2px !important; }
+#tc-root .fc-event.subj-math{ border-color:var(--c-math) !important; background:color-mix(in srgb, var(--c-math) 18%, white) !important; }
+#tc-root .fc-event.subj-english{ border-color:var(--c-english) !important; background:color-mix(in srgb, var(--c-english) 18%, white) !important; }
+#tc-root .fc-event.subj-hebrew{ border-color:var(--c-hebrew) !important; background:color-mix(in srgb, var(--c-hebrew) 18%, white) !important; }
+#tc-root .fc-event.subj-physics{ border-color:var(--c-physics) !important; background:color-mix(in srgb, var(--c-physics) 18%, white) !important; }
+#tc-root .fc-event.subj-chemistry{ border-color:var(--c-chemistry) !important; background:color-mix(in srgb, var(--c-chemistry) 18%, white) !important; }
+#tc-root .fc-event.subj-biology{ border-color:var(--c-biology) !important; background:color-mix(in srgb, var(--c-biology) 18%, white) !important; }
+#tc-root .fc-event.subj-history{ border-color:var(--c-history) !important; background:color-mix(in srgb, var(--c-history) 18%, white) !important; }
+#tc-root .fc-event.subj-cs{ border-color:var(--c-cs) !important; background:color-mix(in srgb, var(--c-cs) 18%, white) !important; }
+#tc-root .fc-event.subj-arabic{ border-color:var(--c-arabic) !important; background:color-mix(in srgb, var(--c-arabic) 18%, white) !important; }
+#tc-root .fc-event.subj-literature{ border-color:var(--c-literature) !important; background:color-mix(in srgb, var(--c-literature) 18%, white) !important; }
+
+/* محتوى الحدث (بادجات الحالة) */
+#tc-root .tc-ev-wrap{ display:flex; flex-direction:column; gap:4px; }
+#tc-root .tc-ev-title{ font-size:13px; line-height:1.2; }
+#tc-root .tc-ev-badges{ display:flex; gap:6px; }
+#tc-root .tc-badge{
+  display:inline-flex; align-items:center; gap:6px; padding:2px 6px; border-radius:999px; font-size:11px; font-weight:800; color:#fff;
+}
+#tc-root .tc-badge-pending{ background:var(--st-pending); }
+#tc-root .tc-badge-approved{ background:var(--st-approved); }
+#tc-root .tc-badge-canceled{ background:var(--st-canceled); }
+
+/* إظهار الملغي بخط مشطوب */
+#tc-root .fc-event.status-canceled .tc-ev-title{ text-decoration: line-through; opacity:.75; }
+
+/* المودال */
+#tc-root .tc-modal{
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,.35);
+  justify-content:center; align-items:center; z-index:1000;
+}
+#tc-root .tc-modal-content{
+  width:min(560px,92vw); background:#fff; border-radius:14px;
+  padding:18px 20px; position:relative;
+  border:2px solid var(--teacher-main);
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+}
+#tc-root .tc-modal-content h3{ margin:6px 0 14px; color:var(--teacher-main-ink); font-weight:800; }
+#tc-root .tc-close{
+  position:absolute; top:10px; inset-inline-end:12px;
+  font-size:22px; cursor:pointer; background:transparent; border:none; color:#577e6a;
+}
+#tc-root .tc-close:hover{ color:#2a4c3b; }
+
+#tc-root .tc-details .tc-details-header{
+  padding:10px 14px; border-radius:10px; margin-bottom:12px; color:#fff; font-weight:800;
+}
+#tc-root .tc-details-header.subj-math{ background: var(--c-math); }
+#tc-root .tc-details-header.subj-english{ background: var(--c-english); }
+#tc-root .tc-details-header.subj-hebrew{ background: var(--c-hebrew); }
+#tc-root .tc-details-header.subj-physics{ background: var(--c-physics); }
+#tc-root .tc-details-header.subj-chemistry{ background: var(--c-chemistry); }
+#tc-root .tc-details-header.subj-biology{ background: var(--c-biology); }
+#tc-root .tc-details-header.subj-history{ background: var(--c-history); }
+#tc-root .tc-details-header.subj-cs{ background: var(--c-cs); }
+#tc-root .tc-details-header.subj-arabic{ background: var(--c-arabic); }
+#tc-root .tc-details-header.subj-literature{ background: var(--c-literature); }
+
+#tc-root .tc-details-body .tc-row{ display:flex; gap:8px; align-items:center; margin:6px 0; }
+#tc-root .tc-details-body .tc-row span{ width:90px; color:#6a8b7a; }
+
+#tc-root .tc-actions{
+  display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;
+}
+#tc-root .tc-act-btn{
+  padding:10px 12px; border:none; border-radius:10px; font-weight:800; cursor:pointer; color:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+#tc-root .tc-act-btn.approve{ background:var(--st-approved); }
+#tc-root .tc-act-btn.decline{ background:#ff7675; }
+#tc-root .tc-act-btn.cancel{ background:#e67e22; }
+#tc-root .tc-act-btn.restore{ background:#74b9ff; }
+
+/* تجاوب */
+@media (max-width: 768px){
+  #tc-root .tc-controls{ padding:10px; }
+  #tc-root #tc-calendar{ min-height:540px; }
+  #tc-root .tc-search input{ min-width:140px; }
+}
+
+
+/* ضعي هذا في آخر سطر بالملف */
+header.dashboard-header,
+.dashboard-header {
+  background-color: #c7f0d8 !important;
+  color: #333 !important;
+}
+
+footer.main-footer,
+.main-footer {
+  background-color: #c7f0d8 !important;
+  color: #333 !important;
+}
+
+/* لو في ثيم قديم ملوّن العناصر الداخلية */
+.dashboard-header * { color: inherit !important; }
+.main-footer * { color: inherit !important; }
+
+

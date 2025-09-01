@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>מורה יומן אישי</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="tl.css" />
+</head>
+<body class="teacher-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+    <a href="teacher.html">  <img src="images/logo.png" alt="logo" /> </a>
+    <span class="site-name">iTutor</span>
+  </div>
+
+   <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+          <a href="#" onclick="openModal('messageModal')">שליחת הודעה</a>
+
+          <a href="track2.html">מעקב אחרי הודעות</a>
+          <a href="messages2.html">כל ההודעות</a>
+        </div>
+      </div>
+
+       <a href="tcalender.html" class="simple-link">יומן אישי</a>
+       <a href="teacher_lessons.html" class="simple-link">  ניהול שיעורים </a>
+    <a href="teacher_feedback.html" class="simple-link">  מתן משוב </a>
+
+      
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header">
+      <img src="images/logo.png" alt="Logo" class="modal-logo" />
+      <h2>הגדרות</h2>
+    </div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <main class="page-wrap">
+    <!-- ===== פס עליון: פעולות ומסננים ===== -->
+    <section class="topbar">
+      <div class="filters-row">
+        <!-- הערות בקוד בעברית בלבד -->
+        <div class="filter-group">
+          <label for="fromDate">מתאריך</label>
+          <input type="date" id="fromDate">
+        </div>
+        <div class="filter-group">
+          <label for="toDate">עד תאריך</label>
+          <input type="date" id="toDate">
+        </div>
+
+        <div class="filter-group">
+          <label for="subject">תחום</label>
+          <select id="subject">
+            <option value="all">הכול</option>
+            <option value="math">מתמטיקה</option>
+            <option value="english">אנגלית</option>
+            <option value="physics">פיזיקה</option>
+            <option value="chemistry">כימיה</option>
+            <option value="biology">ביולוגיה</option>
+          </select>
+        </div>
+
+        <div class="filter-search">
+          <input id="q" type="text" placeholder="חיפוש לפי תלמיד/ת, מורה, זום..." />
+        </div>
+
+        <div class="filter-actions">
+          <button id="quickToday">היום</button>
+          <button id="quickWeek">שבוע</button>
+          <button id="applyFilters" class="primary">סנן</button>
+          <button id="resetFilters" class="ghost">איפוס</button>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="addLessonBtn" class="add-btn">➕ הוסף שיעור</button>
+      </div>
+    </section>
+
+    <!-- ===== טבלת שיעורים ===== -->
+    <section class="table-section">
+      <div class="section-head">
+        <h3>רשימת שיעורים</h3>
+        <div class="legend">
+          <span class="status done">בוצע</span>
+          <span class="status pending">ממתין</span>
+          <span class="status canceled">מבוטל</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="lessonsTable">
+          <thead>
+            <tr>
+              <th>תאריך</th>
+              <th>שעה</th>
+              <th>תחום</th>
+              <th>תלמיד/ה</th>
+              <th>זום</th>
+              <th>סטטוס</th>
+              <th>פעולות</th>
+            </tr>
+          </thead>
+          <tbody id="lessonsBody">
+            <!-- שורות מוזנות דינמית -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div>© 2025 iTutor • ניהול שיעורים למורה</div>
+  </footer>
+
+  <!-- ===== מודל הוספה/עריכה ===== -->
+  <div id="lessonModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">✖</span>
+      <div class="modal-header">
+        <img src="images/logo.png" class="modal-logo" alt="logo">
+        <h2 id="modalTitle">הוספת שיעור</h2>
+      </div>
+
+      <form id="lessonForm" class="modal-form">
+        <!-- הערות: כל ההסברים בקוד בעברית בלבד -->
+        <input type="hidden" id="lessonId">
+
+        <div class="form-row">
+          <div class="field">
+            <label for="fDate">תאריך</label>
+            <input type="date" id="fDate" required>
+          </div>
+          <div class="field">
+            <label for="fTime">שעה</label>
+            <input type="time" id="fTime" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="fSubject">תחום</label>
+            <select id="fSubject" required>
+              <option value="">— בחרי/בחר —</option>
+              <option value="math">מתמטיקה</option>
+              <option value="english">אנגלית</option>
+              <option value="physics">פיזיקה</option>
+              <option value="chemistry">כימיה</option>
+              <option value="biology">ביולוגיה</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fStudent">תלמיד/ה</label>
+            <input type="text" id="fStudent" placeholder="שם מלא" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field full">
+            <label for="fZoom">קישור זום</label>
+            <input type="url" id="fZoom" placeholder="https://zoom.us/j/XXXXXXXXXX" required>
+            <small class="hint">סוג השיעור באתר הוא זום בלבד — יש להזין קישור זום תקין.</small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="fStatus">סטטוס</label>
+            <select id="fStatus" required>
+              <option value="ממתין">ממתין</option>
+              <option value="בוצע">בוצע</option>
+              <option value="מבוטל">מבוטל</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="primary">שמירה</button>
+          <button type="button" class="ghost" id="cancelModal">ביטול</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================== נתוני דמה התחלתיים ===========================
+    // הערה: לא מוחקים דוגמאות קיימות — הוספה תוסיף מעל הנוכחיים.
+    const lessons = [
+      // ממתין (למעלה)
+      {id:1, date:'2025-08-12', time:'09:00', subject:'math',      student:'נועה סגל',      zoom:'https://zoom.us/j/100100100', status:'ממתין'},
+      {id:2, date:'2025-08-12', time:'11:00', subject:'english',   student:'דניאל כהן',     zoom:'https://zoom.us/j/100200200', status:'ממתין'},
+      {id:3, date:'2025-08-13', time:'10:30', subject:'physics',   student:'אורי לוי',      zoom:'https://zoom.us/j/100300300', status:'ממתין'},
+      {id:4, date:'2025-08-14', time:'08:30', subject:'chemistry', student:'מאיה בן-צור',   zoom:'https://zoom.us/j/100400400', status:'ממתין'},
+      {id:5, date:'2025-08-14', time:'12:00', subject:'biology',   student:'עלמה רון',      zoom:'https://zoom.us/j/100500500', status:'ממתין'},
+
+      // בוצע (באמצע)
+      {id:6, date:'2025-08-09', time:'13:00', subject:'math',      student:'אלון כץ',       zoom:'https://zoom.us/j/200100100', status:'בוצע'},
+      {id:7, date:'2025-08-08', time:'16:00', subject:'english',   student:'נועה שלו',      zoom:'https://zoom.us/j/200200200', status:'בוצע'},
+      {id:8, date:'2025-08-07', time:'15:15', subject:'physics',   student:'גל שמואלי',     zoom:'https://zoom.us/j/200300300', status:'בוצע'},
+      {id:9, date:'2025-08-06', time:'09:45', subject:'chemistry', student:'יעל ברזילי',    zoom:'https://zoom.us/j/200400400', status:'בוצע'},
+      {id:10,date:'2025-08-05', time:'10:00', subject:'biology',   student:'אריאל הדר',     zoom:'https://zoom.us/j/200500500', status:'בוצע'},
+
+      // מבוטל (למטה)
+      {id:11,date:'2025-08-10', time:'17:30', subject:'math',      student:'תמר גפן',       zoom:'https://zoom.us/j/300100100', status:'מבוטל'},
+      {id:12,date:'2025-08-03', time:'12:30', subject:'english',   student:'אביתר שניאור',  zoom:'https://zoom.us/j/300200200', status:'מבוטל'},
+      {id:13,date:'2025-08-02', time:'18:00', subject:'physics',   student:'עדי צור',       zoom:'https://zoom.us/j/300300300', status:'מבוטל'},
+      {id:14,date:'2025-08-01', time:'14:30', subject:'chemistry', student:'יובל הלוי',     zoom:'https://zoom.us/j/300400400', status:'מבוטל'},
+      {id:15,date:'2025-07-31', time:'08:00', subject:'biology',   student:'שחר עזרא',      zoom:'https://zoom.us/j/300500500', status:'מבוטל'}
+    ];
+
+    // =========================== עזרי תצוגה ===========================
+    const $ = (s)=>document.querySelector(s);
+    const lessonsBody = $('#lessonsBody');
+    const fromDateEl = $('#fromDate');
+    const toDateEl   = $('#toDate');
+    const subjectEl  = $('#subject');
+    const qEl        = $('#q');
+
+    // תווית תחום
+    function labelSubject(s){
+      return {math:'מתמטיקה',english:'אנגלית',physics:'פיזיקה',chemistry:'כימיה',biology:'ביולוגיה'}[s] || s;
+    }
+    // מחלקת סטטוס
+    function statusClass(st){
+      return st === 'בוצע' ? 'done' : (st === 'ממתין' ? 'pending' : 'canceled');
+    }
+
+    // =========================== מסננים ומהירים ===========================
+    function toISO(d){ return d.toISOString().split('T')[0]; }
+
+    // ברירת מחדל: שבוע נוכחי
+    (function setDefaults(){
+      const now=new Date();
+      const start=new Date(now); start.setDate(now.getDate()-3);
+      const end=new Date(now);   end.setDate(now.getDate()+3);
+      fromDateEl.value = toISO(start);
+      toDateEl.value   = toISO(end);
+    })();
+
+    $('#quickToday').addEventListener('click', ()=>{
+      const now=new Date();
+      fromDateEl.value = toISO(now);
+      toDateEl.value   = toISO(now);
+      render();
+    });
+
+    $('#quickWeek').addEventListener('click', ()=>{
+      const now=new Date();
+      const start=new Date(now); start.setDate(now.getDate()-3);
+      const end=new Date(now);   end.setDate(now.getDate()+3);
+      fromDateEl.value = toISO(start);
+      toDateEl.value   = toISO(end);
+      render();
+    });
+
+    $('#applyFilters').addEventListener('click', render);
+    $('#resetFilters').addEventListener('click', ()=>{
+      subjectEl.value='all'; qEl.value='';
+      const now=new Date();
+      const start=new Date(now); start.setDate(now.getDate()-3);
+      const end=new Date(now);   end.setDate(now.getDate()+3);
+      fromDateEl.value = toISO(start);
+      toDateEl.value   = toISO(end);
+      render();
+    });
+
+    // =========================== מיון לפי סטטוס ===========================
+    // סדר: ממתין ↑, בוצע, מבוטל ↓. בתוך כל סטטוס: לפי תאריך+שעה
+    function sortLessons(arr){
+      const order = {'ממתין':0,'בוצע':1,'מבוטל':2};
+      return [...arr].sort((a,b)=>{
+        const so = order[a.status]-order[b.status];
+        if (so!==0) return so;
+        const ad = a.date.localeCompare(b.date);
+        if (ad!==0) return ad;
+        return a.time.localeCompare(b.time);
+      });
+    }
+
+    // =========================== רינדור טבלה ===========================
+    function render(){
+      const from = fromDateEl.value || '1900-01-01';
+      const to   = toDateEl.value   || '2999-12-31';
+      const subj = subjectEl.value;
+      const q    = (qEl.value||'').trim();
+
+      let rows = lessons.filter(x => x.date >= from && x.date <= to);
+      if (subj !== 'all') rows = rows.filter(x => x.subject === subj);
+      if (q){
+        const qq=q.toLowerCase();
+        rows = rows.filter(x =>
+          x.student.toLowerCase().includes(qq) ||
+          labelSubject(x.subject).includes(q) ||
+          x.zoom.toLowerCase().includes(qq)
+        );
+      }
+
+      rows = sortLessons(rows);
+
+      lessonsBody.innerHTML = rows.map(r=>`
+        <tr>
+          <td>${r.date}</td>
+          <td>${r.time}</td>
+          <td>${labelSubject(r.subject)}</td>
+          <td>${r.student}</td>
+          <td>
+            <a class="zoom-link" href="${r.zoom}" target="_blank" rel="noopener">פתח זום</a>
+            <span class="zoom-hint">${r.zoom.replace('https://','')}</span>
+          </td>
+          <td><span class="status ${statusClass(r.status)}">${r.status}</span></td>
+          <td class="actions">
+            <button class="edit-btn" data-id="${r.id}">✏️ עריכה</button>
+            <button class="delete-btn" data-id="${r.id}">🗑️ מחיקה</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // חיבור אירועי עריכה/מחיקה
+      document.querySelectorAll('.edit-btn').forEach(b=> b.addEventListener('click', onEdit));
+      document.querySelectorAll('.delete-btn').forEach(b=> b.addEventListener('click', onDelete));
+    }
+
+    // =========================== מודל הוספה/עריכה ===========================
+    const modal = $('#lessonModal');
+    const closeModalBtn = $('#closeModal');
+    const cancelModalBtn= $('#cancelModal');
+    const addLessonBtn  = $('#addLessonBtn');
+    const modalTitle    = $('#modalTitle');
+    const form          = $('#lessonForm');
+
+    addLessonBtn.addEventListener('click', ()=>{
+      modalTitle.textContent = 'הוספת שיעור';
+      form.reset();
+      $('#lessonId').value = '';
+      openModal();
+    });
+
+    function onEdit(e){
+      const id = Number(e.currentTarget.dataset.id);
+      const item = lessons.find(x=>x.id===id);
+      if (!item) return;
+      modalTitle.textContent = 'עריכת שיעור';
+      $('#lessonId').value = item.id;
+      $('#fDate').value    = item.date;
+      $('#fTime').value    = item.time;
+      $('#fSubject').value = item.subject;
+      $('#fStudent').value = item.student;
+      $('#fZoom').value    = item.zoom;
+      $('#fStatus').value  = item.status;
+      openModal();
+    }
+
+    function onDelete(e){
+      const id = Number(e.currentTarget.dataset.id);
+      const item = lessons.find(x=>x.id===id);
+      if (!item) return;
+      if (confirm(`למחוק את השיעור של ${item.student} בתאריך ${item.date}?`)){
+        const idx = lessons.findIndex(x=>x.id===id);
+        lessons.splice(idx,1);
+        render();
+      }
+    }
+
+    function openModal(){ modal.style.display='flex'; modal.setAttribute('aria-hidden','false'); }
+    function closeModal(){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+
+    // שמירה (הוספה/עדכון)
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const id = $('#lessonId').value ? Number($('#lessonId').value) : null;
+      const payload = {
+        id: id ?? (Math.max(0,...lessons.map(x=>x.id))+1),
+        date: $('#fDate').value,
+        time: $('#fTime').value,
+        subject: $('#fSubject').value,
+        student: $('#fStudent').value.trim(),
+        zoom: $('#fZoom').value.trim(),
+        status: $('#fStatus').value
+      };
+
+      if (id){
+        const idx = lessons.findIndex(x=>x.id===id);
+        if (idx>-1) lessons[idx] = payload;
+      } else {
+        // הוספה — לא מוחק כלום, רק מוסיף
+        lessons.push(payload);
+      }
+
+      closeModal();
+      render();
+    });
+
+    // אתחול ראשוני
+    render();
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about2.html">אודות</a></li>
+      <li><a href="contact2.html">צור קשר</a></li>
+      <li><a href="q2.html">שאלות נפוצות</a></li>
+      <li><a href="terms2.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== نافذة إرسال رسالة ===== -->
+<div id="messageModal" class="message-modal-overlay">
+  <div class="message-modal-box">
+    
+    <div class="message-modal-header">
+      <button class="message-close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="message-modal-body">
+
+     
+      <div class="message-form-group message-full-width-select">
+        <label for="receiver">בחירת הנמען:</label>
+        <select id="receiver">
+          <option value="">-- נא לבחור --</option>
+          <option value="manager">המנהלת הראשית</option>
+          <option value="office">מזכירות ראשית</option>
+          <option value="david">דוד לוי – מורה לפיזיקה</option>
+          <option value="sara">שרה כהן – מורה למתמטיקה</option>
+          <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+          <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+          <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+          <option value="leah">לאה כץ – מורה לביולוגיה</option>
+          <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+          <option value="rachel">רחל שפירא – מורה לעברית</option>
+          <option value="amir">אמיר הלוי – מורה לערבית</option>
+          <option value="tamar">תמר ברק – מורה לספרות</option>
+        </select>
+      </div>
+
+     
+      <h3 class="message-section-title">פרטי השולח</h3>
+      <div class="message-sender-boxes">
+        <div class="message-info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+        <div class="message-info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+        <div class="message-info-box message-full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+      </div>
+
+      
+      <div class="message-form-group message-full-row">
+        <label for="message">תיאור *</label>
+        <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+      </div>
+
+    </div>
+
+    
+    <div class="message-submit-btn-container">
+      <button class="message-submit-btn">ביצוע</button>
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+
+
+
+<script>
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ✅");
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+    
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+
+  
+ const user = JSON.parse(localStorage.getItem("loggedInUser"));
+if (user) {
+  document.getElementById("sender-name").textContent = user.fullName || "---";
+  document.getElementById("sender-phone").textContent = user.phone || "---";
+  document.getElementById("sender-email").textContent = user.email || "---";
+}
+
+}
+
+
+
+
+</script>
+<script>
+
+ 
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (loggedInUser) {
+    document.getElementById("sender-name").textContent = loggedInUser.fullName;
+    document.getElementById("sender-phone").textContent = loggedInUser.phone;
+    document.getElementById("sender-email").textContent = loggedInUser.email;
+  } else { 
+    document.getElementById("sender-name").textContent = "---";
+    document.getElementById("sender-phone").textContent = "---";
+    document.getElementById("sender-email").textContent = "---";
+  }
+</script>
+
+<script>
+  function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('messageModal').style.display = 'none';
+  }
+</script>
+
+
+
+
+</body>
+</html>

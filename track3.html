@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> תלמיד מעקב אחרי הודעות </title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- FullCalendar CSS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="student.css" />
+</head>
+<body class="student-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+  
+  <a href="student.html"></a>  <img src="images/logo.png" alt="logo" />  </a>
+    <span class="site-name">iTutor</span>
+  </div>
+
+    </div>
+    <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+       <a href="#" onclick="openModal(); return false;">שליחת הודעה</a>
+
+          <a href="track3.html">מעקב אחרי הודעות</a>
+          <a href="messages3.html">כל ההודעות</a>
+        </div>
+      </div>
+
+    <a href="newlesson.html" class="simple-link">הזמנת שיעור</a>
+    <a href="scalender.html" class="simple-link">יומן אישי</a>
+    <a href="newcource.html" class="simple-link">לרכישת קורס</a>
+    <a href="student_feedback.html" class="simple-link">  משוב מורים </a>
+   
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+
+  
+</header>
+
+
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header1">
+  <img src="images/logo.png" class="modal-logo" alt="Logo">
+  <h2>הגדרות</h2>
+</div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body1">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+ <main class="messages-page">
+    <h1 class="page-title">מעקב אחרי הודעות - תלמיד</h1>
+
+    <section class="filters">
+      <div class="filter-item">
+        <label for="viewAs">הצג כ:</label>
+        <select id="viewAs">
+          <option value="student" selected>תלמיד</option>
+          <option value="teacher">מורה</option>
+          <option value="manager">מנהל</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label for="directionFilter">כיוון</label>
+        <select id="directionFilter">
+          <option value="all">הכל</option>
+          <option value="in">נכנס</option>
+          <option value="out">יוצא</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label for="statusFilter">סטטוס</label>
+        <select id="statusFilter">
+          <option value="all">הכל</option>
+          <option value="read">נקרא</option>
+          <option value="unread">לא נקרא</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label for="fromDate">מתאריך</label>
+        <input type="date" id="fromDate">
+      </div>
+
+      <div class="filter-item">
+        <label for="toDate">עד תאריך</label>
+        <input type="date" id="toDate">
+      </div>
+
+      <div class="filter-item filter-search">
+        <label for="searchInput">חיפוש</label>
+        <input type="text" id="searchInput" placeholder="חפש לפי נושא, תוכן, שם...">
+      </div>
+
+      <div class="filter-actions">
+        <button id="clearFilters" class="btn secondary">נקה מסננים</button>
+        <button id="exportCsv" class="btn">ייצוא CSV</button>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table class="messages-table" aria-label="טבלת הודעות">
+        <thead>
+          <tr>
+            <th>תאריך ושעה</th>
+            <th>שולח</th>
+            <th>נמען</th>
+            <th>נושא</th>
+            <th>תוכן</th>
+            <th>סטטוס</th>
+            <th>כיוון</th>
+            <th>פעולות</th>
+          </tr>
+        </thead>
+        <tbody id="messagesBody"></tbody>
+      </table>
+    </section>
+
+    <nav class="pagination" id="pagination" aria-label="עימוד"></nav>
+  </main>
+
+  <div class="msg-modal" id="messageViewModal" aria-hidden="true">
+    <div class="msg-modal-content" role="dialog" aria-modal="true" aria-labelledby="messageModalTitle">
+      <button class="msg-modal-close" id="messageModalClose" aria-label="סגור">✖</button>
+      <h2 id="messageModalTitle">צפייה בהודעה</h2>
+      <div class="modal-grid">
+        <div><strong>תאריך ושעה:</strong> <span id="msgDate"></span></div>
+        <div><strong>שולח:</strong> <span id="msgSender"></span></div>
+        <div><strong>נמען:</strong> <span id="msgReceiver"></span></div>
+        <div><strong>נושא:</strong> <span id="msgSubject"></span></div>
+      </div>
+      <div class="modal-body" id="msgContent"></div>
+      <div class="modal-actions">
+        <button id="toggleMsgReadBtn" class="btn">סמן כנקרא/לא נקרא</button>
+        <button id="messageCloseBtn" class="btn secondary">סגירה</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROLE_LABEL = { student: "תלמיד", teacher: "מורה", manager: "מנהל" };
+
+    let MESSAGES = [
+      {id:"s1", timestamp:"2025-08-10T08:05:00", sender:{name:"מחנכת יעל",role:"teacher"}, receiver:{name:"נועם ישראלי",role:"student"}, subject:"מערכת לשבוע הבא", content:"מצורפת מערכת שעות מעודכנת.", status:"read"},
+      {id:"s2", timestamp:"2025-08-10T08:40:00", sender:{name:"נועם ישראלי",role:"student"}, receiver:{name:"מחנכת יעל",role:"teacher"}, subject:"היעדרות", content:"אהיה אצל הרופא היום בשעה 12:00.", status:"unread"},
+      {id:"s3", timestamp:"2025-08-10T09:15:00", sender:{name:"הנהלה",role:"manager"}, receiver:{name:"נועם ישראלי",role:"student"}, subject:"כללי התנהגות", content:"נא לעבור על הכללים לקראת תחילת השנה.", status:"read"},
+      {id:"s4", timestamp:"2025-08-10T10:10:00", sender:{name:"נועם ישראלי",role:"student"}, receiver:{name:"הנהלה",role:"manager"}, subject:"בירור ספרייה", content:"האם הספרייה פתוחה היום אחרי הלימודים?", status:"unread"},
+      {id:"s5", timestamp:"2025-08-10T11:05:00", sender:{name:"מורת מתמטיקה עדי",role:"teacher"}, receiver:{name:"נועם ישראלי",role:"student"}, subject:"שעור תגבור", content:"תזכורת לשיעור תגבור מחר ב-16:00.", status:"read"},
+      {id:"s6", timestamp:"2025-08-10T12:25:00", sender:{name:"נועם ישראלי",role:"student"}, receiver:{name:"מורת מתמטיקה עדי",role:"teacher"}, subject:"שאלה על שיעורי בית", content:"בתרגיל 4 לא ברור לי סעיף ב'.", status:"unread"},
+      {id:"s7", timestamp:"2025-08-09T08:30:00", sender:{name:"מורה היסטוריה רותם",role:"teacher"}, receiver:{name:"נועם ישראלי",role:"student"}, subject:"מקורות לקריאה", content:"בדוק את העמודים 45-52 בספר.", status:"read"},
+      {id:"s8", timestamp:"2025-08-09T09:18:00", sender:{name:"נועם ישראלי",role:"student"}, receiver:{name:"מורה היסטוריה רותם",role:"teacher"}, subject:"שאלה על עבודה", content:"אפשר להגיש בקובץ PDF?", status:"unread"},
+      {id:"s9", timestamp:"2025-08-09T11:00:00", sender:{name:"יועצת לימודית",role:"manager"}, receiver:{name:"נועם ישראלי",role:"student"}, subject:"מפגש ייעוץ", content:"תיאמנו מפגש ליום שלישי 13:00.", status:"read"},
+      {id:"s10", timestamp:"2025-08-09T12:50:00", sender:{name:"נועם ישראלי",role:"student"}, receiver:{name:"יועצת לימודית",role:"manager"}, subject:"אישור הגעה", content:"מאשר הגעה למפגש.", status:"unread"},
+      {id:"s11", timestamp:"2025-08-08T08:10:00", sender:{name:"מורה לאנגלית דנה",role:"teacher"}, receiver:{name:"נועם ישראלי",role:"student"}, subject:"הקלטת שיעור", content:"העליתי הקלטה של השיעור האחרון.", status:"read"},
+      {id:"s12", timestamp:"2025-08-08T09:35:00", sender:{name:"נועם ישראלי",role:"student"}, receiver:{name:"מורה לאנגלית דנה",role:"teacher"}, subject:"הבהרה על פרויקט", content:"מה המשקל של המצגת בציון?", status:"unread"},
+      {id:"s13", timestamp:"2025-08-08T11:25:00", sender:{name:"רכז מגמה",role:"manager"}, receiver:{name:"נועם ישראלי",role:"student"}, subject:"בחירת מגמה", content:"תזכורת למלא טופס בחירת מגמה.", status:"read"},
+      {id:"s14", timestamp:"2025-08-08T13:05:00", sender:{name:"נועם ישראלי",role:"student"}, receiver:{name:"רכז מגמה",role:"manager"}, subject:"שאלה על מגמה", content:"האם אפשר לשלב מחשבים עם כימיה?", status:"unread"},
+      {id:"s15", timestamp:"2025-08-07T08:00:00", sender:{name:"מורה לפיזיקה איתי",role:"teacher"}, receiver:{name:"נועם ישראלי",role:"student"}, subject:"תרגול למבחן", content:"מצורף דף תרגול. מומלץ לפתור עד יום ראשון.", status:"read"},
+      {id:"s16", timestamp:"2025-08-07T09:42:00", sender:{name:"נועם ישראלי",role:"student"}, receiver:{name:"מורה לפיזיקה איתי",role:"teacher"}, subject:"בדיקת תרגיל", content:"אפשר הערות על סעיף 3?", status:"unread"},
+      {id:"s17", timestamp:"2025-08-06T10:20:00", sender:{name:"מורה לחינוך גופני גל",role:"teacher"}, receiver:{name:"נועם ישראלי",role:"student"}, subject:"ציוד לשיעור", content:"נא להביא נעלי ספורט ובקבוק מים.", status:"read"},
+      {id:"s18", timestamp:"2025-08-06T12:00:00", sender:{name:"נועם ישראלי",role:"student"}, receiver:{name:"מורה לחינוך גופני גל",role:"teacher"}, subject:"פטור זמני", content:"יש לי כאבים בקרסול, אפשר הקלה לשבוע?", status:"unread"},
+      {id:"s19", timestamp:"2025-08-05T14:30:00", sender:{name:"הנהלה",role:"manager"}, receiver:{name:"נועם ישראלי",role:"student"}, subject:"אירוע בית ספרי", content:"ערב הורים ב-18/08 בשעה 19:00.", status:"read"},
+      {id:"s20", timestamp:"2025-08-05T15:55:00", sender:{name:"נועם ישראלי",role:"student"}, receiver:{name:"הנהלה",role:"manager"}, subject:"התנדבות", content:"מעוניין להצטרף לצוות ההתנדבות.", status:"unread"}
+    ];
+
+    const state = { viewAs:"student", direction:"all", status:"all", q:"", from:null, to:null, page:1, perPage:6, currentViewedId:null };
+
+    function formatDateTime(iso){
+      const d=new Date(iso);
+      return `${d.toLocaleDateString("he-IL",{year:"numeric",month:"2-digit",day:"2-digit"})} ${d.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}`;
+    }
+    function roleChip(role){ return `<span class="role-chip ${role}">${ROLE_LABEL[role]||role}</span>`; }
+    function statusBadge(status){ return `<span class="badge ${status}">${status==="read"?"נקרא":"לא נקרא"}</span>`; }
+    function directionLabel(dir){ return dir==="in"?"נכנס":"יוצא"; }
+
+    function applyFilters(){
+      const { viewAs, direction, status, q, from, to } = state;
+      function mapDirectionForView(msg){ const isOut=msg.sender.role===viewAs; const isIn=msg.receiver.role===viewAs; return { ...msg, _viewDir:isOut?"out":(isIn?"in":"out") }; }
+      return MESSAGES.map(mapDirectionForView).filter(m=>{
+        if(direction!=="all"&&m._viewDir!==direction) return false;
+        if(status!=="all"&&m.status!==status) return false;
+        if(from && new Date(m.timestamp)<new Date(from)) return false;
+        if(to){ const t=new Date(to); t.setHours(23,59,59,999); if(new Date(m.timestamp)>t) return false; }
+        if(q && !(m.subject+" "+m.content+" "+m.sender.name+" "+m.receiver.name).toLowerCase().includes(q.toLowerCase())) return false;
+        if(m.sender.role!==viewAs && m.receiver.role!==viewAs) return false;
+        return true;
+      }).sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+    }
+
+    function renderTable(){
+      const rows=applyFilters();
+      const body=document.getElementById("messagesBody");
+      const total=rows.length; const pages=Math.max(1,Math.ceil(total/state.perPage)); if(state.page>pages) state.page=pages;
+      const start=(state.page-1)*state.perPage; const slice=rows.slice(start,start+state.perPage);
+      body.innerHTML=slice.map(m=>`<tr>
+        <td data-label="תאריך ושעה">${formatDateTime(m.timestamp)}</td>
+        <td data-label="שולח">${m.sender.name} ${roleChip(m.sender.role)}</td>
+        <td data-label="נמען">${m.receiver.name} ${roleChip(m.receiver.role)}</td>
+        <td data-label="נושא">${m.subject}</td>
+        <td data-label="תוכן">${m.content.length>80? m.content.slice(0,80)+"..." : m.content}</td>
+        <td data-label="סטטוס">${statusBadge(m.status)}</td>
+        <td data-label="כיוון">${directionLabel(m._viewDir)}</td>
+        <td data-label="פעולות" class="row-actions">
+          <button class="action-link" data-action="view" data-id="${m.id}">צפייה</button>
+          <button class="action-link" data-action="toggle" data-id="${m.id}">נקרא/לא נקרא</button>
+        </td>
+      </tr>`).join("");
+      renderPagination(pages);
+    }
+
+    function renderPagination(pages){
+      const nav=document.getElementById("pagination");
+      nav.innerHTML=Array.from({length:pages},(_,i)=>`<button class="page-btn ${i+1===state.page?'active':''}" data-page="${i+1}">${i+1}</button>`).join("");
+    }
+
+    function openMessageModal(id){
+      state.currentViewedId=id;
+      const m=MESSAGES.find(m=>m.id===id); if(!m) return;
+      document.getElementById("msgDate").textContent=formatDateTime(m.timestamp);
+      document.getElementById("msgSender").textContent=`${m.sender.name} (${ROLE_LABEL[m.sender.role]})`;
+      document.getElementById("msgReceiver").textContent=`${m.receiver.name} (${ROLE_LABEL[m.receiver.role]})`;
+      document.getElementById("msgSubject").textContent=m.subject;
+      document.getElementById("msgContent").textContent=m.content;
+      document.getElementById("messageViewModal").classList.add("open");
+    }
+
+    function closeMessageModal(){ document.getElementById("messageViewModal").classList.remove("open"); state.currentViewedId=null; }
+
+    function toggleRead(id){ const i=MESSAGES.findIndex(m=>m.id===id); if(i===-1) return; MESSAGES[i].status=MESSAGES[i].status==="read"?"unread":"read"; renderTable(); }
+
+    function exportCsv(){
+      const rows=applyFilters();
+      const header=["תאריך ושעה","שולח","תפקיד שולח","נמען","תפקיד נמען","נושא","תוכן","סטטוס","כיוון"];
+      const data=rows.map(m=>[formatDateTime(m.timestamp),m.sender.name,ROLE_LABEL[m.sender.role]||m.sender.role,m.receiver.name,ROLE_LABEL[m.receiver.role]||m.receiver.role,m.subject.replace(/(\r?\n)+/g," "),m.content.replace(/(\r?\ن)+/g," "),m.status==="read"?"נקרא":"לא נקרא",directionLabel(m._viewDir)]);
+      const csv=[header,...data].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}); const url=URL.createObjectURL(blob);
+      const a=document.createElement("a"); a.href=url; a.download="messages_student_export.csv"; a.click(); URL.revokeObjectURL(url);
+    }
+
+    function bindEvents(){
+      document.getElementById("viewAs").addEventListener("change",e=>{state.viewAs=e.target.value;state.page=1;renderTable();});
+      document.getElementById("directionFilter").addEventListener("change",e=>{state.direction=e.target.value;state.page=1;renderTable();});
+      document.getElementById("statusFilter").addEventListener("change",e=>{state.status=e.target.value;state.page=1;renderTable();});
+      document.getElementById("fromDate").addEventListener("change",e=>{state.from=e.target.value||null;state.page=1;renderTable();});
+      document.getElementById("toDate").addEventListener("change",e=>{state.to=e.target.value||null;state.page=1;renderTable();});
+      document.getElementById("searchInput").addEventListener("input",e=>{state.q=e.target.value;state.page=1;renderTable();});
+      document.getElementById("clearFilters").addEventListener("click",()=>{state.direction="all";state.status="all";state.q="";state.from=null;state.to=null;state.page=1;document.getElementById("directionFilter").value="all";document.getElementById("statusFilter").value="all";document.getElementById("searchInput").value="";document.getElementById("fromDate").value="";document.getElementById("toDate").value="";renderTable();});
+      document.getElementById("exportCsv").addEventListener("click",exportCsv);
+      document.getElementById("pagination").addEventListener("click",e=>{const btn=e.target.closest(".page-btn");if(!btn)return;state.page=Number(btn.dataset.page||1);renderTable();});
+      document.getElementById("messagesBody").addEventListener("click",e=>{const btn=e.target.closest(".action-link");if(!btn)return;const id=btn.dataset.id;const action=btn.dataset.action;if(action==="view")openMessageModal(id);if(action==="toggle")toggleRead(id);});
+      document.getElementById("messageModalClose").addEventListener("click",closeMessageModal);
+      document.getElementById("messageCloseBtn").addEventListener("click",closeMessageModal);
+      document.getElementById("toggleMsgReadBtn").addEventListener("click",()=>{if(!state.currentViewedId)return;toggleRead(state.currentViewedId);});
+      document.getElementById("messageViewModal").addEventListener("click",e=>{if(e.target.id==="messageViewModal")closeMessageModal();});
+    }
+
+    function init(){bindEvents();renderTable();}
+    document.addEventListener("DOMContentLoaded",init);
+  </script>
+
+
+
+
+
+
+
+
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about3.html">אודות</a></li>
+      <li><a href="contact3.html">צור קשר</a></li>
+      <li><a href="q3.html">שאלות נפוצות</a></li>
+      <li><a href="terms3.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer> 
+
+
+
+
+
+
+<!-- ===== نافذة إرسال رسالة ===== -->
+<div id="messageModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="modal-body">
+      <!-- اختيار الشخص المستقبل -->
+      <div class="form-group full-width-select">
+        <label for="receiver">בחירת הנמען:</label>
+        <select id="receiver">
+          <option value="">-- נא לבחור --</option>
+          <option value="manager">המנהלת הראשית</option>
+          <option value="office">מזכירות ראשית</option>
+          <option value="david">דוד לוי – מורה לפיזיקה</option>
+          <option value="sara">שרה כהן – מורה למתמטיקה</option>
+          <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+          <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+          <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+          <option value="leah">לאה כץ – מורה לביולוגיה</option>
+          <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+          <option value="rachel">רחל שפירא – מורה לעברית</option>
+          <option value="amir">אמיר הלוי – מורה לערבית</option>
+          <option value="tamar">תמר ברק – מורה לספרות</option>
+        </select>
+      </div>
+
+      
+<h3 class="section-title">פרטי השולח</h3>
+<div class="sender-boxes">
+  <div class="info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+  <div class="info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+  <div class="info-box full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+</div>
+
+
+
+
+      <!-- نص الرسالة -->
+      <div class="form-group full-row">
+  <label for="message">תיאור *</label>
+  <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+</div>
+
+
+    </div>
+    
+      <!-- زر إرسال -->
+      <div class="submit-btn-container">
+  <button class="submit-btn">ביצוע</button>
+</div>
+  </div>
+  
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+ function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("messageModal").style.display = "none";
+}
+
+function submitMessage() {
+  const receiver = document.getElementById("receiver").value;
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (!receiver) {
+    errorMsg.style.display = "block";
+  } else {
+    errorMsg.style.display = "none";
+    alert("ההודעה נשלחה בהצלחה ✅");
+    closeModal();
+  }
+}
+
+
+
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      // הצגת תמונת פרופיל ושם
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      // אם אין משתמש מחובר, מחזירים לדף הכניסה
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      // שמירת נתוני המשתמש החדשים
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ");
+
+      // עדכון השם בכותרת הדשבורד מיידית
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+ 
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+
+
+
+
+
+
+function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+
+  // تعبئة تفاصيل المستخدم تلقائيًا داخل نافذة ההודעה
+ const user = JSON.parse(localStorage.getItem("loggedInUser"));
+if (user) {
+  document.getElementById("sender-name").textContent = user.fullName || "---";
+  document.getElementById("sender-phone").textContent = user.phone || "---";
+  document.getElementById("sender-email").textContent = user.email || "---";
+}
+
+}
+
+    
+  </script>
+
+
+</body>
+</html>

@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> תלמיד</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- FullCalendar CSS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="student.css" />
+</head>
+<body class="student-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+  
+  <a href="student.html"></a>  <img src="images/logo.png" alt="logo" />  </a>
+    <span class="site-name">iTutor</span>
+  </div>
+
+    </div>
+    <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+       <a href="#" onclick="openModal(); return false;">שליחת הודעה</a>
+
+          <a href="track3.html">מעקב אחרי הודעות</a>
+          <a href="messages3.html">כל ההודעות</a>
+        </div>
+      </div>
+
+    <a href="newlesson.html" class="simple-link">הזמנת שיעור</a>
+    <a href="scalender.html" class="simple-link">יומן אישי</a>
+    <a href="newcource.html" class="simple-link">לרכישת קורס</a>
+    <a href="student_feedback.html" class="simple-link">  משוב מורים </a>
+   
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+
+  
+</header>
+
+
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header1">
+  <img src="images/logo.png" class="modal-logo" alt="Logo">
+  <h2>הגדרות</h2>
+</div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body1">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<!-- ===== גוף הדף (תלמיד) ===== -->
+<main class="student-feedback-page">
+
+  <!-- כותרת הדף -->
+  <h1 class="page-title">המשובים שלי – תלמיד</h1>
+
+  <!-- אזור: המשובים שהתלמיד כתב על מורים -->
+  <section class="feedback-section">
+    <h2>המשובים שכתבתי על מורים</h2>
+    <div id="my-reviews-list" class="feedback-list"></div>
+  </section>
+
+  <!-- אזור: המשובים שהתלמיד קיבל ממורים -->
+  <section class="feedback-section">
+    <h2>המשובים שקיבלתי ממורים</h2>
+    <div id="received-reviews-list" class="feedback-list"></div>
+  </section>
+
+  <!-- אזור: שיעורים של התלמיד שעדיין לא דורגו -->
+  <section class="feedback-section">
+    <h2>שיעורים שעדיין לא דורגו</h2>
+    <div id="pending-mylessons-list" class="feedback-list"></div>
+  </section>
+
+  <!-- ===== המודאל להוספת משוב (תלמיד) ===== -->
+  <div id="addStudentReviewModal" class="modal1" style="display:none;">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeAddStudentReviewModal()">✖</span>
+      <h2>הוסף משוב על שיעור שלקחתי</h2>
+      <form id="studentReviewForm">
+        <label>שם המורה:</label>
+        <input type="text" id="sr-teacher" required>
+
+        <label>שם הקורס/מקצוע:</label>
+        <input type="text" id="sr-course" required>
+
+        <label>תאריך השיעור:</label>
+        <input type="date" id="sr-date" required>
+
+        <label>המשוב:</label>
+        <textarea id="sr-comment" rows="3" required></textarea>
+
+        <label>דירוג:</label>
+        <select id="sr-rating" required>
+          <option value="">בחר דירוג</option>
+          <option value="5">⭐⭐⭐⭐⭐</option>
+          <option value="4">⭐⭐⭐⭐</option>
+          <option value="3">⭐⭐⭐</option>
+          <option value="2">⭐⭐</option>
+          <option value="1">⭐</option>
+        </select>
+
+        <button type="submit" class="btn">שמור משוב</button>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ===================== נתוני דוגמה (תלמיד) =====================
+// משובים שהתלמיד כתב על מורים (אני -> מורים)
+const myWrittenReviews = [
+  { course: "אלגברה", teacher: "שרה כהן", date: "2025-08-01", comment: "הסבר מצוין ודוגמאות ברורות", rating: 5 },
+  { course: "אנגלית", teacher: "יוסי בן דוד", date: "2025-08-03", comment: "תרגולים עזרו לשפר את הכתיבה", rating: 4 },
+  { course: "פיזיקה",  teacher: "דוד לוי",   date: "2025-08-04", comment: "קצת מהר אבל למדתי הרבה", rating: 4 }
+];
+
+// משובים שהתלמיד קיבל מהמורים (מורים -> אני)
+const receivedFromTeachers = [
+  { course: "אלגברה",  teacher: "שרה כהן", date: "2025-08-02", comment: "שיפור משמעותי בהבנת החומר", rating: 5 },
+  { course: "אנגלית",   teacher: "יוסי בן דוד", date: "2025-08-05", comment: "לשפר דיוק בתחביר, התקדמות טובה", rating: 4 },
+  { course: "פיזיקה",   teacher: "דוד לוי", date: "2025-08-06", comment: "השתתפות יפה, להעמיק בתרגילים", rating: 4 }
+];
+
+// שיעורים של התלמיד שעדיין לא דורגו ע"י התלמיד
+const pendingMyLessons = [
+  { course: "סטטיסטיקה", date: "2025-08-11", teacher: "לאה כץ" },
+  { course: "ספרות",     date: "2025-08-13", teacher: "תמר ברק" },
+  { course: "הסתברות",   date: "2025-08-16", teacher: "אלי פרידמן" }
+];
+
+// ===== פונקציות עזר לתצוגה =====
+function createReviewCard(title, name, date, comment, rating) {
+  // title: "מורה" או "מאת" בהתאם להקשר
+  return `
+    <div class="feedback-card">
+      <h3>${title}: ${name}</h3>
+      <p><strong>תאריך:</strong> ${date}</p>
+      <p><strong>הערה:</strong> ${comment}</p>
+      <p><strong>דירוג:</strong> ${"⭐".repeat(rating)}</p>
+    </div>
+  `;
+}
+
+function createPendingLessonCard(course, date, teacher) {
+  // כרטיס לשיעור שלא דורג עם כפתור לפתיחת מודאל הוספת משוב
+  return `
+    <div class="feedback-card pending">
+      <h3>${course}</h3>
+      <p><strong>תאריך:</strong> ${date}</p>
+      <p><strong>מורה:</strong> ${teacher}</p>
+      <button class="btn" onclick="openAddStudentReviewModal('${teacher}', '${date}', '${course}')">הוסף משוב</button>
+    </div>
+  `;
+}
+
+// ===== הצגת הנתונים בעמוד (תלמיד) =====
+// המשובים שכתבתי על מורים
+document.getElementById("my-reviews-list").innerHTML = myWrittenReviews
+  .map(r => createReviewCard("מורה", r.teacher, r.date, r.comment, r.rating))
+  .join("");
+
+// המשובים שקיבלתי מהמורים
+document.getElementById("received-reviews-list").innerHTML = receivedFromTeachers
+  .map(r => createReviewCard("מאת", r.teacher, r.date, r.comment, r.rating))
+  .join("");
+
+// שיעורים שעדיין לא דורגו על-ידי התלמיד
+document.getElementById("pending-mylessons-list").innerHTML = pendingMyLessons
+  .map(l => createPendingLessonCard(l.course, l.date, l.teacher))
+  .join("");
+
+// ===== מודאל הוספת משוב (תלמיד) =====
+function openAddStudentReviewModal(teacherName = "", lessonDate = "", courseName = "") {
+  document.getElementById("addStudentReviewModal").style.display = "flex";
+  document.getElementById("sr-teacher").value = teacherName;
+  document.getElementById("sr-date").value = lessonDate;
+  document.getElementById("sr-course").value = courseName;
+  document.getElementById("sr-comment").value = "";
+  document.getElementById("sr-rating").value = "";
+}
+
+function closeAddStudentReviewModal() {
+  document.getElementById("addStudentReviewModal").style.display = "none";
+}
+
+// סגירה בלחיצה מחוץ לחלון
+window.addEventListener("click", (e) => {
+  const modal = document.getElementById("addStudentReviewModal");
+  if (e.target === modal) modal.style.display = "none";
+});
+
+// ===== שמירת משוב חדש של התלמיד =====
+document.getElementById("studentReviewForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const teacher = document.getElementById("sr-teacher").value;
+  const date    = document.getElementById("sr-date").value;
+  const course  = document.getElementById("sr-course").value;
+  const comment = document.getElementById("sr-comment").value;
+  const rating  = parseInt(document.getElementById("sr-rating").value);
+
+  // מוסיפים את המשוב החדש ל"רשימת המשובים שכתבתי"
+  myWrittenReviews.push({ course, teacher, date, comment, rating });
+
+  // רענון התצוגה של העמודה הראשונה
+  document.getElementById("my-reviews-list").innerHTML = myWrittenReviews
+    .map(r => createReviewCard("מורה", r.teacher, r.date, r.comment, r.rating))
+    .join("");
+
+  // אם השיעור הופיע ב"טרם דורגו" — נסיר אותו מהרשימה
+  const idx = pendingMyLessons.findIndex(l => l.course === course && l.date === date && l.teacher === teacher);
+  if (idx > -1) {
+    pendingMyLessons.splice(idx, 1);
+    document.getElementById("pending-mylessons-list").innerHTML = pendingMyLessons
+      .map(l => createPendingLessonCard(l.course, l.date, l.teacher))
+      .join("");
+  }
+
+  // סגירת המודאל
+  closeAddStudentReviewModal();
+});
+</script>
+
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about3.html">אודות</a></li>
+      <li><a href="contact3.html">צור קשר</a></li>
+      <li><a href="q3.html">שאלות נפוצות</a></li>
+      <li><a href="terms3.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer> 
+
+
+
+<div id="messageModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="modal-body">
+      <!-- اختيار الشخص المستقبل -->
+      <div class="form-group full-width-select">
+        <label for="receiver">בחירת הנמען:</label>
+        <select id="receiver">
+          <option value="">-- נא לבחור --</option>
+          <option value="manager">המנהלת הראשית</option>
+          <option value="office">מזכירות ראשית</option>
+          <option value="david">דוד לוי – מורה לפיזיקה</option>
+          <option value="sara">שרה כהן – מורה למתמטיקה</option>
+          <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+          <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+          <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+          <option value="leah">לאה כץ – מורה לביולוגיה</option>
+          <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+          <option value="rachel">רחל שפירא – מורה לעברית</option>
+          <option value="amir">אמיר הלוי – מורה לערבית</option>
+          <option value="tamar">תמר ברק – מורה לספרות</option>
+        </select>
+      </div>
+
+      
+<h3 class="section-title">פרטי השולח</h3>
+<div class="sender-boxes">
+  <div class="info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+  <div class="info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+  <div class="info-box full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+</div>
+
+
+
+
+      <!-- نص الرسالة -->
+      <div class="form-group full-row">
+  <label for="message">תיאור *</label>
+  <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+</div>
+
+
+    </div>
+
+      <div class="submit-btn-container">
+  <button class="submit-btn">ביצוע</button>
+</div>
+  </div>
+  
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+ function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("messageModal").style.display = "none";
+}
+
+function submitMessage() {
+  const receiver = document.getElementById("receiver").value;
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (!receiver) {
+    errorMsg.style.display = "block";
+  } else {
+    errorMsg.style.display = "none";
+    alert("ההודעה נשלחה בהצלחה ✅");
+    closeModal();
+  }
+}
+
+
+
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      // הצגת תמונת פרופיל ושם
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      // אם אין משתמש מחובר, מחזירים לדף הכניסה
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      // שמירת נתוני המשתמש החדשים
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ");
+
+      // עדכון השם בכותרת הדשבורד מיידית
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+ 
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+
+
+
+
+
+
+function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+
+ const user = JSON.parse(localStorage.getItem("loggedInUser"));
+if (user) {
+  document.getElementById("sender-name").textContent = user.fullName || "---";
+  document.getElementById("sender-phone").textContent = user.phone || "---";
+  document.getElementById("sender-email").textContent = user.email || "---";
+}
+
+}
+
+    
+  </script>
+
+
+</body>
+</html>

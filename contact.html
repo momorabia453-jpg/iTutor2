@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>צור קשר - iTutor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+<div class="contact-wrapper">
+  <button class="close-btn" onclick="window.history.back()">✕</button>
+
+  <div class="contact-box">
+    <img src="images/logo.png" alt="Logo" class="logo-small">
+    <h1>צור קשר</h1>
+    <p class="subtitle">נשמח לשמוע ממך – מלא את הטופס ונחזור אליך בהקדם</p>
+
+    <form class="contact-form">
+      <div>
+        <label>שם מלא *</label>
+        <input type="text" required placeholder="שם שם">
+      </div>
+      <div>
+        <label>מספר פלאפון *</label>
+        <input type="tel" required placeholder="000-0000000">
+      </div>
+      <div>
+        <label>אימייל *</label>
+        <input type="email" required placeholder="name@mail.com">
+      </div>
+      <div>
+        <label>סוג המשתמש</label>
+        <select>
+          <option value="">בחר</option>
+          <option value="student">תלמיד</option>
+          <option value="parent">מורה</option>
+        </select>
+      </div>
+      <div class="full-width">
+        <label>נושא *</label>
+        <select required>
+          <option value="">בחר נושא...</option>
+          <option value="support">תמיכה טכנית</option>
+          <option value="lesson">שיעור חדש</option>
+          <option value="other">אחר</option>
+        </select>
+      </div>
+      <div class="full-width">
+        <label>תוכן ההודעה *</label>
+        <textarea rows="4" required placeholder="נא לפרט ככל האפשר..."></textarea>
+      </div>
+      <div class="full-width file-upload">
+        <label>העלאת קבצים</label>
+        <input type="file" multiple>
+      </div>
+      <div class="form-submit">
+        <button type="submit">שליחה</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

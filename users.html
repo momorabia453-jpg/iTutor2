@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>מנהל ניהול משתמשים</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="mange.css" />
+</head>
+<body class="admin-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+   <a href="admin.html"><img src="images/logo.png" alt="logo" /> </a>
+    <span class="site-name">iTutor</span>
+  </div>
+
+ <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+         <a href="#" onclick="openModal('messageModal')">שליחת הודעה</a>
+          <a href="track1.html">מעקב אחרי הודעות</a>
+          <a href="messages1.html">כל ההודעות</a>
+        </div>
+      </div>
+
+
+      <div class="dropdown">
+        <button class="dropbtn">ניהול משאבים</button>
+        <div class="dropdown-content">
+         <a href="users.html">ניהול משתמשים</a>
+          <a href="lesoons.html">ניהול שיעורים</a>
+          <a href="cources.html"> ניהול קורסים</a>
+        </div>
+      </div> 
+
+
+      <a href="acalender.html" class="simple-link">יומן אישי</a>
+    <a href="statistic.html" class="simple-link"> סטטיסטיקות ודוחות</a>
+      <a href="admin_feedback.html" class="simple-link"> הערכות משוב </a>
+  
+
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header">
+      <img src="images/logo.png" alt="Logo" class="modal-logo" />
+      <h2>הגדרות</h2>
+    </div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===== כלים עליונים ===== -->
+  <div class="toolbar">
+    <input id="search" class="search" type="text" placeholder="חיפוש לפי שם/מייל..." />
+    <select id="roleFilter" class="select">
+      <option value="all">כל התפקידים</option>
+      <option value="student">תלמיד</option>
+      <option value="teacher">מורה</option>
+      <option value="manager">מנהלת</option>
+      <option value="parent">הורה</option>
+    </select>
+    <select id="statusFilter" class="select">
+      <option value="all">כל הסטטוסים</option>
+      <option value="active">פעיל</option>
+      <option value="suspended">מושהה</option>
+    </select>
+
+    <button id="addBtn" class="btn primary">+ משתמש חדש</button>
+    <button id="suspendSelected" class="btn">השהה נבחרים</button>
+    <button id="deleteSelected" class="btn danger">מחק נבחרים</button>
+  </div>
+
+  <!-- ===== תוכן ===== -->
+  <div class="container">
+    <div class="panel">
+      <table class="table" id="usersTable">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="checkAll"></th>
+            <th>שם</th>
+            <th>תפקיד</th>
+            <th>מייל</th>
+            <th>סטטוס</th>
+            <th>פעולות</th>
+          </tr>
+        </thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+
+      <div class="pagination">
+        <button id="prevPage" class="page-btn">קודם</button>
+        <span id="pageInfo"></span>
+        <button id="nextPage" class="page-btn">הבא</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== מודל: הוספה/עריכה (שם ייחודי) ===== -->
+  <div class="modal" id="usersModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="usersModalTitle">משתמש חדש</h3>
+        <button class="modal-close" id="usersModalClose">✖</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div>
+            <label class="label">שם מלא</label>
+            <input id="fName" class="input" type="text">
+          </div>
+          <div>
+            <label class="label">תפקיד</label>
+            <select id="fRole" class="input">
+              <option value="student">תלמיד</option>
+              <option value="teacher">מורה</option>
+              <option value="manager">מנהלת</option>
+              <option value="parent">הורה</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">מייל</label>
+            <input id="fEmail" class="input" type="email">
+          </div>
+          <div>
+            <label class="label">סטטוס</label>
+            <select id="fStatus" class="input">
+              <option value="active">פעיל</option>
+              <option value="suspended">מושהה</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="usersCancel">ביטול</button>
+        <button class="btn primary" id="usersSave">שמירה</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ===============================
+  // === נתוני דמו (משתמשים) =====
+  // ===============================
+  const users = [
+    {id:1,  name:'דניאל כהן',  role:'תלמיד',   email:'daniel@example.com',  phone:'050-1111111'},
+    {id:2,  name:'שרה לוי',    role:'תלמידה',  email:'sara@example.com',    phone:'050-2222222'},
+    {id:3,  name:'יוסי בן דוד', role:'מורה',    email:'yossi@example.com',   phone:'050-3333333'},
+    {id:4,  name:'אורי כהן',    role:'תלמיד',   email:'uri@example.com',     phone:'050-4444444'},
+    {id:5,  name:'ליאת רוזן',   role:'מורה',    email:'liat@example.com',    phone:'050-5555555'},
+    {id:6,  name:'רותי בושרי',  role:'מורה',    email:'ruti@example.com',    phone:'050-6666666'},
+    {id:7,  name:'דוד לוי',     role:'מורה',    email:'david@example.com',   phone:'050-7777777'},
+    {id:8,  name:'טל זוהר',     role:'מורה',    email:'tal@example.com',     phone:'050-8888888'},
+    {id:9,  name:'שירה בר',     role:'מורה',    email:'shira@example.com',   phone:'050-9999999'},
+    {id:10, name:'מיקי אברהם',  role:'מורה',    email:'miki@example.com',    phone:'050-1010101'},
+    {id:11, name:'נעמה רז',     role:'מורה',    email:'naama@example.com',   phone:'050-2020202'},
+    {id:12, name:'איתי פרידמן', role:'מורה',    email:'itai@example.com',    phone:'050-3030303'},
+    {id:13, name:'עמית כהן',    role:'תלמיד',   email:'amit@example.com',    phone:'050-4040404'},
+    {id:14, name:'מאיה לוי',    role:'תלמידה',  email:'maya@example.com',    phone:'050-5050505'},
+    {id:15, name:'עידן דניאל',  role:'תלמיד',   email:'idan@example.com',    phone:'050-6060606'},
+    {id:16, name:'עופרי רון',   role:'תלמידה',  email:'ofri@example.com',    phone:'050-7070707'},
+    {id:17, name:'נועם אברהם',  role:'תלמיד',   email:'noam@example.com',    phone:'050-8080808'},
+    {id:18, name:'אביב לוי',    role:'תלמיד',   email:'aviv@example.com',    phone:'050-9090909'},
+    {id:19, name:'גלית בר',     role:'תלמידה',  email:'galit@example.com',   phone:'050-1112222'},
+    {id:20, name:'יואב עוז',    role:'תלמיד',   email:'yoav@example.com',    phone:'050-2223333'},
+    {id:21, name:'רון פרץ',     role:'תלמיד',   email:'ron@example.com',     phone:'050-3334444'},
+    {id:22, name:'אורן לוי',    role:'תלמיד',   email:'oren@example.com',    phone:'050-4445555'},
+    {id:23, name:'אלון כהן',    role:'תלמיד',   email:'alon@example.com',    phone:'050-5556666'},
+    {id:24, name:'דפנה לוי',    role:'תלמידה',  email:'dafna@example.com',   phone:'050-6667777'},
+    {id:25, name:'שחר בר',      role:'תלמיד',   email:'shahar@example.com',  phone:'050-7778888'},
+    {id:26, name:'הילה עוז',    role:'תלמידה',  email:'hila@example.com',    phone:'050-8889999'},
+    {id:27, name:'אסף רון',     role:'תלמיד',   email:'assaf@example.com',   phone:'050-9990000'},
+    {id:28, name:'רועי כהן',    role:'תלמיד',   email:'roi@example.com',     phone:'050-1212121'},
+    {id:29, name:'נעם בר',      role:'תלמידה',  email:'noambar@example.com', phone:'050-2323232'},
+    {id:30, name:'גילי אברהם',  role:'תלמיד',   email:'gili@example.com',    phone:'050-3434343'},
+    {id:31, name:'יעל פרידמן',  role:'תלמידה',  email:'yael@example.com',    phone:'050-4545454'},
+    {id:32, name:'סיוון כהן',   role:'תלמידה',  email:'sivan@example.com',   phone:'050-5656565'},
+    {id:33, name:'אלעד לוי',    role:'תלמיד',   email:'elad@example.com',    phone:'050-6767676'},
+    {id:34, name:'ברוך רון',    role:'תלמיד',   email:'baruch@example.com',  phone:'050-7878787'},
+    {id:35, name:'גדי עוז',     role:'תלמיד',   email:'gadi@example.com',    phone:'050-8989898'},
+    {id:36, name:'אביב פרץ',    role:'תלמיד',   email:'avivp@example.com',   phone:'050-9091919'},
+    {id:37, name:'מיכל כהן',    role:'תלמידה',  email:'michal@example.com',  phone:'050-1213141'},
+    {id:38, name:'רונית בר',    role:'תלמידה',  email:'ronit@example.com',   phone:'050-1415161'},
+    {id:39, name:'חיים לוי',    role:'תלמיד',   email:'haim@example.com',    phone:'050-1718191'},
+    {id:40, name:'שני דניאל',   role:'תלמידה',  email:'shani@example.com',   phone:'050-2021222'}
+  ];
+
+  // =========================================
+  // === נירמול נתונים למניעת "undefined" ====
+  // =========================================
+  // 1) הוספת סטטוס ברירת מחדל לכל רשומה ללא סטטוס
+  // 2) המרת תפקידי עברית -> מפתחות אנגליים עבור הפילטרים
+  users.forEach(u => {
+    if (!('status' in u) || !u.status) u.status = 'active';      // ברירת מחדל
+    if (['תלמיד','תלמידה'].includes(u.role)) u.role = 'student';
+    else if (u.role === 'מורה')                                 u.role = 'teacher';
+    else if (u.role === 'מנהלת' || u.role === 'מנהל')           u.role = 'manager';
+    else if (u.role === 'הורה')                                  u.role = 'parent';
+  });
+
+  // ===============================
+  // === סטייט ומצב עימוד =========
+  // ===============================
+  let editId = null;
+  let page = 1;
+  const pageSize = 8;
+
+  // ===============================
+  // === אלמנטים מה-DOM ===========
+  // ===============================
+  const usersBody     = document.getElementById('usersBody');
+  const searchEl      = document.getElementById('search');
+  const roleFilter    = document.getElementById('roleFilter');
+  const statusFilter  = document.getElementById('statusFilter');
+  const pageInfo      = document.getElementById('pageInfo');
+  const checkAll      = document.getElementById('checkAll');
+
+  const addBtn            = document.getElementById('addBtn');
+  const suspendSelected   = document.getElementById('suspendSelected');
+  const deleteSelected    = document.getElementById('deleteSelected');
+
+  const usersModal        = document.getElementById('usersModal');
+  const usersModalTitle   = document.getElementById('usersModalTitle');
+  const usersModalClose   = document.getElementById('usersModalClose');
+  const usersCancel       = document.getElementById('usersCancel');
+  const usersSave         = document.getElementById('usersSave');
+
+  const fName   = document.getElementById('fName');
+  const fRole   = document.getElementById('fRole');
+  const fEmail  = document.getElementById('fEmail');
+  const fStatus = document.getElementById('fStatus');
+
+  // ===============================
+  // === עזרי תצוגה ================
+  // ===============================
+  // תווית תפקיד להצגה בעברית
+  function roleLabel(r){
+    if(r==='student') return 'תלמיד';
+    if(r==='teacher') return 'מורה';
+    if(r==='manager') return 'מנהלת';
+    if(r==='parent')  return 'הורה';
+    return r;
+  }
+
+  // באדג׳ סטטוס עם ברירת מחדל כדי לא לחזור undefined
+  function statusBadge(s){
+    const v = s ?? 'active';
+    if(v==='active')    return `<span class="badge ok">פעיל</span>`;
+    if(v==='suspended') return `<span class="badge warn">מושהה</span>`;
+    return `<span class="badge info">${v}</span>`;
+  }
+
+  // ===============================
+  // === סינון + עימוד =============
+  // ===============================
+  function filteredData(){
+    const q  = (searchEl.value||'').toLowerCase();
+    const rf = roleFilter.value;
+    const sf = statusFilter.value;
+
+    return users.filter(u=>{
+      const inText   = (u.name + ' ' + u.email).toLowerCase().includes(q);
+      const byRole   = (rf==='all') || (u.role===rf);
+      const byStatus = (sf==='all') || ((u.status ?? 'active')===sf);
+      return inText && byRole && byStatus;
+    });
+  }
+
+  function pageSlice(arr){
+    const total = arr.length;
+    const pages = Math.max(1, Math.ceil(total/pageSize));
+    page = Math.min(page, pages);
+    const start = (page-1)*pageSize;
+    pageInfo.textContent = `עמוד ${page} מתוך ${pages} • ${total} משתמשים`;
+    return arr.slice(start, start+pageSize);
+  }
+
+  // ===============================
+  // === רינדור טבלה ===============
+  // ===============================
+  function render(){
+    const data = pageSlice(filteredData());
+    usersBody.innerHTML = '';
+    data.forEach(u=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="checkbox" class="row-check" data-id="${u.id}"></td>
+        <td>${u.name}</td>
+        <td>${roleLabel(u.role)}</td>
+        <td>${u.email}</td>
+        <td>${statusBadge(u.status)}</td>
+      `;
+      const tdAct = document.createElement('td');
+      tdAct.className = 'actions';
+      tdAct.appendChild(actionBtn('עריכה',        ()=> openEdit(u.id)));
+      tdAct.appendChild(actionBtn('איפוס סיסמה',  ()=> alert('נשלח לינק איפוס ל-' + u.email)));
+      tdAct.appendChild(actionBtn(u.status==='active'?'השבתה':'הפעלה', ()=> toggleStatus(u.id)));
+      tdAct.appendChild(actionBtn('מחיקה',        ()=> removeUser(u.id)));
+      tr.appendChild(tdAct);
+      usersBody.appendChild(tr);
+    });
+  }
+
+  function actionBtn(text,handler){
+    const b = document.createElement('button');
+    b.className = 'link';
+    b.textContent = text;
+    b.addEventListener('click',handler);
+    return b;
+  }
+
+  // ===============================
+  // === CRUD ======================
+  // ===============================
+  function openAdd(){
+    editId = null;
+    usersModalTitle.textContent = 'משתמש חדש';
+    fName.value=''; fRole.value='student'; fEmail.value=''; fStatus.value='active';
+    usersModal.classList.add('show');
+  }
+
+  function openEdit(id){
+    const u = users.find(x=>x.id===id); if(!u) return;
+    editId = id;
+    usersModalTitle.textContent = 'עריכת משתמש';
+    fName.value=u.name; fRole.value=u.role; fEmail.value=u.email; fStatus.value=u.status ?? 'active';
+    usersModal.classList.add('show');
+  }
+
+  function saveForm(){
+    const payload = {
+      name:  fName.value.trim(),
+      role:  fRole.value,
+      email: fEmail.value.trim(),
+      status:fStatus.value || 'active'
+    };
+    if(!payload.name || !payload.email){
+      alert('נא למלא שם ומייל');
+      return;
+    }
+    if(editId===null){
+      const id = users.length ? Math.max(...users.map(u=>u.id))+1 : 1;
+      users.push({id, ...payload});
+    }else{
+      const i = users.findIndex(u=>u.id===editId);
+      if(i>-1) users[i] = {id:editId, ...payload};
+    }
+    closeModal();
+    render();
+  }
+
+  function closeModal(){ usersModal.classList.remove('show'); }
+
+  function toggleStatus(id){
+    const u = users.find(x=>x.id===id); if(!u) return;
+    u.status = (u.status==='active' ? 'suspended' : 'active');
+    render();
+  }
+
+  function removeUser(id){
+    if(!confirm('למחוק משתמש זה?')) return;
+    const i = users.findIndex(x=>x.id===id);
+    if(i>-1){ users.splice(i,1); render(); }
+  }
+
+  // ===============================
+  // === פעולות מרובות ============
+  // ===============================
+  function getCheckedIds(){
+    return Array.from(document.querySelectorAll('.row-check:checked')).map(cb=>+cb.dataset.id);
+  }
+
+  function bulkSuspend(){
+    const ids = getCheckedIds(); if(!ids.length) return;
+    users.forEach(u=>{ if(ids.includes(u.id)) u.status='suspended'; });
+    render();
+  }
+
+  function bulkDelete(){
+    const ids = getCheckedIds(); if(!ids.length) return;
+    if(!confirm('למחוק את הנבחרים?')) return;
+    for(let i=users.length-1;i>=0;i--){
+      if(ids.includes(users[i].id)) users.splice(i,1);
+    }
+    render();
+  }
+
+  // ===============================
+  // === אירועים ואתחול ===========
+  // ===============================
+  document.getElementById('prevPage').addEventListener('click',()=>{
+    if(page>1){ page--; render(); }
+  });
+  document.getElementById('nextPage').addEventListener('click',()=>{
+    page++; render();
+  });
+
+  checkAll.addEventListener('change',()=>{
+    document.querySelectorAll('.row-check').forEach(cb=>cb.checked = checkAll.checked);
+  });
+
+  addBtn.addEventListener('click',openAdd);
+  suspendSelected.addEventListener('click',bulkSuspend);
+  deleteSelected.addEventListener('click',bulkDelete);
+
+  usersModalClose.addEventListener('click',closeModal);
+  usersCancel.addEventListener('click',closeModal);
+  usersSave.addEventListener('click',saveForm);
+
+  // רינדור ראשון
+  render();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about1.html">אודות</a></li>
+      <li><a href="contact1.html">צור קשר</a></li>
+      <li><a href="q1.html">שאלות נפוצות</a></li>
+      <li><a href="terms1.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+<div id="messageModal" class="message-modal-overlay">
+  <div class="message-modal-box">
+    
+    <div class="message-modal-header">
+      <button class="message-close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="message-modal-body">
+
+    <div class="message-form-group message-full-width-select">
+  <label for="receiver">בחירת הנמען:</label>
+  <select id="receiver">
+    <option value="">-- נא לבחור --</option>
+    <option value="manager">המנהלת הראשית</option>
+    <option value="office">מזכירות ראשית</option>
+
+    <!-- פיזיקה -->
+    <option value="david">דוד לוי – מורה לפיזיקה</option>
+    <option value="shiran">שירן אברהמי – מורה לפיזיקה</option>
+
+    <!-- מתמטיקה -->
+    <option value="sara">שרה כהן – מורה למתמטיקה</option>
+    <option value="avi">אבי מלמד – מורה למתמטיקה</option>
+
+    <!-- אנגלית -->
+    <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+    <option value="dina">דינה לוי – מורה לאנגלית</option>
+
+    <!-- כימיה -->
+    <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+    <option value="ronen">רונן פרץ – מורה לכימיה</option>
+
+    <!-- היסטוריה -->
+    <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+    <option value="yael">יעל ברקוביץ – מורה להיסטוריה</option>
+
+    <!-- ביולוגיה -->
+    <option value="leah">לאה כץ – מורה לביולוגיה</option>
+    <option value="yaron">ירון מזרחי – מורה לביולוגיה</option>
+
+    <!-- מדעי המחשב -->
+    <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+    <option value="hadas">הדס שמואלי – מורה למדעי המחשב</option>
+
+    <!-- עברית -->
+    <option value="rachel">רחל שפירא – מורה לעברית</option>
+    <option value="itai">איתי גרשון – מורה לעברית</option>
+
+    <!-- ערבית -->
+    <option value="amir">אמיר הלוי – מורה לערבית</option>
+    <option value="sami">סמי אבו חסן – מורה לערבית</option>
+
+    <!-- ספרות -->
+    <option value="tamar">תמר ברק – מורה לספרות</option>
+    <option value="orly">אורלי דיין – מורה לספרות</option>
+  </select>
+</div>
+
+      
+      <h3 class="message-section-title">פרטי השולח</h3>
+      <div class="message-sender-boxes">
+        <div class="message-info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+        <div class="message-info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+        <div class="message-info-box message-full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+      </div>
+
+      
+      <div class="message-form-group message-full-row">
+        <label for="message">תיאור *</label>
+        <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+      </div>
+
+    </div>
+
+    
+    <div class="message-submit-btn-container">
+      <button class="message-submit-btn">ביצוע</button>
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+
+
+
+<script>
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ✅");
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+
+
+
+
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+  
+ 
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+
+  
+ function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("messageModal").style.display = "none";
+}
+
+function submitMessage() {
+  const receiver = document.getElementById("receiver").value;
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (!receiver) {
+    errorMsg.style.display = "block";
+  } else {
+    errorMsg.style.display = "none";
+    alert("ההודעה נשלחה בהצלחה ✅");
+    closeModal();
+  }
+}
+
+
+
+
+
+</script>
+
+
+<script>
+
+ 
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (loggedInUser) {
+    document.getElementById("sender-name").textContent = loggedInUser.fullName;
+    document.getElementById("sender-phone").textContent = loggedInUser.phone;
+    document.getElementById("sender-email").textContent = loggedInUser.email;
+  } else {
+    
+    document.getElementById("sender-name").textContent = "---";
+    document.getElementById("sender-phone").textContent = "---";
+    document.getElementById("sender-email").textContent = "---";
+  }
+</script>
+
+<script>
+  function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('messageModal').style.display = 'none';
+  }
+</script>
+</body>
+</html>

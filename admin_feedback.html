@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>מנהל משוב</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+   <a href="admin.html"><img src="images/logo.png" alt="logo" /> </a>
+    <span class="site-name">iTutor</span>
+  </div>
+
+ <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+         <a href="#" onclick="openModal('messageModal')">שליחת הודעה</a>
+          <a href="track1.html">מעקב אחרי הודעות</a>
+          <a href="messages1.html">כל ההודעות</a>
+        </div>
+      </div>
+
+
+      <div class="dropdown">
+        <button class="dropbtn">ניהול משאבים</button>
+        <div class="dropdown-content">
+         <a href="users.html">ניהול משתמשים</a>
+          <a href="lesoons.html">ניהול שיעורים</a>
+          <a href="cources.html"> ניהול קורסים</a>
+        </div>
+      </div> 
+
+
+      <a href="acalender.html" class="simple-link">יומן אישי</a>
+    <a href="statistic.html" class="simple-link"> סטטיסטיקות ודוחות</a>
+      <a href="admin_feedback.html" class="simple-link"> הערכות משוב </a>
+  
+
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+
+<main class="admin-feedback-page">
+  <div class="filter-wrapper">
+    <label for="subjectFilter">סינון לפי נושא:</label>
+    <select id="subjectFilter">
+      <option value="all">הכל</option>
+      <option value="פיזיקה">פיזיקה</option>
+      <option value="מתמטיקה">מתמטיקה</option>
+      <option value="אנגלית">אנגלית</option>
+      <option value="כימיה">כימיה</option>
+      <option value="היסטוריה">היסטוריה</option>
+      <option value="ביולוגיה">ביולוגיה</option>
+      <option value="מדעי המחשב">מדעי המחשב</option>
+      <option value="עברית">עברית</option>
+      <option value="ערבית">ערבית</option>
+      <option value="ספרות">ספרות</option>
+    </select>
+  </div>
+
+  <div class="teachers-container" id="teachersList"></div>
+
+  <!-- نافذة التفاصيل -->
+  <div class="details-window" id="detailsWindow">
+    <div class="details-window-content">
+      <span class="close-btn" onclick="closeWindow()">×</span>
+      <h2 id="teacherName"></h2>
+
+      <h3>📚 קורסים – תגובות התלמידים</h3>
+      <div id="courseStudentComments"></div>
+      <h3>📚 קורסים – תגובות המורה</h3>
+      <div id="courseTeacherComments"></div>
+
+      <h3>🏫 שיעורים פרטיים – תגובות התלמידים</h3>
+      <div id="privateStudentComments"></div>
+      <h3>🏫 שיעורים פרטיים – תגובות המורה</h3>
+      <div id="privateTeacherComments"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const studentsHeb = ["יובל כהן", "נועה לוי", "אדם ישראלי", "מיכל רוזן", "דניאל פרידמן", "אור כהן", "מאיה לוי", "עומר יצחק", "טל כהן", "שירה אברהם"];
+
+  const teachers = [
+    {name: "דוד לוי", subject: "פיזיקה", courses: ["קורס מכניקה קלאסית", "קורס חשמל ומגנטיות"], privates: ["שיעור פרטי בפיזיקה כללית", "שיעור פרטי במכניקה"], rating: 4.7},
+    {name: "שירן אברהמי", subject: "פיזיקה", courses: ["קורס אופטיקה", "קורס פיזיקה גרעינית"], privates: ["שיעור פרטי באופטיקה", "שיעור פרטי בפיזיקה גרעינית"], rating: 4.5},
+    {name: "שרה כהן", subject: "מתמטיקה", courses: ["קורס מתמטיקה 3 יחידות", "קורס מתמטיקה 5 יחידות"], privates: ["שיעור פרטי באלגברה", "שיעור פרטי בגיאומטריה"], rating: 4.9},
+    {name: "אבי מלמד", subject: "מתמטיקה", courses: ["קורס סטטיסטיקה", "קורס אלגברה ליניארית"], privates: ["שיעור פרטי בסטטיסטיקה", "שיעור פרטי באלגברה ליניארית"], rating: 4.6},
+    {name: "יוסי בן דוד", subject: "אנגלית", courses: ["קורס אנגלית דיבור", "קורס אנגלית אקדמית"], privates: ["שיעור פרטי בדיבור", "שיעור פרטי באנגלית עסקית"], rating: 4.8},
+    {name: "דינה לוי", subject: "אנגלית", courses: ["קורס אנגלית למתחילים", "קורס אנגלית לעסקים"], privates: ["שיעור פרטי באנגלית בסיסית", "שיעור פרטי באנגלית לעסקים"], rating: 4.7},
+    {name: "מרים גולדשטיין", subject: "כימיה", courses: ["קורס כימיה אורגנית", "קורס כימיה כללית"], privates: ["שיעור פרטי בכימיה אורגנית", "שיעור פרטי בכימיה כללית"], rating: 4.5},
+    {name: "רונן פרץ", subject: "כימיה", courses: ["קורס כימיה אנליטית", "קורס ביוכימיה"], privates: ["שיעור פרטי בכימיה אנליטית", "שיעור פרטי בביוכימיה"], rating: 4.4},
+    {name: "נועם רוזן", subject: "היסטוריה", courses: ["קורס היסטוריה מודרנית", "קורס היסטוריה של המזרח התיכון"], privates: ["שיעור פרטי בהיסטוריה מודרנית", "שיעור פרטי בהיסטוריה צבאית"], rating: 4.6},
+    {name: "יעל ברקוביץ", subject: "היסטוריה", courses: ["קורס היסטוריה של אירופה", "קורס היסטוריה צבאית"], privates: ["שיעור פרטי בהיסטוריה אירופית", "שיעור פרטי בהיסטוריה כללית"], rating: 4.7},
+    {name: "לאה כץ", subject: "ביולוגיה", courses: ["קורס ביולוגיה כללית", "קורס גנטיקה"], privates: ["שיעור פרטי בביולוגיה", "שיעור פרטי בגנטיקה"], rating: 4.8},
+    {name: "ירון מזרחי", subject: "ביולוגיה", courses: ["קורס מיקרוביולוגיה", "קורס אקולוגיה"], privates: ["שיעור פרטי במיקרוביולוגיה", "שיעור פרטי באקולוגיה"], rating: 4.5},
+    {name: "אלי פרידמן", subject: "מדעי המחשב", courses: ["קורס פיתוח אתרים", "קורס תכנות ב-Python"], privates: ["שיעור פרטי ב-Python", "שיעור פרטי בבניית אתרים"], rating: 4.9},
+    {name: "הדס שמואלי", subject: "מדעי המחשב", courses: ["קורס בסיסי נתונים", "קורס בינה מלאכותית"], privates: ["שיעור פרטי בבסיסי נתונים", "שיעור פרטי בבינה מלאכותית"], rating: 4.7},
+    {name: "רחל שפירא", subject: "עברית", courses: ["קורס לשון", "קורס ספרות עברית"], privates: ["שיעור פרטי בלשון", "שיעור פרטי בספרות"], rating: 4.6},
+    {name: "איתי גרשון", subject: "עברית", courses: ["קורס דקדוק עברי", "קורס ניתוח טקסטים"], privates: ["שיעור פרטי בדקדוק עברי", "שיעור פרטי בכתיבה יוצרת"], rating: 4.7},
+    {name: "אמיר הלוי", subject: "ערבית", courses: ["קורס قواعد בערבית", "קורס أدב ערבי"], privates: ["שיעור פרטי בערבית מדוברת", "שיעור פרטי בערבית ספרותית"], rating: 4.8},
+    {name: "סמי אבו חסן", subject: "ערבית", courses: ["קורס ترجمة לערבית", "קורס ספרות ערבית מודרנית"], privates: ["שיעור פרטי בתרגום לערבית", "שיעור פרטי בספרות ערבית"], rating: 4.6},
+    {name: "תמר ברק", subject: "ספרות", courses: ["קורס ספרות עברית מודרנית", "קורס ניתוח טקסטים"], privates: ["שיעור פרטי בניתוח טקסטים", "שיעור פרטי בפואטיקה"], rating: 4.7},
+    {name: "אורלי דיין", subject: "ספרות", courses: ["קורס ספרות עולמית", "קורס פואטיקה"], privates: ["שיעור פרטי בספרות עולמית", "שיעור פרטי בספרות עברית"], rating: 4.8}
+  ];
+
+  const feedbackData = {};
+  teachers.forEach(t => {
+    feedbackData[t.name] = {
+      courseStudentComments: t.courses.map(c => ({
+        course: c,
+        date: "2025-08-02",
+        day: "יום ראשון",
+        student: studentsHeb[Math.floor(Math.random() * studentsHeb.length)],
+        rating: (Math.random() * (5 - 4) + 4).toFixed(1),
+        text: "המורה הסביר בצורה ברורה ומובנת."
+      })),
+      courseTeacherComments: t.courses.map(c => ({
+        course: c,
+        date: "2025-08-05",
+        day: "יום שני",
+        student: studentsHeb[Math.floor(Math.random() * studentsHeb.length)],
+        text: "התלמיד השתתף בצורה מצוינת והראה הבנה."
+      })),
+      privateStudentComments: t.privates.map(p => ({
+        course: p,
+        date: "2025-08-03",
+        day: "יום שני",
+        student: studentsHeb[Math.floor(Math.random() * studentsHeb.length)],
+        rating: (Math.random() * (5 - 4) + 4).toFixed(1),
+        text: "השיעור הפרטי היה מועיל מאוד."
+      })),
+      privateTeacherComments: t.privates.map(p => ({
+        course: p,
+        date: "2025-08-07",
+        day: "יום חמישי",
+        student: studentsHeb[Math.floor(Math.random() * studentsHeb.length)],
+        text: "התלמיד התקדם בצורה טובה בשיעור הפרטי."
+      }))
+    };
+  });
+
+  const container = document.getElementById("teachersList");
+
+  function renderTeachers(subject = "all") {
+    container.innerHTML = "";
+    teachers
+      .filter(t => subject === "all" || t.subject === subject)
+      .forEach(teacher => {
+        const card = document.createElement("div");
+        card.className = "teacher-card";
+        card.innerHTML = `
+          <h2>${teacher.name}</h2>
+          <p>📘 נושא: ${teacher.subject}</p>
+          <p>📅 קורסים: ${teacher.courses.join(", ")}</p>
+          <p>⭐ דירוג: ${teacher.rating}</p>
+        `;
+        card.onclick = () => openWindow(teacher.name);
+        container.appendChild(card);
+      });
+  }
+
+  document.getElementById("subjectFilter").addEventListener("change", (e) => {
+    renderTeachers(e.target.value);
+  });
+
+  function openWindow(teacherName) {
+    document.getElementById("teacherName").innerText = teacherName;
+    const data = feedbackData[teacherName];
+
+    document.getElementById("courseStudentComments").innerHTML = data.courseStudentComments
+      .map(c => `<div class="comment-box">📘 ${c.course} – ${c.date} (${c.day})<br>👤 ${c.student}<br>⭐ ${c.rating}<br>💬 ${c.text}</div>`).join("");
+
+    document.getElementById("courseTeacherComments").innerHTML = data.courseTeacherComments
+      .map(c => `<div class="comment-box">📘 ${c.course} – ${c.date} (${c.day})<br>👤 ${c.student}<br>💬 ${c.text}</div>`).join("");
+
+    document.getElementById("privateStudentComments").innerHTML = data.privateStudentComments
+      .map(c => `<div class="comment-box">📘 ${c.course} – ${c.date} (${c.day})<br>👤 ${c.student}<br>⭐ ${c.rating}<br>💬 ${c.text}</div>`).join("");
+
+    document.getElementById("privateTeacherComments").innerHTML = data.privateTeacherComments
+      .map(c => `<div class="comment-box">📘 ${c.course} – ${c.date} (${c.day})<br>👤 ${c.student}<br>💬 ${c.text}</div>`).join("");
+
+    document.getElementById("detailsWindow").style.display = "flex";
+  }
+
+  function closeWindow() {
+    document.getElementById("detailsWindow").style.display = "none";
+  }
+
+  renderTeachers();
+</script>
+
+
+
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header">
+      <img src="images/logo.png" alt="Logo" class="modal-logo" />
+      <h2>הגדרות</h2>
+    </div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about1.html">אודות</a></li>
+      <li><a href="contact1.html">צור קשר</a></li>
+      <li><a href="q1.html">שאלות נפוצות</a></li>
+      <li><a href="terms1.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+<div id="messageModal" class="message-modal-overlay">
+  <div class="message-modal-box">
+    
+    <div class="message-modal-header">
+      <button class="message-close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="message-modal-body">
+
+    
+      <div class="message-form-group message-full-width-select">
+  <label for="receiver">בחירת הנמען:</label>
+  <select id="receiver">
+    <option value="">-- נא לבחור --</option>
+    <option value="manager">המנהלת הראשית</option>
+    <option value="office">מזכירות ראשית</option>
+
+    <!-- פיזיקה -->
+    <option value="david">דוד לוי – מורה לפיזיקה</option>
+    <option value="shiran">שירן אברהמי – מורה לפיזיקה</option>
+
+    <!-- מתמטיקה -->
+    <option value="sara">שרה כהן – מורה למתמטיקה</option>
+    <option value="avi">אבי מלמד – מורה למתמטיקה</option>
+
+    <!-- אנגלית -->
+    <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+    <option value="dina">דינה לוי – מורה לאנגלית</option>
+
+    <!-- כימיה -->
+    <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+    <option value="ronen">רונן פרץ – מורה לכימיה</option>
+
+    <!-- היסטוריה -->
+    <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+    <option value="yael">יעל ברקוביץ – מורה להיסטוריה</option>
+
+    <!-- ביולוגיה -->
+    <option value="leah">לאה כץ – מורה לביולוגיה</option>
+    <option value="yaron">ירון מזרחי – מורה לביולוגיה</option>
+
+    <!-- מדעי המחשב -->
+    <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+    <option value="hadas">הדס שמואלי – מורה למדעי המחשב</option>
+
+    <!-- עברית -->
+    <option value="rachel">רחל שפירא – מורה לעברית</option>
+    <option value="itai">איתי גרשון – מורה לעברית</option>
+
+    <!-- ערבית -->
+    <option value="amir">אמיר הלוי – מורה לערבית</option>
+    <option value="sami">סמי אבו חסן – מורה לערבית</option>
+
+    <!-- ספרות -->
+    <option value="tamar">תמר ברק – מורה לספרות</option>
+    <option value="orly">אורלי דיין – מורה לספרות</option>
+  </select>
+</div>
+
+      
+      <h3 class="message-section-title">פרטי השולח</h3>
+      <div class="message-sender-boxes">
+        <div class="message-info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+        <div class="message-info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+        <div class="message-info-box message-full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+      </div>
+
+      
+      <div class="message-form-group message-full-row">
+        <label for="message">תיאור *</label>
+        <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+      </div>
+
+    </div>
+
+    
+    <div class="message-submit-btn-container">
+      <button class="message-submit-btn">ביצוע</button>
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+
+
+
+<script>
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ✅");
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+
+
+
+
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+  
+ 
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+
+  
+ function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("messageModal").style.display = "none";
+}
+
+function submitMessage() {
+  const receiver = document.getElementById("receiver").value;
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (!receiver) {
+    errorMsg.style.display = "block";
+  } else {
+    errorMsg.style.display = "none";
+    alert("ההודעה נשלחה בהצלחה ✅");
+    closeModal();
+  }
+}
+
+
+
+
+
+</script>
+
+
+<script>
+
+ 
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (loggedInUser) {
+    document.getElementById("sender-name").textContent = loggedInUser.fullName;
+    document.getElementById("sender-phone").textContent = loggedInUser.phone;
+    document.getElementById("sender-email").textContent = loggedInUser.email;
+  } else {
+    
+    document.getElementById("sender-name").textContent = "---";
+    document.getElementById("sender-phone").textContent = "---";
+    document.getElementById("sender-email").textContent = "---";
+  }
+</script>
+
+<script>
+  function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('messageModal').style.display = 'none';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>iTutor - שיעורים פרטיים אונליין</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.css' rel='stylesheet' />
+  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js'></script>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Header -->
+<header class="main-header fade-in">
+  <div class="header-container">
+    
+    <!-- 🔹 اللوجو -->
+    <div class="logo-container">
+      <img src="images/logo.png" alt="I-Tutor Logo" class="logo">
+      <span class="site-name">iTutor</span>
+    </div>
+
+    <!-- 🔹 روابط التنقل -->
+    <nav class="nav-links">
+      <a href="#bagrut-calendar">מועדי בגרות</a>
+      <a href="#teachers-section">מורים</a>
+      <a href="#subjects-section">מקצועות</a>
+      <a href="#tips-section">טיפים ללמידה</a>
+      <a href="#reviews-section">חוות דעת</a>
+      <a href="faq.html">שאלות נפוצות</a>
+      <a href="contact.html">צור קשר</a>
+      
+    </nav>
+
+    <!-- 🔹 أزرار الدخول والتسجيل -->
+    <div class="auth-buttons">
+      <a href="login.html" class="btn login-btn">כניסה</a>
+      <a href="register.html" class="btn signup-btn">הרשמה</a>
+    </div>
+
+  </div>
+</header>
+
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-card">
+    <div class="hero-logo">
+      <img src="images/logo.png" alt="I-Tutor Logo">
+    </div>
+    <div class="hero-content">
+      <h1>ברוכים הבאים ל iTutor !</h1>
+      <p>
+        הפלטפורמה המובילה לשיעורים פרטיים אונליין לתלמידי כיתות י׳–י״ב.  
+        הצטרפו לקורסי הכנה לבגרויות, שיעורים יומיים ושיעורים פרטיים או קבוצתיים  
+        עם מורים מוסמכים ומקצועיים – הכל במקום אחד.
+      </p>
+      <div class="auth-buttons">
+      <a href="login.html" class="btn login-btn">כניסה</a>
+      <a href="register.html" class="btn signup-btn">הרשמה</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Subjects Section -->
+<section id="subjects-section"  class="subjects-section">
+  <h2>המקצועות שאנו מציעים</h2>
+  <div class="subjects-container">
+    <div class="subject-box"><img src="images/math.png"><span>מתמטיקה</span></div>
+    <div class="subject-box"><img src="images/english.png"><span>אנגלית</span></div>
+    <div class="subject-box"><img src="images/hebrew.png"><span>עברית</span></div>
+    <div class="subject-box"><img src="images/arabic.png"><span>ערבית</span></div>
+    <div class="subject-box"><img src="images/biology.png"><span>ביולוגיה</span></div>
+    <div class="subject-box"><img src="images/history.png"><span>היסטוריה</span></div>
+    <div class="subject-box"><img src="images/physics.png"><span>פיזיקה</span></div>
+    <div class="subject-box"><img src="images/chemistry.png"><span>כימיה</span></div>
+    <div class="subject-box"><img src="images/programming.png"><span>מדעי המחשב</span></div>
+    <div class="subject-box"><img src="images/literature.png"><span>ספרות</span></div>
+  </div>
+</section>
+
+<section id="promo-section" class="promo-section">
+  <div class="promo-content">
+    <h2>🎉 מבצעים והנחות</h2>
+    <p>הנחה של <span class="highlight">20%</span> לתלמידים חדשים עד סוף החודש!</p>
+    <div class="countdown">
+      ⏳ הסתיים בעוד: <span id="countdown-timer">10 ימים</span>
+    </div>
+    <a href="register.html" class="cta-btn">הזמן שיעור עכשיו</a>
+
+  </div>
+</section>
+
+
+
+<section  id="reviews-section" class="reviews-section">
+  <h2>מה הלקוחות שלנו אומרים</h2>
+  <div class="swiper-container reviews-swiper">
+    <div class="swiper-wrapper">
+
+      <div class="swiper-slide review-card">
+        <img src="images/dana.jpg" alt="Dana">
+        <p>"השיעורים ב-iTutor עזרו לי להצליח בבגרות במתמטיקה!"</p>
+        <span>- דנה, תלמידת י״א</span>
+      </div>
+
+      <div class="swiper-slide review-card">
+        <img src="images/adam.jpg" alt="Adam">
+        <p>"מורים מקצועיים מאוד ולוח שיעורים נוח לשימוש."</p>
+        <span>- אדם, תלמיד י״ב</span>
+      </div>
+
+      <div class="swiper-slide review-card">
+        <img src="images/marim.jpg" alt="Miriam">
+        <p>"אהבתי את האפשרות ללמוד גם בקבוצות וגם בפרטי."</p>
+        <span>- מרים, תלמידת י״א</span>
+      </div>
+
+      <div class="swiper-slide review-card">
+        <img src="images/yosi.jpg" alt="Yossi">
+        <p>"מורים סבלניים שעזרו לי להשתפר באנגלית תוך חודשיים בלבד."</p>
+        <span>- יוסי, תלמיד י׳</span>
+      </div>
+
+      <div class="swiper-slide review-card">
+        <img src="images/rotm.jpg" alt="Rotem">
+        <p>"האתר נוח והזמנת שיעורים קלה ומהירה."</p>
+        <span>- רותם, תלמידה י״ב</span>
+      </div>
+
+      <div class="swiper-slide review-card">
+        <img src="images/noa.jpg" alt="Noa">
+        <p>"קיבלתי תמיכה מדהימה מהמורים ושיפרתי את הציונים שלי."</p>
+        <span>- נועה, תלמידת י׳</span>
+      </div>
+
+
+      <div class="swiper-slide review-card">
+        <img src="images/yael.jpg" alt="Yael">
+        <p>"מורה מקצועית שהצליחה להסביר חומר קשה בצורה פשוטה."</p>
+        <span>- יעל, תלמידת י״ב</span>
+      </div>
+
+      <div class="swiper-slide review-card">
+        <img src="images/omer.jpg" alt="Omer">
+        <p>"מאוד אהבתי את השיעורים בזום – נוח וגמיש."</p>
+        <span>- עומר, תלמיד י׳</span>
+      </div>
+
+      
+
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+
+
+<section id="teachers-section" class="teachers-section">
+  <h2>המורים המצטיינים שלנו</h2>
+  <div class="swiper-container">
+    <div class="swiper-wrapper">
+      
+      <div class="swiper-slide teacher-card">
+        <img src="images/David.jpg" alt="David">
+        <h3>דוד לוי</h3>
+        <p>מורה לפיזיקה</p>
+        <p class="degree">PhD בפיזיקה</p>
+        <p class="experience">אוניברסיטת תל אביב • לימד באוניברסיטת חיפה</p>
+      </div>
+
+      <div class="swiper-slide teacher-card">
+        <img src="images/sara.jpg" alt="Sara">
+        <h3>שרה כהן</h3>
+        <p>מורה למתמטיקה</p>
+        <p class="degree">M.Sc במתמטיקה</p>
+        <p class="experience">אוניברסיטת בן גוריון • מורה בתיכון רמת גן</p>
+      </div>
+
+      <div class="swiper-slide teacher-card">
+        <img src="images/Yossi.jpg" alt="Yossi">
+        <h3>יוסי בן דוד</h3>
+        <p>מורה לאנגלית</p>
+        <p class="degree">B.A בלשון אנגלית</p>
+        <p class="experience">אוניברסיטת בר אילן • עבד בבית ספר תיכון הרצליה</p>
+      </div>
+
+      <div class="swiper-slide teacher-card">
+        <img src="images/miraim.jpg" alt="Miriam">
+        <h3>מרים גולדשטיין</h3>
+        <p>מורה לכימיה</p>
+        <p class="degree">PhD בכימיה</p>
+        <p class="experience">אוניברסיטת חיפה • חוקרת במכון ויצמן</p>
+      </div>
+
+      <div class="swiper-slide teacher-card">
+        <img src="images/noam.jpg" alt="Noam">
+        <h3>נועם רוזן</h3>
+        <p>מורה להיסטוריה</p>
+        <p class="degree">M.A בהיסטוריה</p>
+        <p class="experience">אוניברסיטת ירושלים • מרצה בקולג' האקדמי</p>
+      </div>
+
+      <div class="swiper-slide teacher-card">
+        <img src="images/leah.jpg" alt="Leah">
+        <h3>לאה כץ</h3>
+        <p>מורה לביולוגיה</p>
+        <p class="degree">M.Sc בביולוגיה</p>
+        <p class="experience">אוניברסיטת תל אביב • לימדה בתיכון מודיעין</p>
+      </div>
+
+      <div class="swiper-slide teacher-card">
+        <img src="images/Eli.jpg" alt="Eli">
+        <h3>אלי פרידמן</h3>
+        <p>מורה למחשבים</p>
+        <p class="degree">B.Sc במדעי המחשב</p>
+        <p class="experience">טכניון • מדריך בקורסי תכנות מתקדמים</p>
+      </div>
+
+      <div class="swiper-slide teacher-card">
+        <img src="images/Rachel.jpg" alt="Rachel">
+        <h3>רחל שפירא</h3>
+        <p>מורה לעברית</p>
+        <p class="degree">B.Ed בחינוך</p>
+        <p class="experience">אוניברסיטת בר אילן • מורה בביה"ס הדתי בירושלים</p>
+      </div>
+
+      <div class="swiper-slide teacher-card">
+        <img src="images/amir.jpg" alt="Amir">
+        <h3>אמיר הלוי</h3>
+        <p>מורה לגיאוגרפיה</p>
+        <p class="degree">M.A בגיאוגרפיה</p>
+        <p class="experience">אוניברסיטת תל אביב • לימד בתיכון הרצליה</p>
+      </div>
+
+      <div class="swiper-slide teacher-card">
+        <img src="images/Tamar.jpg" alt="Tamar">
+        <h3>תמר ברק</h3>
+        <p>מורה לספרות</p>
+        <p class="degree">B.A בספרות עברית</p>
+        <p class="experience">אוניברסיטת חיפה • עבדו בספרייה הלאומית</p>
+      </div>
+
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+</section>
+
+
+
+
+
+
+<section class="tips-section">
+  <h2 id="tips-section" >טיפים חשובים ללמידה</h2>
+  <div class="tips-container">
+
+    <div class="tip-card">
+      <span class="tag">חדש</span>
+      <div class="icon">🕒</div>
+      <h3>איך לנהל זמן בצורה נכונה?</h3>
+      <p>תכנון זמן נכון מאפשר להספיק יותר, להפחית לחץ ולשמור על איזון בין לימודים לפנאי. מומלץ להשתמש ביומן, לקבוע סדרי עדיפויות ולחלק משימות לפי חשיבות.</p>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+    </div>
+
+    <div class="tip-card">
+      <div class="icon">📚</div>
+      <h3>איך לבחור מורה פרטי מתאים?</h3>
+      <p>בחירת מורה מתאים דורשת בדיקה של הניסיון, שיטות ההוראה והתקשורת עם התלמיד. כדאי לשוחח עם המורה מראש ולבדוק המלצות מתלמידים אחרים.</p>
+      <div class="rating">⭐⭐⭐⭐</div>
+    </div>
+
+    <div class="tip-card">
+      <div class="icon">🧮</div>
+      <h3>איך להתכונן למבחן במתמטיקה?</h3>
+      <p>התחילו בתרגול יומי של נושאים קשים, הכינו סיכומים ברורים, והיעזרו במורה פרטי במידה וצריך. חשוב לפתור מבחנים משנים קודמות.</p>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<!-- Bagrut Calendar -->
+<section id="bagrut-calendar" class="calendar-section">
+  <h2> מועדי הבגרות</h2>
+  <div id="calendar"></div>
+
+</section>
+
+
+<!-- Services -->
+<section class="features">
+  <div class="feature slide-up">
+    <img src="images/b1.png" alt="קורסי בגרות">
+    <h3>קורסי הכנה לבגרות</h3>
+    <p>קורסים מקיפים במתמטיקה, אנגלית, מדעים ועוד עם סימולציות ותרגולים בזמן אמת</p>
+  </div>
+  <div class="feature slide-up delay-1">
+    <img src="images/b2.png" alt="שיעורים יומיים">
+    <h3>שיעורים יומיים</h3>
+    <p>לוח שיעורים מתעדכן יומיומי להצטרפות מיידית למקצועות שונים</p>
+  </div>
+  <div class="feature slide-up delay-2">
+    <img src="images/b3.png" alt="שיעורים פרטיים וקבוצתיים">
+    <h3>שיעורים פרטיים וקבוצתיים</h3>
+    <p>למדו באופן אישי עם מורה אחד או הצטרפו לקבוצות לימוד קטנות במחירים נוחים</p>
+  </div>
+</section> 
+
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025, iTutor כל הזכויות שמורות</p>
+  <div class="footer-links">
+      <a href="About.html">אודות</a>
+      <a href="contact.html">צור קשר</a>
+      <a href="terms.html">תנאי שימוש</a>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'dayGridMonth',
+      locale: 'he',
+    direction: 'rtl',
+      events: [
+        { title: 'אנגלית – שאלון א׳', start: '2025-07-10T10:00:00', color: '#007bff' },
+        { title: 'אנגלית – שאלון ב׳', start: '2025-07-10T12:30:00', color: '#007bff' },
+        { title: 'אנגלית – שאלון ג׳', start: '2025-07-10T15:00:00', color: '#007bff' },
+        { title: 'מתמטיקה – שאלון 581', start: '2025-07-14T09:00:00', color: '#28a745' },
+        { title: 'מתמטיקה – שאלון 582', start: '2025-07-14T12:30:00', color: '#28a745' },
+        { title: 'מתמטיקה – שאלון 583', start: '2025-07-14T15:00:00', color: '#28a745' },
+        { title: 'מתמטיקה – שאלון 481', start: '2025-07-15T09:00:00', color: '#28a745' },
+        { title: 'מתמטיקה – שאלון 482', start: '2025-07-15T12:30:00', color: '#28a745' },
+        { title: 'מתמטיקה – שאלון 483', start: '2025-07-15T15:00:00', color: '#28a745' },
+        { title: 'עברית – לשון', start: '2025-07-16T10:00:00', color: '#ffc107' },
+        { title: 'עברית – ספרות', start: '2025-07-16T13:00:00', color: '#ffc107' },
+        { title: 'ערבית – שאלון א׳', start: '2025-07-17T10:00:00', color: '#dc3545' },
+        { title: 'ערבית – שאלון ב׳', start: '2025-07-17T12:30:00', color: '#dc3545' },
+        { title: 'ערבית – ספרות', start: '2025-07-17T15:00:00', color: '#dc3545' },
+        { title: 'פיזיקה – שאלון 351', start: '2025-07-18T09:00:00', color: '#17a2b8' },
+        { title: 'פיזיקה – שאלון 352', start: '2025-07-18T12:30:00', color: '#17a2b8' },
+        { title: 'פיזיקה – שאלון 353', start: '2025-07-18T15:00:00', color: '#17a2b8' },
+        { title: 'כימיה – שאלון 471', start: '2025-07-19T09:00:00', color: '#20c997' },
+        { title: 'כימיה – שאלון 472', start: '2025-07-19T12:30:00', color: '#20c997' },
+        { title: 'כימיה – שאלון 473', start: '2025-07-19T15:00:00', color: '#20c997' },
+        { title: 'ביולוגיה – שאלון 671', start: '2025-07-20T09:00:00', color: '#6f42c1' },
+        { title: 'ביולוגיה – שאלון 672', start: '2025-07-20T12:30:00', color: '#6f42c1' },
+        { title: 'ביולוגיה – שאלון 673', start: '2025-07-20T15:00:00', color: '#6f42c1' },
+        { title: 'היסטוריה – שאלון א׳', start: '2025-07-21T10:00:00', color: '#fd7e14' },
+        { title: 'היסטוריה – שאלון ב׳', start: '2025-07-21T13:00:00', color: '#fd7e14' },
+        { title: 'תנ"ך – שאלון א׳', start: '2025-07-22T09:00:00', color: '#e83e8c' },
+        { title: 'תנ"ך – שאלון ב׳', start: '2025-07-22T12:30:00', color: '#e83e8c' },
+        { title: 'תנ"ך – שאלון ג׳', start: '2025-07-22T15:00:00', color: '#e83e8c' },
+        { title: 'ספרות – שאלון א׳', start: '2025-07-23T09:00:00', color: '#6610f2' },
+        { title: 'ספרות – שאלון ב׳', start: '2025-07-23T12:30:00', color: '#6610f2' },
+        { title: 'ספרות – שאלון ג׳', start: '2025-07-23T15:00:00', color: '#6610f2' },
+        { title: 'גיאוגרפיה – שאלון א׳', start: '2025-07-24T09:00:00', color: '#198754' },
+        { title: 'גיאוגרפיה – שאלון ב׳', start: '2025-07-24T12:30:00', color: '#198754' },
+        { title: 'גיאוגרפיה – שאלון ג׳', start: '2025-07-24T15:00:00', color: '#198754' },
+        { title: 'מדעי המחשב – שאלון 1', start: '2025-07-25T09:00:00', color: '#0d6efd' },
+        { title: 'מדעי המחשב – שאלון 2', start: '2025-07-25T12:30:00', color: '#0d6efd' },
+        { title: 'מדעי המחשב – שאלון 3', start: '2025-07-25T15:00:00', color: '#0d6efd' },
+        { title: 'מדעי החברה – שאלון א׳', start: '2025-07-26T09:00:00', color: '#6c757d' },
+        { title: 'מדעי החברה – שאלון ב׳', start: '2025-07-26T12:30:00', color: '#6c757d' },
+        { title: 'מדעי החברה – שאלון ג׳', start: '2025-07-26T15:00:00', color: '#6c757d' },
+        { title: 'מדעי המדינה – שאלון יחיד', start: '2025-07-27T10:00:00', color: '#343a40' },
+        { title: 'כלכלה – שאלון יחיד', start: '2025-07-27T13:00:00', color: '#198754' },
+        { title: 'סטטיסטיקה – שאלון יחיד', start: '2025-07-27T15:00:00', color: '#ffc107' }
+      ]
+    });
+    calendar.render();
+
+
+    let days = 10;
+const countdownTimer = document.getElementById("countdown-timer");
+
+setInterval(() => {
+  if (days > 0) {
+    days--;
+    countdownTimer.textContent = days + " ימים";
+  }
+}, 86400000); // تحديث يومي
+
+  });
+</script>
+
+
+
+<script>
+var swiper = new Swiper('.swiper-container', {
+  slidesPerView: 5,
+  spaceBetween: 10,
+  loop: true,
+  speed: 2000, // سرعة الحركة
+  autoplay: {
+    delay: 0, // بدون توقف
+    disableOnInteraction: false,
+  },
+  freeMode: true, // حركة حرة
+  freeModeMomentum: false,
+  navigation: {
+    nextEl: '.swiper-button-next',
+    prevEl: '.swiper-button-prev',
+  },
+  pagination: {
+    el: '.swiper-pagination',
+    clickable: true,
+  },
+  breakpoints: {
+    1024: { slidesPerView: 5 },
+    768: { slidesPerView: 3 },
+    480: { slidesPerView: 2 },
+  }
+
+  
+});
+
+var swiper = new Swiper('.swiper-container', {
+  slidesPerView: 5,
+  spaceBetween: 20,
+  loop: true,
+  speed: 2000,
+  autoplay: {
+    delay: 0,
+    disableOnInteraction: false,
+  },
+  freeMode: true,
+  freeModeMomentum: false,
+});
+
+
+</script>
+
+</body>
+</html>

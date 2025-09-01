@@ -1,0 +1,846 @@
+
+  <!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>סטטיסטיקות ודו"חות - מנהל</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="statistic.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+</head>
+<body class="admin-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+   <a href="admin.html"><img src="images/logo.png" alt="logo" /> </a>
+    <span class="site-name">iTutor</span>
+  </div>
+
+ <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+         <a href="#" onclick="openModal('messageModal')">שליחת הודעה</a>
+          <a href="track1.html">מעקב אחרי הודעות</a>
+          <a href="messages1.html">כל ההודעות</a>
+        </div>
+      </div>
+
+
+      <div class="dropdown">
+        <button class="dropbtn">ניהול משאבים</button>
+        <div class="dropdown-content">
+         <a href="users.html">ניהול משתמשים</a>
+          <a href="lesoons.html">ניהול שיעורים</a>
+          <a href="cources.html"> ניהול קורסים</a>
+        </div>
+      </div> 
+
+
+      <a href="acalender.html" class="simple-link">יומן אישי</a>
+    <a href="statistic.html" class="simple-link"> סטטיסטיקות ודוחות</a>
+      <a href="admin_feedback.html" class="simple-link"> הערכות משוב </a>
+  
+
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header">
+      <img src="images/logo.png" alt="Logo" class="modal-logo" />
+      <h2>הגדרות</h2>
+    </div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  <main class="page-wrap">
+    <!-- ===== מסננים עליונים ===== -->
+    <section class="filters-bar">
+      <!-- הערות בקוד בעברית בלבד -->
+      <!-- טווח תאריכים -->
+      <div class="filters-row">
+        <div class="filter-group">
+          <label for="fromDate">מתאריך</label>
+          <input type="date" id="fromDate">
+        </div>
+        <div class="filter-group">
+          <label for="toDate">עד תאריך</label>
+          <input type="date" id="toDate">
+        </div>
+
+        <div class="filter-group">
+          <label for="subject">תחום</label>
+          <select id="subject">
+            <option value="all">הכול</option>
+            <option value="math">מתמטיקה</option>
+            <option value="english">אנגלית</option>
+            <option value="physics">פיזיקה</option>
+            <option value="chemistry">כימיה</option>
+            <option value="biology">ביולוגיה</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="instructor">מדריך</label>
+          <select id="instructor">
+            <option value="all">הכול</option>
+            <option value="sara">שרה כהן</option>
+            <option value="yossi">יוסי בן דוד</option>
+            <option value="david">דוד לוי</option>
+            <option value="miriam">מרים גולדשטיין</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button id="quickMonth">החודש</button>
+          <button id="quickQuarter">רבעון</button>
+          <button id="applyFilters" class="primary">סנן</button>
+          <button id="resetFilters" class="ghost">איפוס</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KPI Cards ===== -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">סה"כ שיעורים (נבחר)</div>
+        <div class="kpi-value" id="kpiLessons">—</div>
+        <div class="kpi-sub">מגמה אחרונה: <span id="kpiLessonsTrend">—</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">תלמידים פעילים</div>
+        <div class="kpi-value" id="kpiStudents">—</div>
+        <div class="kpi-sub">תלמיד/ה חדש/ה: <span id="kpiNewStudents">—</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">מורים פעילים</div>
+        <div class="kpi-value" id="kpiTeachers">—</div>
+        <div class="kpi-sub">שיעור ממוצע למורה: <span id="kpiAvgPerTeacher">—</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">ציון שביעות רצון</div>
+        <div class="kpi-value" id="kpiSatisfaction">—</div>
+        <div class="kpi-sub">מבוסס על ביקורות אחרונות</div>
+      </div>
+    </section>
+
+    <!-- ===== Charts ===== -->
+    <section class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>שיעורים לפי שבוע</h3>
+          <span class="chip">Line</span>
+        </div>
+        <canvas id="lessonsLine"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>תלמידים/מורים פעילים</h3>
+          <span class="chip">Bar</span>
+        </div>
+        <canvas id="activeBar"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>פילוח סוג שיעור</h3>
+          <span class="chip">Doughnut</span>
+        </div>
+        <canvas id="typeDonut"></canvas>
+      </div>
+    </section>
+
+    <!-- ===== דו"ח טבלאי ===== -->
+    <section class="reports-section">
+      <div class="section-head">
+        <h3>דו"ח מפורט לשיעורים</h3>
+        <div class="section-actions">
+          <button id="exportCsv" class="secondary">הורדת CSV</button>
+          <button id="printReport" class="ghost">הדפס</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="reportTable">
+          <thead>
+            <tr>
+              <th>תאריך</th>
+              <th>שעה</th>
+              <th>תחום</th>
+              <th>מורה</th>
+              <th>תלמיד/ה</th>
+              <th>סוג</th>
+              <th>סטטוס</th>
+              <th>ציון משוב</th>
+            </tr>
+          </thead>
+          <tbody id="reportBody">
+            <!-- יוזן דינמית -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+\
+  <script>
+    // ================= נתוני דמה (ניתן להחליף בחיבור לדטהבייס) =================
+    // פונקציה ליצירת טווח תאריכים
+    const toISODate = (d)=> d.toISOString().split('T')[0];
+
+    // נייצר נתוני שיעורים (תאריך, שעה, תחום, מורה, תלמיד, סוג, סטטוס, ציון)
+    // טווח: 10/07/2025 - 15/09/2025
+    const mockLessons = (() => {
+      const subjects = ["math","english","physics","chemistry","biology"];
+      const teachers = {
+        math:"שרה כהן", english:"יוסי בן דוד", physics:"דוד לוי", chemistry:"מרים גולדשטיין", biology:"דנה פרידמן"
+      };
+      const students = ["נועם לוי","מאיה כהן","דניאל כהן","אורי מזרחי","עלמה צור","אריאל בר","יעל שמואלי","איתמר כספי"];
+      const types = ["Zoom","פרונטלי"];
+      const statuses = ["בוצע","ממתין","מבוטל"];
+
+      const out = [];
+      let d = new Date("2025-07-10T10:00:00");
+      const end = new Date("2025-09-15T10:00:00");
+      let i = 0;
+
+      while (d <= end) {
+        const day = d.getDay();
+        // נזין רק בימים א-ה
+        if (day !== 5 && day !== 6) {
+          const subject = subjects[i % subjects.length];
+          out.push({
+            date: toISODate(d),
+            time: `${String(8 + (i%8)).padStart(2,"0")}:00`,
+            subject,
+            teacher: teachers[subject],
+            student: students[i % students.length],
+            type: types[i % 2],
+            status: statuses[(i % 10 === 0) ? 2 : (i % 3 === 0 ? 1 : 0)],
+            score: (Math.random()*2 + 3).toFixed(1) // 3.0 - 5.0
+          });
+        }
+        d.setDate(d.getDate() + 1);
+        i++;
+      }
+      return out;
+    })();
+
+    // ================= עזרי תאריכים ומסננים =================
+    const $ = (sel)=>document.querySelector(sel);
+    const fromDateEl = $('#fromDate');
+    const toDateEl = $('#toDate');
+    const subjectEl = $('#subject');
+    const instructorEl = $('#instructor');
+
+    // ברירות מחדל לטווח: חודש נוכחי
+    (function setDefaults(){
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+      const first = new Date(y, m, 1);
+      const last = new Date(y, m + 1, 0);
+      fromDateEl.value = toISODate(first);
+      toDateEl.value = toISODate(last);
+    })();
+
+    function inRange(item, from, to) {
+      return item.date >= from && item.date <= to;
+    }
+
+    function applyFilters() {
+      const from = fromDateEl.value || '1900-01-01';
+      const to = toDateEl.value || '2999-12-31';
+      const subj = subjectEl.value;
+      const inst = instructorEl.value;
+
+      let rows = mockLessons.filter(x => inRange(x, from, to));
+      if (subj !== 'all') rows = rows.filter(x => x.subject === subj);
+      if (inst !== 'all') rows = rows.filter(x => {
+        // התאמה לפי שם המורה
+        return x.teacher.includes(
+          inst === 'sara' ? 'שרה' :
+          inst === 'yossi' ? 'יוסי' :
+          inst === 'david' ? 'דוד' : 'מרים'
+        );
+      });
+
+      renderTable(rows);
+      updateKpis(rows);
+      updateCharts(rows);
+    }
+
+    // קיצורי זמן
+    $('#quickMonth').addEventListener('click', ()=>{
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+      fromDateEl.value = toISODate(new Date(y, m, 1));
+      toDateEl.value   = toISODate(new Date(y, m+1, 0));
+      applyFilters();
+    });
+
+    $('#quickQuarter').addEventListener('click', ()=>{
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+      const qStartMonth = m - (m % 3);
+      fromDateEl.value = toISODate(new Date(y, qStartMonth, 1));
+      toDateEl.value   = toISODate(new Date(y, qStartMonth + 3, 0));
+      applyFilters();
+    });
+
+    $('#applyFilters').addEventListener('click', applyFilters);
+    $('#resetFilters').addEventListener('click', ()=>{
+      subjectEl.value = 'all';
+      instructorEl.value = 'all';
+      (function setDefaults(){
+        const now = new Date();
+        const y = now.getFullYear(), m = now.getMonth();
+        fromDateEl.value = toISODate(new Date(y, m, 1));
+        toDateEl.value   = toISODate(new Date(y, m + 1, 0));
+      })();
+      applyFilters();
+    });
+
+    // ================= טבלה =================
+    function renderTable(rows) {
+      const tbody = $('#reportBody');
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.date}</td>
+          <td>${r.time}</td>
+          <td>${labelSubject(r.subject)}</td>
+          <td>${r.teacher}</td>
+          <td>${r.student}</td>
+          <td>${r.type}</td>
+          <td><span class="status ${statusClass(r.status)}">${r.status}</span></td>
+          <td>${r.status === 'בוצע' ? r.score : '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function labelSubject(s) {
+      return {
+        math:'מתמטיקה', english:'אנגלית', physics:'פיזיקה', chemistry:'כימיה', biology:'ביולוגיה'
+      }[s] || s;
+    }
+
+    function statusClass(st) {
+      return st === 'בוצע' ? 'done' : (st === 'ממתין' ? 'pending' : 'canceled');
+    }
+
+    // יצוא CSV
+    $('#exportCsv').addEventListener('click', ()=>{
+      const header = ["תאריך","שעה","תחום","מורה","תלמיד/ה","סוג","סטטוס","ציון"];
+      const rows = [...document.querySelectorAll('#reportBody tr')].map(tr =>
+        [...tr.children].map(td => `"${td.innerText.replaceAll('"','""')}"`).join(',')
+      );
+      const csv = [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'report.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // הדפסה
+    $('#printReport').addEventListener('click', ()=> window.print());
+
+    // ================= KPI =================
+    function updateKpis(rows) {
+      const totalLessons = rows.length;
+      const doneLessons = rows.filter(r=>r.status==='בוצע');
+      const teachers = new Set(rows.map(r=>r.teacher));
+      const students = new Set(rows.map(r=>r.student));
+      const avgScore = doneLessons.length
+        ? (doneLessons.reduce((s,r)=>s + Number(r.score),0) / doneLessons.length).toFixed(2)
+        : '—';
+
+      // מגמת שיעורים: השוואת מחצית ראשונה מול מחצית שנייה
+      let trend = '—';
+      if (rows.length > 4) {
+        const half = Math.floor(rows.length / 2);
+        const first = rows.slice(0,half).length;
+        const second = rows.slice(half).length;
+        const delta = second - first;
+        const pct = first ? Math.round((delta/first)*100) : 0;
+        trend = (delta >= 0 ? '↑' : '↓') + ' ' + Math.abs(pct) + '%';
+      }
+
+      // שיעור ממוצע למורה
+      const avgPerTeacher = teachers.size ? (totalLessons / teachers.size).toFixed(1) : '—';
+
+      // תלמיד חדש (דמה): 10% מכלל התלמידים בטווח
+      const newStudents = Math.max(1, Math.round(students.size * 0.1));
+
+      $('#kpiLessons').textContent = totalLessons;
+      $('#kpiLessonsTrend').textContent = trend;
+      $('#kpiStudents').textContent = students.size;
+      $('#kpiNewStudents').textContent = newStudents;
+      $('#kpiTeachers').textContent = teachers.size;
+      $('#kpiAvgPerTeacher').textContent = avgPerTeacher;
+      $('#kpiSatisfaction').textContent = avgScore;
+    }
+
+    // ================= Charts =================
+    let lessonsLineChart, activeBarChart, typeDonutChart;
+
+    function groupByWeek(rows) {
+      // מחזיר אובייקט: { YYYY-WW : count }
+      const out = {};
+      rows.forEach(r=>{
+        const d = new Date(r.date);
+        const y = d.getFullYear();
+        // חישוב מספר שבוע פשוט (א'-ש')
+        const startOfYear = new Date(y,0,1);
+        const diff = Math.floor((d - startOfYear) / (1000*60*60*24));
+        const week = Math.floor(diff/7) + 1;
+        const key = `${y}-ש${String(week).padStart(2,'0')}`;
+        out[key] = (out[key]||0) + 1;
+      });
+      return out;
+    }
+
+    function updateCharts(rows) {
+      // Line: שיעורים לפי שבוע
+      const weekObj = groupByWeek(rows);
+      const weekLabels = Object.keys(weekObj).sort();
+      const weekData = weekLabels.map(k=>weekObj[k]);
+
+      // Bar: תלמידים/מורים פעילים
+      const studentsCount = new Set(rows.map(r=>r.student)).size;
+      const teachersCount = new Set(rows.map(r=>r.teacher)).size;
+
+      // Doughnut: סוג שיעור
+      const typeCount = {Zoom:0, פרונטלי:0};
+      rows.forEach(r=> typeCount[r.type] = (typeCount[r.type]||0) + 1);
+
+      // יצירה/עדכון תרשימים
+      const lineCtx = document.getElementById('lessonsLine');
+      const barCtx = document.getElementById('activeBar');
+      const donutCtx = document.getElementById('typeDonut');
+
+      if (lessonsLineChart) lessonsLineChart.destroy();
+      if (activeBarChart) activeBarChart.destroy();
+      if (typeDonutChart) typeDonutChart.destroy();
+
+      lessonsLineChart = new Chart(lineCtx, {
+        type: 'line',
+        data: {
+          labels: weekLabels,
+          datasets: [{
+            label: 'שיעורים',
+            data: weekData,
+            tension: 0.35
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      activeBarChart = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: ['תלמידים פעילים', 'מורים פעילים'],
+          datasets: [{
+            label: 'כמות',
+            data: [studentsCount, teachersCount]
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      typeDonutChart = new Chart(donutCtx, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(typeCount),
+          datasets: [{
+            data: Object.values(typeCount)
+          }]
+        },
+        options: {
+          plugins: { legend: { position: 'bottom' } },
+          cutout: '55%'
+        }
+      });
+    }
+
+    // אתחול ראשוני
+    renderTable(mockLessons);
+    updateKpis(mockLessons);
+    updateCharts(mockLessons);
+    applyFilters();
+  </script>
+
+
+
+
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about1.html">אודות</a></li>
+      <li><a href="contact1.html">צור קשר</a></li>
+      <li><a href="q1.html">שאלות נפוצות</a></li>
+      <li><a href="terms1.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+<div id="messageModal" class="message-modal-overlay">
+  <div class="message-modal-box">
+    
+    <div class="message-modal-header">
+      <button class="message-close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="message-modal-body">
+
+    
+     <div class="message-form-group message-full-width-select">
+  <label for="receiver">בחירת הנמען:</label>
+  <select id="receiver">
+    <option value="">-- נא לבחור --</option>
+    <option value="manager">המנהלת הראשית</option>
+    <option value="office">מזכירות ראשית</option>
+
+    <!-- פיזיקה -->
+    <option value="david">דוד לוי – מורה לפיזיקה</option>
+    <option value="shiran">שירן אברהמי – מורה לפיזיקה</option>
+
+    <!-- מתמטיקה -->
+    <option value="sara">שרה כהן – מורה למתמטיקה</option>
+    <option value="avi">אבי מלמד – מורה למתמטיקה</option>
+
+    <!-- אנגלית -->
+    <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+    <option value="dina">דינה לוי – מורה לאנגלית</option>
+
+    <!-- כימיה -->
+    <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+    <option value="ronen">רונן פרץ – מורה לכימיה</option>
+
+    <!-- היסטוריה -->
+    <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+    <option value="yael">יעל ברקוביץ – מורה להיסטוריה</option>
+
+    <!-- ביולוגיה -->
+    <option value="leah">לאה כץ – מורה לביולוגיה</option>
+    <option value="yaron">ירון מזרחי – מורה לביולוגיה</option>
+
+    <!-- מדעי המחשב -->
+    <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+    <option value="hadas">הדס שמואלי – מורה למדעי המחשב</option>
+
+    <!-- עברית -->
+    <option value="rachel">רחל שפירא – מורה לעברית</option>
+    <option value="itai">איתי גרשון – מורה לעברית</option>
+
+    <!-- ערבית -->
+    <option value="amir">אמיר הלוי – מורה לערבית</option>
+    <option value="sami">סמי אבו חסן – מורה לערבית</option>
+
+    <!-- ספרות -->
+    <option value="tamar">תמר ברק – מורה לספרות</option>
+    <option value="orly">אורלי דיין – מורה לספרות</option>
+  </select>
+</div>
+
+
+      
+      <h3 class="message-section-title">פרטי השולח</h3>
+      <div class="message-sender-boxes">
+        <div class="message-info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+        <div class="message-info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+        <div class="message-info-box message-full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+      </div>
+
+      
+      <div class="message-form-group message-full-row">
+        <label for="message">תיאור *</label>
+        <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+      </div>
+
+    </div>
+
+    
+    <div class="message-submit-btn-container">
+      <button class="message-submit-btn">ביצוע</button>
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+
+
+
+<script>
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ✅");
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+
+
+
+
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+  
+ 
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+
+  
+ function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("messageModal").style.display = "none";
+}
+
+function submitMessage() {
+  const receiver = document.getElementById("receiver").value;
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (!receiver) {
+    errorMsg.style.display = "block";
+  } else {
+    errorMsg.style.display = "none";
+    alert("ההודעה נשלחה בהצלחה ✅");
+    closeModal();
+  }
+}
+
+
+
+
+
+</script>
+
+
+<script>
+
+ 
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (loggedInUser) {
+    document.getElementById("sender-name").textContent = loggedInUser.fullName;
+    document.getElementById("sender-phone").textContent = loggedInUser.phone;
+    document.getElementById("sender-email").textContent = loggedInUser.email;
+  } else {
+    
+    document.getElementById("sender-name").textContent = "---";
+    document.getElementById("sender-phone").textContent = "---";
+    document.getElementById("sender-email").textContent = "---";
+  }
+</script>
+
+<script>
+  function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('messageModal').style.display = 'none';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>מורה יומן אישי</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="ts.css" />
+<!-- FullCalendar -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/locales-all.global.min.js"></script>
+  <link rel="stylesheet" href="sc.css" />
+</head>
+<body class="teacher-dashboard">
+
+<!-- ===== כותרת הדף (Header) ===== -->
+<header class="dashboard-header">
+  <div class="logo-container">
+    <a href="teacher.html">  <img src="images/logo.png" alt="logo" /> </a>
+    <span class="site-name">iTutor</span>
+  </div>
+
+   <nav class="nav-links">
+     
+      <div class="dropdown">
+        <button class="dropbtn">הודעות</button>
+        <div class="dropdown-content">
+          <a href="#" onclick="openModal('messageModal')">שליחת הודעה</a>
+
+          <a href="track2.html">מעקב אחרי הודעות</a>
+          <a href="messages2.html">כל ההודעות</a>
+        </div>
+      </div>
+
+       <a href="tcalender.html" class="simple-link">יומן אישי</a>
+       <a href="teacher_lessons.html" class="simple-link">  ניהול שיעורים </a>
+    <a href="teacher_feedback.html" class="simple-link">  מתן משוב </a>
+
+      
+    </nav>
+  </div>
+  <!-- כרטיס פרופיל משתמש -->
+  <div class="profile-wrapper">
+    <div class="profile-card" onclick="toggleProfileMenu()">
+      <img id="profile-img" class="profile-img" src="" alt="תמונת פרופיל" />
+      <div class="profile-info">
+        <h3 id="user-fullname"></h3>
+        <span id="user-role"></span>
+      </div>
+    </div>
+
+    <!-- תפריט נפתח של פרופיל -->
+    <div class="profile-menu" id="profile-menu">
+      <ul>
+        <li><button onclick="openSettings()">הגדרות אישיות</button></li>
+        <li onclick="logout()">יציאה</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- ===== חלון קופץ להגדרות אישיות ===== -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeSettings()">×</span>
+
+    <!-- לוגו וכותרת -->
+    <div class="modal-header">
+      <img src="images/logo.png" alt="Logo" class="modal-logo" />
+      <h2>הגדרות</h2>
+    </div>
+
+    <!-- חלוקה לשני חלקים -->
+    <div class="modal-body">
+      <!-- חלק שמאל - פרטים אישיים -->
+      <div class="personal-settings">
+        <h3>הגדרות אישיות</h3>
+        <div class="title-line"></div>
+
+        <label>הדואר האלקטרוני שלך</label>
+        <input type="email" id="email">
+
+        <label>שם פרטי</label>
+        <input type="text" id="firstName">
+
+        <label>שם משפחה</label>
+        <input type="text" id="lastName">
+
+        <label>מספר טלפון סלולרי</label>
+        <input type="text" id="phone">
+
+        <button class="save-btn" onclick="savePersonalSettings()">שמירת שינויים</button>
+      </div>
+      <!-- חלק ימין - אבטחה -->
+      <div class="security-settings">
+        <h3>הגדרות אבטחה</h3>
+        <div class="title-line"></div>
+
+        <label>סיסמה ישנה</label>
+        <input type="password" id="oldPassword" placeholder="הזן סיסמה ישנה">
+
+        <label>סיסמה חדשה</label>
+        <input type="password" id="newPassword" placeholder="הזן סיסמה חדשה">
+
+        <label>אימות סיסמה חדשה</label>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה חדשה">
+
+        <button class="save-btn">שנה סיסמה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="tc-root">
+  <!-- ===== פס בקרה: מצב/נושא/חיפוש + החלפת תצוגה ===== -->
+  <div class="tc-controls">
+    <div class="tc-status-filter">
+      <span>מצב:</span>
+      <label><input type="checkbox" class="tc-st-toggle" value="pending" checked> ממתין</label>
+      <label><input type="checkbox" class="tc-st-toggle" value="approved" checked> מאושר</label>
+      <label><input type="checkbox" class="tc-st-toggle" value="canceled" checked> מבוטל</label>
+    </div>
+
+    <div class="tc-subject-filter">
+      <label>נושא:
+        <select id="tc-subjectSelect">
+          <option value="">כל הנושאים</option>
+          <option>מתמטיקה</option>
+          <option>אנגלית</option>
+          <option>עברית</option>
+          <option>פיזיקה</option>
+          <option>כימיה</option>
+          <option>ביולוגיה</option>
+          <option>היסטוריה</option>
+          <option>מדעי המחשב</option>
+          <option>ערבית</option>
+          <option>ספרות</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="tc-search">
+      <input type="search" id="tc-searchStudent" placeholder="חיפוש תלמיד..." />
+    </div>
+
+    <div class="tc-view-switch">
+      <button type="button" data-view="dayGridMonth" class="tc-view-btn tc-active">חודש</button>
+      <button type="button" data-view="timeGridWeek" class="tc-view-btn">שבוע</button>
+      <button type="button" data-view="timeGridDay" class="tc-view-btn">יום</button>
+    </div>
+  </div>
+
+  <!-- ===== עטיפת היומן ===== -->
+  <div class="tc-calendar-wrap">
+    <div id="tc-calendar"></div>
+  </div>
+
+  <!-- ===== מודל פרטי שיעור + פעולות ===== -->
+  <div class="tc-modal" id="tc-eventDetailsModal" aria-hidden="true">
+    <div class="tc-modal-content tc-details" role="dialog" aria-modal="true">
+      <button class="tc-close" id="tc-closeDetailsModal" type="button" aria-label="Close">✖</button>
+
+      <div class="tc-details-header" id="tc-detailsHeader">
+        <h3 id="tc-detailsTitle">פרטי שיעור</h3>
+      </div>
+
+      <div class="tc-details-body">
+        <div class="tc-row"><span>📚 נושא:</span> <b id="tc-dSubject"></b></div>
+        <div class="tc-row"><span>👤 תלמיד:</span> <b id="tc-dStudent"></b></div>
+        <div class="tc-row"><span>📅 תאריך:</span> <b id="tc-dDate"></b></div>
+        <div class="tc-row"><span>⏰ שעות:</span> <b id="tc-dTime"></b></div>
+        <div class="tc-row"><span>🕒 משך:</span> <b id="tc-dDuration"></b></div>
+        <div class="tc-row"><span>סטטוס:</span> <b id="tc-dStatus"></b></div>
+        <div class="tc-row tc-warn" id="tc-conflictRow" style="display:none;">
+          <span>⚠️ חפיפה:</span> <b id="tc-conflictNote"></b>
+        </div>
+      </div>
+
+      <div class="tc-actions" id="tc-actionsBar"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== מיפוי כיתות צבע לנושאים =====
+  const subjectClassMap = {
+    "מתמטיקה": "subj-math",
+    "אנגלית": "subj-english",
+    "עברית": "subj-hebrew",
+    "פיזיקה": "subj-physics",
+    "כימיה": "subj-chemistry",
+    "ביולוגיה": "subj-biology",
+    "היסטוריה": "subj-history",
+    "מדעי המחשב": "subj-cs",
+    "ערבית": "subj-arabic",
+    "ספרות": "subj-literature"
+  };
+
+  // ===== עזרי זמן =====
+  const toYMD = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const pad2 = n => String(n).padStart(2,'0');
+
+  // ===== אירועי דמו מרובים (למורה מתמטיקה) – מעל 20 (קורסים + שיעורים פרטיים) =====
+  function teacherEventsForRange(info, success) {
+    const events = [];
+    const year = new Date().getFullYear();
+
+    // הגדרות למורה ולנושא
+    const SUBJECT = "מתמטיקה";
+    const TEACHER = "שרה כהן"; // שנה/י כרצונך
+    const cls = subjectClassMap[SUBJECT] || "";
+
+    // רשימת תלמידים לסבב
+    const STUDENTS = ["אדם כהן","נועה לוי","תמר חסון","יואב אברהם","עינת בר","אורי שלו","מאיה גבע","דן בן עמי"];
+
+    // קורסים קבועים (פעמיים בשבוע לדוגמה)
+    const COURSES = [
+      { name: "קורס אלגברה 1",   dayOfWeek: 1, start: "16:00", end: "17:30" }, // ב'
+      { name: "קורס חדו״א בסיסי", dayOfWeek: 3, start: "18:00", end: "19:30" }  // ד'
+    ];
+
+    // שיעורים פרטיים (פעם בשבוע)
+    const PRIVATE_SLOTS = [
+      { title: "שיעור פרטי – הכנה לבגרות", dayOfWeek: 0, start: "17:00", end: "18:00" }, // א'
+      { title: "תרגול גיאומטריה",          dayOfWeek: 4, start: "15:30", end: "16:30" }  // ה'
+    ];
+
+    // טווח יוני–ספטמבר
+    const rangeStart = new Date(year, 5, 1);  // 1 Jun
+    const rangeEnd   = new Date(year, 9, 1);  // 1 Oct (exclusive)
+
+    // utility: כל התאריכים של יום‑בשבוע בתחום
+    function datesForDow(dow) {
+      const out = [];
+      let d = new Date(rangeStart);
+      while (d.getDay() !== dow) d.setDate(d.getDate() + 1);
+      while (d < rangeEnd) {
+        if (d >= info.start && d < info.end) out.push(new Date(d));
+        d.setDate(d.getDate() + 7);
+      }
+      return out;
+    }
+    // utility: זמן ISO מתאריך + "HH:MM"
+    function toISO(dateObj, hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      const dt = new Date(dateObj);
+      dt.setHours(h, m, 0, 0);
+      return dt.toISOString().slice(0,19);
+    }
+    // בחירת סטטוס מפוזר
+    function pickStatus(idx) {
+      if (idx % 9 === 0) return "pending";
+      if (idx % 13 === 0) return "canceled";
+      return "approved";
+    }
+
+    // יצירת מפגשי קורסים (מצטבר ל‑20+ לבד)
+    COURSES.forEach(course => {
+      const dates = datesForDow(course.dayOfWeek);
+      dates.forEach((d, i) => {
+        const st = pickStatus(i);
+        events.push({
+          id: `course-${course.name}-${i}`,
+          title: `${SUBJECT} – ${course.name} – מפגש ${i + 1}`,
+          start: toISO(d, course.start),
+          end:   toISO(d, course.end),
+          display: 'block',
+          classNames: [cls, `status-${st}`],
+          extendedProps: {
+            subject: SUBJECT,
+            student: "כיתת קורס",
+            status: st,
+            teacher: TEACHER,
+            type: "course",
+            meeting: i + 1
+          }
+        });
+      });
+    });
+
+    // יצירת שיעורים פרטיים
+    PRIVATE_SLOTS.forEach(slot => {
+      const dates = datesForDow(slot.dayOfWeek);
+      dates.forEach((d, i) => {
+        const st = pickStatus(i + 3);
+        const student = STUDENTS[(i + d.getMonth()) % STUDENTS.length];
+        events.push({
+          id: `private-${slot.dayOfWeek}-${i}`,
+          title: `${SUBJECT} – ${student}`,
+          start: toISO(d, slot.start),
+          end:   toISO(d, slot.end),
+          display: 'block',
+          classNames: [cls, `status-${st}`],
+          extendedProps: {
+            subject: SUBJECT,
+            student,
+            status: st,
+            teacher: TEACHER,
+            type: "private",
+            note: slot.title
+          }
+        });
+      });
+    });
+
+    success(events);
+  }
+
+  // ===== סטטוס → טקסט =====
+  const statusText = (st) => st === 'pending' ? 'ממתין' : (st === 'approved' ? 'מאושר' : 'מבוטל');
+
+  // ===== תוכן מותאם לאירוע (כותרת + תג סטטוס) =====
+  function eventContent(arg) {
+    const subj = arg.event.extendedProps.subject || '';
+    const student = arg.event.extendedProps.student || '';
+    const st = arg.event.extendedProps.status || 'approved';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'tc-ev-wrap';
+
+    const line1 = document.createElement('div');
+    line1.className = 'tc-ev-title';
+    line1.textContent = `${subj} – ${student}`;
+
+    const badges = document.createElement('div');
+    badges.className = 'tc-ev-badges';
+    const b = document.createElement('span');
+    b.className = `tc-badge tc-badge-${st}`;
+    b.textContent = statusText(st);
+    badges.appendChild(b);
+
+    wrap.appendChild(line1);
+    wrap.appendChild(badges);
+    return { domNodes: [wrap] };
+  }
+
+  // ===== משתני DOM למודל =====
+  const modal = document.getElementById('tc-eventDetailsModal');
+  const closeDetails = document.getElementById('tc-closeDetailsModal');
+  const dTitle = document.getElementById('tc-detailsTitle');
+  const dHeader = document.getElementById('tc-detailsHeader');
+  const dSubject = document.getElementById('tc-dSubject');
+  const dStudent = document.getElementById('tc-dStudent');
+  const dDate = document.getElementById('tc-dDate');
+  const dTime = document.getElementById('tc-dTime');
+  const dDuration = document.getElementById('tc-dDuration');
+  const dStatus = document.getElementById('tc-dStatus');
+  const conflictRow = document.getElementById('tc-conflictRow');
+  const conflictNote = document.getElementById('tc-conflictNote');
+  const actionsBar = document.getElementById('tc-actionsBar');
+
+  function openDetailsModal() {
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+  }
+  function closeDetailsModal() {
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden','true');
+    actionsBar.innerHTML = '';
+  }
+  closeDetails.addEventListener('click', closeDetailsModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeDetailsModal(); });
+
+  // ===== יצירת היומן =====
+  let calendar;
+  document.addEventListener('DOMContentLoaded', () => {
+    const year = new Date().getFullYear();
+    const validStart = `${year}-06-01`;
+    const validEnd   = `${year}-10-01`;
+
+    calendar = new FullCalendar.Calendar(document.getElementById('tc-calendar'), {
+      initialView: 'dayGridMonth',
+      locale: 'he',
+      height: 'auto',
+      firstDay: 0,
+      dayMaxEventRows: 3,
+      headerToolbar: {
+        start: 'title',
+        center: 'dayGridMonth,timeGridWeek,timeGridDay',
+        end: 'prev,next today'
+      },
+      validRange: { start: validStart, end: validEnd },
+
+      events: teacherEventsForRange,
+      eventContent,
+
+      // לחץ על אירוע → פרטי שיעור + פעולות
+      eventClick: (info) => {
+        info.jsEvent.preventDefault();
+        const ev = info.event;
+        const { subject, student, status } = ev.extendedProps;
+
+        dTitle.textContent = subject;
+        dSubject.textContent = subject;
+        dStudent.textContent = student;
+
+        const s = ev.start, e = ev.end;
+        dDate.textContent = toYMD(s);
+        dTime.textContent = `${pad2(s.getHours())}:${pad2(s.getMinutes())} - ${pad2(e.getHours())}:${pad2(e.getMinutes())}`;
+        dDuration.textContent = Math.round((e - s)/60000) + ' דק׳';
+        dStatus.textContent = statusText(status);
+
+        dHeader.className = 'tc-details-header ' + (subjectClassMap[subject] || '');
+
+        // בדיקת חפיפה פשוטה
+        const overlaps = calendar.getEvents().some(other =>
+          other.id !== ev.id &&
+          other.start < ev.end && other.end > ev.start
+        );
+        conflictRow.style.display = overlaps ? 'flex' : 'none';
+        conflictNote.textContent = overlaps ? 'קיימת חפיפה בזמן עם שיעור נוסף.' : '';
+
+        // כפתורים לפי סטטוס
+        actionsBar.innerHTML = '';
+        const mkBtn = (txt, cls, handler) => {
+          const b = document.createElement('button');
+          b.className = 'tc-act-btn ' + cls;
+          b.textContent = txt;
+          b.addEventListener('click', handler);
+          return b;
+        };
+        if (status === 'pending') {
+          actionsBar.appendChild(mkBtn('אישור', 'approve', () => updateStatus(ev, 'approved')));
+          actionsBar.appendChild(mkBtn('דחייה', 'decline', () => updateStatus(ev, 'canceled')));
+        }
+        if (status === 'approved') {
+          actionsBar.appendChild(mkBtn('ביטול', 'cancel', () => updateStatus(ev, 'canceled')));
+        }
+        if (status === 'canceled') {
+          actionsBar.appendChild(mkBtn('שחזור לאישור', 'restore', () => updateStatus(ev, 'approved')));
+        }
+
+        openDetailsModal();
+      }
+    });
+
+    calendar.render();
+
+    // ===== מתגי תצוגה (חודש/שבוע/יום) =====
+    document.querySelectorAll('#tc-root .tc-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tc-root .tc-view-btn').forEach(b => b.classList.remove('tc-active'));
+        btn.classList.add('tc-active');
+        calendar.changeView(btn.dataset.view);
+      });
+    });
+
+    // ===== פילטרים: מצב/נושא/חיפוש תלמיד =====
+    function applyFilters() {
+      const allowedStatuses = Array.from(document.querySelectorAll('#tc-root .tc-st-toggle:checked'))
+        .map(ch => ch.value);
+      const subjVal = document.getElementById('tc-subjectSelect').value.trim();
+      const q = document.getElementById('tc-searchStudent').value.trim().toLowerCase();
+
+      calendar.getEvents().forEach(ev => {
+        const st = ev.extendedProps.status;
+        const subj = ev.extendedProps.subject || '';
+        const student = (ev.extendedProps.student || '').toLowerCase();
+
+        const passStatus = allowedStatuses.includes(st);
+        const passSubj = !subjVal || subj === subjVal;
+        const passSearch = !q || student.includes(q);
+
+        ev.setProp('display', (passStatus && passSubj && passSearch) ? 'auto' : 'none');
+      });
+    }
+
+    document.querySelectorAll('#tc-root .tc-st-toggle').forEach(ch => ch.addEventListener('change', applyFilters));
+    document.getElementById('tc-subjectSelect').addEventListener('change', applyFilters);
+    document.getElementById('tc-searchStudent').addEventListener('input', applyFilters);
+  });
+
+  // ===== עדכון סטטוס אירוע (לוקאלי) =====
+  function updateStatus(event, toStatus) {
+    ['status-pending','status-approved','status-canceled'].forEach(c => event.removeClassNames([c]));
+    event.addClassNames([`status-${toStatus}`]);
+    event.setExtendedProp('status', toStatus);
+    document.getElementById('tc-dStatus').textContent = statusText(toStatus);
+    event.setProp('title', event.title); // רענון תצוגת תגית
+    document.getElementById('tc-closeDetailsModal').click(); // סגירה
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="iTutor Logo">
+      
+    </div>
+    <ul class="footer-links">
+      <li><a href="about2.html">אודות</a></li>
+      <li><a href="contact2.html">צור קשר</a></li>
+      <li><a href="q2.html">שאלות נפוצות</a></li>
+      <li><a href="terms2.html">תנאי שימוש</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    © כל הזכויות שמורות ל־iTutor 2025
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== نافذة إرسال رسالة ===== -->
+<div id="messageModal" class="message-modal-overlay">
+  <div class="message-modal-box">
+    
+    <div class="message-modal-header">
+      <button class="message-close-btn" onclick="closeModal()">✖</button>
+      <h2>שליחת הודעה</h2>
+    </div>
+
+    <div class="message-modal-body">
+
+     
+      <div class="message-form-group message-full-width-select">
+        <label for="receiver">בחירת הנמען:</label>
+        <select id="receiver">
+          <option value="">-- נא לבחור --</option>
+          <option value="manager">המנהלת הראשית</option>
+          <option value="office">מזכירות ראשית</option>
+          <option value="david">דוד לוי – מורה לפיזיקה</option>
+          <option value="sara">שרה כהן – מורה למתמטיקה</option>
+          <option value="yossi">יוסי בן דוד – מורה לאנגלית</option>
+          <option value="miriam">מרים גולדשטיין – מורה לכימיה</option>
+          <option value="noam">נועם רוזן – מורה להיסטוריה</option>
+          <option value="leah">לאה כץ – מורה לביולוגיה</option>
+          <option value="eli">אלי פרידמן – מורה למדעי המחשב</option>
+          <option value="rachel">רחל שפירא – מורה לעברית</option>
+          <option value="amir">אמיר הלוי – מורה לערבית</option>
+          <option value="tamar">תמר ברק – מורה לספרות</option>
+        </select>
+      </div>
+
+     
+      <h3 class="message-section-title">פרטי השולח</h3>
+      <div class="message-sender-boxes">
+        <div class="message-info-box"><span>שם:</span> <span id="sender-name">---</span></div>
+        <div class="message-info-box"><span>טלפון:</span> <span id="sender-phone">---</span></div>
+        <div class="message-info-box message-full-width"><span>דוא״ל:</span> <span id="sender-email">---</span></div>
+      </div>
+
+      
+      <div class="message-form-group message-full-row">
+        <label for="message">תיאור *</label>
+        <textarea id="message" class="message-input" rows="4" placeholder="כתוב את ההודעה כאן..."></textarea>
+      </div>
+
+    </div>
+
+    
+    <div class="message-submit-btn-container">
+      <button class="message-submit-btn">ביצוע</button>
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+
+
+
+<script>
+  // ===== טעינת נתוני המשתמש בהפעלת הדף =====
+  window.onload = function () {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      document.getElementById("profile-img").src = user.profileImg;
+      document.getElementById("user-fullname").textContent = user.fullName;
+      document.getElementById("user-role").textContent = user.userTypeHeb;
+    } else {
+      window.location.href = "login.html";
+    }
+  };
+
+  // ===== יציאה מהמערכת =====
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // ===== פתיחה/סגירה של התפריט הנפתח בפרופיל =====
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profile-menu");
+    menu.classList.toggle("open");
+  }
+
+  // ===== פתיחת חלון ההגדרות ומילוי הנתונים =====
+  function openSettings() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      const nameParts = user.fullName.split(" ");
+      document.getElementById("email").value = user.email;
+      document.getElementById("firstName").value = nameParts[0];
+      document.getElementById("lastName").value = nameParts[1] || "";
+      document.getElementById("phone").value = user.phone || "";
+    }
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+
+  // ===== שמירת שינויים בפרטים האישיים =====
+  function savePersonalSettings() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      user.email = document.getElementById("email").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      user.fullName = `${firstName} ${lastName}`;
+      user.phone = document.getElementById("phone").value;
+
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      alert("השינויים נשמרו בהצלחה ✅");
+      document.getElementById("user-fullname").textContent = user.fullName;
+    }
+  }
+
+  // ===== סגירת חלון ההגדרות =====
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+
+    
+ document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (user) {
+    document.getElementById("username").textContent = user.fullName;
+    document.getElementById("profile-pic").src = user.profileImg || "images/default-profile.jpg";
+  }
+});
+
+function openModal() {
+  document.getElementById("messageModal").style.display = "flex";
+
+  
+ const user = JSON.parse(localStorage.getItem("loggedInUser"));
+if (user) {
+  document.getElementById("sender-name").textContent = user.fullName || "---";
+  document.getElementById("sender-phone").textContent = user.phone || "---";
+  document.getElementById("sender-email").textContent = user.email || "---";
+}
+
+}
+
+
+
+
+</script>
+<script>
+
+ 
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (loggedInUser) {
+    document.getElementById("sender-name").textContent = loggedInUser.fullName;
+    document.getElementById("sender-phone").textContent = loggedInUser.phone;
+    document.getElementById("sender-email").textContent = loggedInUser.email;
+  } else { 
+    document.getElementById("sender-name").textContent = "---";
+    document.getElementById("sender-phone").textContent = "---";
+    document.getElementById("sender-email").textContent = "---";
+  }
+</script>
+
+<script>
+  function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('messageModal').style.display = 'none';
+  }
+</script>
+
+
+
+
+</body>
+</html>
